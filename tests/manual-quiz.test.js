@@ -1,0 +1,65 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
+const manualsSource = fs.readFileSync(path.join(root, 'src', 'lib', 'manuals.js'), 'utf8');
+
+function load(file) {
+  const sandbox = Object.create(null);
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'src', 'lib', file), 'utf8'), sandbox);
+  return sandbox;
+}
+
+const quizzes = load('manual-quizzes.js').ManualQuizzes;
+const manuals = load('manuals-data.js').ManualsData;
+const ManualQuiz = require('../src/lib/manual-quiz.js');
+
+test('quizzes exist for Chaturbate, Stripchat, model communication and dictionary', () => {
+  for (const slug of [
+    'chaturbate-guide', 'stripchat-guide', 'stripchat-basics', 'stripchat-newsletter',
+    'stripchat-my-data', 'stripchat-show-settings', 'stripchat-feed', 'stripchat-extensions',
+    'model-communication', 'dictionary'
+  ]) {
+    assert.ok(quizzes[slug], `нет теста для ${slug}`);
+    assert.ok(manuals.articles[slug], `тест привязан к несуществующей статье ${slug}`);
+  }
+});
+
+test('every quiz question is well formed', () => {
+  for (const [slug, quiz] of Object.entries(quizzes)) {
+    assert.ok(quiz.title, `${slug}: нет названия`);
+    assert.ok(quiz.questions.length >= 5, `${slug}: слишком мало вопросов`);
+    const positions = new Set();
+    quiz.questions.forEach((question, index) => {
+      const label = `${slug} #${index + 1}`;
+      assert.ok(question.text.trim(), `${label}: пустой вопрос`);
+      assert.equal(question.answers.length, 4, `${label}: нужно 4 варианта`);
+      assert.equal(new Set(question.answers).size, 4, `${label}: повторяющиеся варианты`);
+      assert.ok(Number.isInteger(question.correctIndex) && question.correctIndex >= 0 &&
+        question.correctIndex < 4, `${label}: некорректный correctIndex`);
+      assert.ok(question.explanation, `${label}: нет пояснения`);
+      positions.add(question.correctIndex);
+    });
+    assert.ok(positions.size >= 3, `${slug}: правильный ответ почти всегда на одном месте`);
+  }
+});
+
+test('quiz scripts load before the manuals module and the article header uses them', () => {
+  const quizData = html.indexOf('lib/manual-quizzes.js');
+  const quizModule = html.indexOf('lib/manual-quiz.js');
+  const manualsModule = html.indexOf('lib/manuals.js');
+  assert.ok(quizData >= 0 && quizData < quizModule && quizModule < manualsModule);
+  assert.match(manualsSource, /ManualQuiz\.createButton\(article\.slug\)/);
+});
+
+test('scoring and pass threshold', () => {
+  const questions = [{ correctIndex: 0 }, { correctIndex: 1 }, { correctIndex: 2 }, { correctIndex: 3 }];
+  assert.equal(ManualQuiz.score(questions, [0, 1, 0, 0]), 2);
+  assert.equal(ManualQuiz.isPassed(7, 10), true);
+  assert.equal(ManualQuiz.isPassed(6, 10), false);
+  assert.equal(ManualQuiz.isPassed(0, 0), false);
+});

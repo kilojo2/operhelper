@@ -433,6 +433,8 @@
     header.appendChild(element('span', 'manual-article-kicker', article.parent || article.section));
     header.appendChild(element('h1', '', article.title));
     if (article.description) header.appendChild(element('p', '', article.description));
+    const quizButton = root.ManualQuiz && root.ManualQuiz.createButton(article.slug);
+    if (quizButton) header.appendChild(quizButton);
     container.appendChild(header);
     const content = element('div', 'manual-article-content');
     article.blocks.forEach((block) => renderBlock(block, data, content));
