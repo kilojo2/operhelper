@@ -766,6 +766,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-soft); f
   border: 1px solid rgba(247,198,95,.25); background: rgba(247,198,95,.07); color: #f7d98a; font-size: 12.5px;
 }
 .manual-quiz-actions.intro { justify-content: flex-end; }
+.manual-quiz-send-status { margin-top: 10px; color: var(--manual-muted); font-size: 12px; }
+.manual-quiz-send-status.is-sent { color: var(--ok); }
+.manual-quiz-send-status.is-pending { color: #f7d98a; }
 .manual-quiz-result-user { margin-top: 4px; color: var(--manual-accent); font-size: 13px; font-weight: 700; }
 .manual-quiz-best { padding: 4px 9px; border-radius: 999px; color: #c9b8ff; background: rgba(167,139,250,.12); font-size: 10.5px; font-weight: 700; }
 

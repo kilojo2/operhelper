@@ -7,6 +7,8 @@
 
   const RESULTS_KEY = 'oh_manual_quiz_v1';
   const STATE_KEY = 'oh_manual_quiz_state_v1';
+  const OUTBOX_KEY = 'oh_manual_quiz_outbox_v1';
+  const SUBMIT_URL = '/api/quiz/results';
   const PASS_RATIO = 0.7;
   let active = null;
 
@@ -84,7 +86,15 @@
     });
     const index = Number.isInteger(progress.index) ? Math.min(Math.max(progress.index, 0), total - 1) : 0;
     if (!answers.some((value) => value != null)) return null;
-    return { index, answers };
+    const answerTimes = Array.isArray(progress.answerTimes)
+      ? progress.answerTimes.slice(0, total).map((value) => Number(value) || null) : [];
+    return {
+      index,
+      answers,
+      answerTimes,
+      startedAt: Number(progress.startedAt) || null,
+      sessions: Math.max(parseInt(progress.sessions, 10) || 1, 1)
+    };
   }
 
   function saveProgress() {
@@ -94,6 +104,9 @@
       username: active.username,
       index: active.index,
       answers: active.answers,
+      answerTimes: active.answerTimes,
+      startedAt: active.startedAt,
+      sessions: active.sessions,
       updatedAt: Date.now()
     };
     writeJson(STATE_KEY, state);
@@ -149,6 +162,75 @@
       refreshTrigger(trigger);
       trigger.focus();
     }
+  }
+
+  function resetAttempt() {
+    active.index = 0;
+    active.answers = [];
+    active.answerTimes = [];
+    active.startedAt = Date.now();
+    active.sessions = 1;
+  }
+
+  function canSubmit() {
+    const location = root.location;
+    return Boolean(location && /^https?:$/.test(location.protocol) && typeof root.fetch === 'function');
+  }
+
+  function readOutbox() {
+    try {
+      const list = JSON.parse(root.localStorage.getItem(OUTBOX_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch { return []; }
+  }
+
+  function writeOutbox(list) {
+    try {
+      if (list.length) root.localStorage.setItem(OUTBOX_KEY, JSON.stringify(list.slice(-50)));
+      else root.localStorage.removeItem(OUTBOX_KEY);
+    } catch { /* localStorage can be unavailable in private contexts */ }
+  }
+
+  async function post(payload) {
+    try {
+      const response = await root.fetch(SUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (response.ok) return 'sent';
+      // 4xx — данные отклонены сервером, повторять бессмысленно.
+      return response.status >= 400 && response.status < 500 && response.status !== 429 ? 'rejected' : 'retry';
+    } catch { return 'retry'; }
+  }
+
+  let flushing = false;
+  let flushScheduled = false;
+  async function flushOutbox() {
+    if (flushing || !canSubmit()) return;
+    flushing = true;
+    try {
+      const pending = readOutbox();
+      if (!pending.length) return;
+      const left = [];
+      for (const payload of pending) {
+        if (await post(payload) === 'retry') left.push(payload);
+      }
+      writeOutbox(left);
+    } finally {
+      flushing = false;
+    }
+  }
+
+  async function submitResult(payload) {
+    if (!canSubmit()) return 'local';
+    await flushOutbox();
+    const state = await post(payload);
+    if (state === 'retry') {
+      writeOutbox(readOutbox().concat([payload]));
+      return 'queued';
+    }
+    return state === 'sent' ? 'sent' : 'local';
   }
 
   function setHeaderUser() {
@@ -223,11 +305,13 @@
       setHeaderUser();
       if (fresh || !progress) {
         clearProgress(slug);
-        active.index = 0;
-        active.answers = [];
+        resetAttempt();
       } else {
         active.index = progress.index;
         active.answers = progress.answers;
+        active.answerTimes = progress.answerTimes;
+        active.startedAt = progress.startedAt || Date.now();
+        active.sessions = progress.sessions + 1;
       }
       active.stage = 'quiz';
       saveProgress();
@@ -297,6 +381,7 @@
       button.addEventListener('click', () => {
         if (answers[index] != null) return;
         answers[index] = answerIndex;
+        active.answerTimes[index] = Date.now();
         saveProgress();
         reveal(answerIndex);
         next.focus();
@@ -332,6 +417,15 @@
     const passed = isPassed(correct, total);
     clearProgress(slug);
     saveResult(slug, username, correct, total);
+    const payload = {
+      username,
+      slug,
+      answers: quiz.questions.map((question, index) => (answers[index] != null ? answers[index] : null)),
+      answerTimes: quiz.questions.map((question, index) => active.answerTimes[index] || null),
+      startedAt: active.startedAt,
+      finishedAt: Date.now(),
+      sessions: active.sessions
+    };
     body.replaceChildren();
 
     const result = element('div', 'manual-quiz-result' + (passed ? ' passed' : ' failed'));
@@ -344,7 +438,17 @@
       element('p', 'manual-quiz-result-hint',
         passed ? 'Отличная работа!' : `Для прохождения нужно не меньше ${Math.ceil(total * PASS_RATIO)} верных ответов. Перечитайте мануал и попробуйте снова.`)
     );
+    const sendStatus = element('p', 'manual-quiz-send-status', 'Отправляем результат администратору…');
+    result.appendChild(sendStatus);
     body.appendChild(result);
+    submitResult(payload).then((state) => {
+      sendStatus.textContent = state === 'sent'
+        ? 'Результат отправлен администратору.'
+        : state === 'queued'
+          ? 'Нет связи с сервером — результат сохранён и будет отправлен автоматически.'
+          : 'Результат сохранён только на этом устройстве.';
+      sendStatus.classList.add(state === 'sent' ? 'is-sent' : 'is-pending');
+    });
 
     const mistakes = quiz.questions
       .map((question, index) => ({ question, index, answer: answers[index] }))
@@ -366,8 +470,7 @@
     const retry = element('button', 'btn ghost', 'Пройти заново');
     retry.type = 'button';
     retry.addEventListener('click', () => {
-      active.index = 0;
-      active.answers = [];
+      resetAttempt();
       active.stage = 'quiz';
       saveProgress();
       renderQuestion();
@@ -417,7 +520,8 @@
 
     active = {
       slug, quiz, overlay, body, trigger, onKey, user,
-      stage: 'intro', username: savedUsername(), index: 0, answers: []
+      stage: 'intro', username: savedUsername(), index: 0, answers: [],
+      answerTimes: [], startedAt: null, sessions: 1
     };
     renderIntro();
   }
@@ -441,6 +545,10 @@
     );
     button.addEventListener('click', () => start(slug, button));
     refreshTrigger(button);
+    if (!flushScheduled) {
+      flushScheduled = true;
+      root.setTimeout(() => { flushOutbox(); }, 1500);
+    }
     return button;
   }
 

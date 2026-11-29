@@ -5,12 +5,23 @@
   "compatibility_date": "2026-10-02",
   "keep_vars": true,
   "secrets": {
-    "required": ["DEEPSEEK_API_KEY"]
+    "required": [
+      "DEEPSEEK_API_KEY"
+    ]
   },
   "assets": {
     "directory": "./src",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  }
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "QUIZ_DB",
+      "database_name": "operhelper-quiz-results",
+      "database_id": "30641cf2-e4c2-486d-a84d-ef08b4e38346"
+    }
+  ]
 }

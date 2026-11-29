@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; connect-src 'self'; form-action 'self';">
+  <title>Результаты тестов — Operator Helper</title>
+  <link rel="icon" href="manual-assets/logo-purple.svg">
+  <link rel="stylesheet" href="showresults.css">
+</head>
+<body>
+  <header class="sr-header">
+    <div class="sr-brand">
+      <img src="manual-assets/logo-purple.svg" alt="" width="34" height="34">
+      <div>
+        <strong>Результаты тестов</strong>
+        <span>Operator Helper · мануалы</span>
+      </div>
+    </div>
+    <div class="sr-header-actions">
+      <span id="srUpdated" class="sr-updated"></span>
+      <button id="srRefresh" class="sr-btn" type="button">Обновить</button>
+      <button id="srExport" class="sr-btn" type="button">Скачать CSV</button>
+    </div>
+  </header>
+
+  <main class="sr-main">
+    <section id="srSummary" class="sr-summary" aria-label="Сводка"></section>
+
+    <nav class="sr-tabs" aria-label="Вид">
+      <button class="sr-tab active" type="button" data-view="attempts">Все попытки</button>
+      <button class="sr-tab" type="button" data-view="operators">По операторам</button>
+      <button class="sr-tab" type="button" data-view="quizzes">По тестам</button>
+    </nav>
+
+    <section class="sr-filters" aria-label="Фильтры">
+      <label>
+        <span>Оператор</span>
+        <input id="srUser" type="search" placeholder="@username" autocomplete="off">
+      </label>
+      <label>
+        <span>Тест</span>
+        <select id="srQuiz"><option value="">Все тесты</option></select>
+      </label>
+      <label>
+        <span>Итог</span>
+        <select id="srPassed">
+          <option value="">Все</option>
+          <option value="1">Сдал</option>
+          <option value="0">Не сдал</option>
+        </select>
+      </label>
+      <label>
+        <span>Период</span>
+        <select id="srPeriod">
+          <option value="">Всё время</option>
+          <option value="1">Сегодня</option>
+          <option value="7">7 дней</option>
+          <option value="30">30 дней</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="srState" class="sr-state">Загрузка…</section>
+    <section id="srView" class="sr-view"></section>
+  </main>
+
+  <script src="lib/manual-quizzes.js"></script>
+  <script src="showresults.js"></script>
+</body>
+</html>
