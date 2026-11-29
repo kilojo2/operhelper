@@ -1221,3 +1221,11 @@ input[type="range"] { height: 20px; padding: 0; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+.manual-quiz-hours { padding: 4px 9px; border-radius: 999px; color: var(--manual-muted); background: rgba(255,255,255,.05); font-size: 10.5px; font-weight: 700; }
+.manual-quiz-hours.is-closed { color: #ff9cab; background: rgba(255,112,133,.12); }
+.manual-quiz-closed { text-align: center; padding: 6px 0 2px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.manual-quiz-closed-icon { font-size: 34px; }
+.manual-quiz-closed h3 { font-size: 19px; }
+.manual-quiz-closed p { max-width: 430px; color: var(--manual-muted); font-size: 13px; line-height: 1.6; }
+.manual-quiz-closed .manual-quiz-closed-note { color: #f7d98a; }
+.manual-quiz-closed .btn { margin-top: 8px; min-width: 140px; }

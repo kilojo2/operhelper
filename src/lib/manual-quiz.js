@@ -10,7 +10,35 @@
   const OUTBOX_KEY = 'oh_manual_quiz_outbox_v1';
   const SUBMIT_URL = '/api/quiz/results';
   const PASS_RATIO = 0.7;
+  // Тесты доступны только в рабочее время по Москве (UTC+3, без перехода на летнее время).
+  const OPEN_HOUR = 10;
+  const CLOSE_HOUR = 23;
+  const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
+  const HOURS_TEXT = '10:00–23:00 МСК';
   let active = null;
+
+  function isOpenAt(now) {
+    const hour = new Date(now + MSK_OFFSET_MS).getUTCHours();
+    return hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+  }
+
+  function isOpen() {
+    return isOpenAt(Date.now());
+  }
+
+  function msUntilOpen(now) {
+    const msk = new Date(now + MSK_OFFSET_MS);
+    let target = Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate(), OPEN_HOUR);
+    if (msk.getUTCHours() >= OPEN_HOUR) target += 24 * 60 * 60 * 1000;
+    return target - msk.getTime();
+  }
+
+  function untilOpenText(now) {
+    const minutes = Math.max(1, Math.ceil(msUntilOpen(now) / 60000));
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return hours ? `${hours} ч ${rest} мин` : `${rest} мин`;
+  }
 
   function element(tag, className, text) {
     const node = root.document.createElement(tag);
@@ -149,11 +177,18 @@
       status.textContent = progress
         ? `Не закончен: ${answeredCount(progress.answers)} из ${quiz.questions.length}` : '';
     }
+    const hours = trigger.querySelector('.manual-quiz-hours');
+    if (hours) {
+      const open = isOpen();
+      hours.textContent = open ? `Доступен ${HOURS_TEXT}` : `Закрыт · откроется в 10:00 МСК`;
+      hours.classList.toggle('is-closed', !open);
+    }
   }
 
   function close() {
     if (!active) return;
     if (active.stage === 'quiz') saveProgress();
+    root.clearInterval(active.clock);
     root.document.removeEventListener('keydown', active.onKey);
     active.overlay.remove();
     const trigger = active.trigger;
@@ -199,6 +234,7 @@
         body: JSON.stringify(payload)
       });
       if (response.ok) return 'sent';
+      if (response.status === 423) return 'closed';
       // 4xx — данные отклонены сервером, повторять бессмысленно.
       return response.status >= 400 && response.status < 500 && response.status !== 429 ? 'rejected' : 'retry';
     } catch { return 'retry'; }
@@ -207,14 +243,15 @@
   let flushing = false;
   let flushScheduled = false;
   async function flushOutbox() {
-    if (flushing || !canSubmit()) return;
+    if (flushing || !canSubmit() || !isOpen()) return;
     flushing = true;
     try {
       const pending = readOutbox();
       if (!pending.length) return;
       const left = [];
       for (const payload of pending) {
-        if (await post(payload) === 'retry') left.push(payload);
+        const state = await post(payload);
+        if (state === 'retry' || state === 'closed') left.push(payload);
       }
       writeOutbox(left);
     } finally {
@@ -226,15 +263,47 @@
     if (!canSubmit()) return 'local';
     await flushOutbox();
     const state = await post(payload);
-    if (state === 'retry') {
+    if (state === 'retry' || state === 'closed') {
       writeOutbox(readOutbox().concat([payload]));
-      return 'queued';
+      return state === 'closed' ? 'closed' : 'queued';
     }
     return state === 'sent' ? 'sent' : 'local';
   }
 
   function setHeaderUser() {
     active.user.textContent = active.username ? '@' + active.username : '';
+  }
+
+  function renderClosed() {
+    const { body, quiz } = active;
+    const interrupted = active.stage === 'quiz';
+    if (interrupted) saveProgress();
+    active.stage = 'closed';
+    body.replaceChildren();
+    const box = element('div', 'manual-quiz-closed');
+    const answered = answeredCount(active.answers);
+    box.append(
+      element('div', 'manual-quiz-closed-icon', '🕙'),
+      element('h3', '', interrupted ? 'Время для прохождения закончилось' : 'Тест сейчас недоступен'),
+      element('p', '', `Тесты можно проходить только с 10:00 до 23:00 по московскому времени. Откроется через ${untilOpenText(Date.now())}.`)
+    );
+    if (interrupted && answered) {
+      box.appendChild(element('p', 'manual-quiz-closed-note',
+        `Ваш прогресс сохранён: отвечено ${answered} из ${quiz.questions.length}. Продолжите после 10:00 МСК.`));
+    }
+    const done = element('button', 'btn primary', 'Понятно');
+    done.type = 'button';
+    done.addEventListener('click', close);
+    box.appendChild(done);
+    body.appendChild(box);
+    done.focus();
+  }
+
+  /* Если время вышло — показывает экран «закрыто» и возвращает false. */
+  function ensureOpen() {
+    if (isOpen()) return true;
+    renderClosed();
+    return false;
   }
 
   function renderIntro() {
@@ -246,7 +315,7 @@
     intro.append(
       element('h3', '', 'Перед началом теста'),
       element('p', 'manual-quiz-intro-text',
-        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
+        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. Тесты доступны с 10:00 до 23:00 МСК. Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
     );
 
     const label = element('label', 'manual-quiz-field');
@@ -293,6 +362,7 @@
     };
 
     const begin = (fresh) => {
+      if (!ensureOpen()) return;
       const { username, progress } = updateResume();
       if (!username) {
         error.classList.remove('hidden');
@@ -380,6 +450,7 @@
       );
       button.addEventListener('click', () => {
         if (answers[index] != null) return;
+        if (!ensureOpen()) return;
         answers[index] = answerIndex;
         active.answerTimes[index] = Date.now();
         saveProgress();
@@ -390,6 +461,7 @@
     });
 
     next.addEventListener('click', () => {
+      if (!ensureOpen()) return;
       if (active.index + 1 < total) {
         active.index += 1;
         saveProgress();
@@ -444,7 +516,9 @@
     submitResult(payload).then((state) => {
       sendStatus.textContent = state === 'sent'
         ? 'Результат отправлен администратору.'
-        : state === 'queued'
+        : state === 'closed'
+          ? `Приём результатов закрыт (${HOURS_TEXT}) — результат сохранён и отправится автоматически.`
+          : state === 'queued'
           ? 'Нет связи с сервером — результат сохранён и будет отправлен автоматически.'
           : 'Результат сохранён только на этом устройстве.';
       sendStatus.classList.add(state === 'sent' ? 'is-sent' : 'is-pending');
@@ -470,6 +544,7 @@
     const retry = element('button', 'btn ghost', 'Пройти заново');
     retry.type = 'button';
     retry.addEventListener('click', () => {
+      if (!ensureOpen()) return;
       resetAttempt();
       active.stage = 'quiz';
       saveProgress();
@@ -521,9 +596,14 @@
     active = {
       slug, quiz, overlay, body, trigger, onKey, user,
       stage: 'intro', username: savedUsername(), index: 0, answers: [],
-      answerTimes: [], startedAt: null, sessions: 1
+      answerTimes: [], startedAt: null, sessions: 1, clock: null
     };
-    renderIntro();
+    // Раз в 20 секунд проверяем, не вышло ли время, пока окно открыто.
+    active.clock = root.setInterval(() => {
+      if (active && (active.stage === 'intro' || active.stage === 'quiz') && !isOpen()) renderClosed();
+    }, 20000);
+    if (isOpen()) renderIntro();
+    else renderClosed();
   }
 
   function createButton(slug) {
@@ -540,6 +620,7 @@
     button.append(
       element('span', 'manual-quiz-button-icon', '✓'),
       copy,
+      element('span', 'manual-quiz-hours'),
       element('span', 'manual-quiz-status'),
       element('span', 'manual-quiz-best')
     );
@@ -553,6 +634,6 @@
   }
 
   return Object.freeze({
-    has, createButton, start, close, score, isPassed, normalizeUsername, PASS_RATIO
+    has, createButton, start, close, score, isPassed, normalizeUsername, isOpenAt, msUntilOpen, PASS_RATIO
   });
 });

@@ -2,6 +2,19 @@ import '../src/lib/manual-quizzes.js';
 
 const USERNAME_RE = /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/;
 const MAX_LIST = 2000;
+const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 23;
+// Запас после закрытия: тест, законченный в 22:59, успеет отправиться.
+const CLOSE_GRACE_MS = 10 * 60 * 1000;
+
+/* Приём результатов: 10:00–23:00 по Москве (+10 минут запаса после 23:00). */
+export function isWithinHours(now = Date.now(), graceMs = CLOSE_GRACE_MS) {
+  const hour = new Date(now + MSK_OFFSET_MS).getUTCHours();
+  if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) return true;
+  const shifted = new Date(now - graceMs + MSK_OFFSET_MS).getUTCHours();
+  return shifted >= OPEN_HOUR && shifted < CLOSE_HOUR;
+}
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS quiz_results (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -135,6 +148,13 @@ export async function handleQuizResults(request, env, readJson, json) {
   await ensureSchema(db);
 
   if (request.method === 'POST') {
+    if (!isWithinHours()) {
+      return json(423, {
+        ok: false,
+        code: 'outside_hours',
+        error: 'Результаты тестов принимаются только с 10:00 до 23:00 по Москве.'
+      });
+    }
     const body = await readJson(request);
     const result = buildResult(body);
     const cf = request.cf || {};

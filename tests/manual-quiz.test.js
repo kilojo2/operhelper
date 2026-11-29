@@ -73,3 +73,15 @@ test('telegram username is validated and normalized', () => {
     assert.equal(ManualQuiz.normalizeUsername(bad), '', `должен быть отклонён: ${bad}`);
   }
 });
+
+test('quiz is open only from 10:00 to 23:00 Moscow time', () => {
+  const msk = (h, m = 0) => Date.UTC(2026, 10, 29, h - 3, m);
+  assert.equal(ManualQuiz.isOpenAt(msk(9, 59)), false);
+  assert.equal(ManualQuiz.isOpenAt(msk(10, 0)), true);
+  assert.equal(ManualQuiz.isOpenAt(msk(15, 30)), true);
+  assert.equal(ManualQuiz.isOpenAt(msk(22, 59)), true);
+  assert.equal(ManualQuiz.isOpenAt(msk(23, 0)), false);
+  assert.equal(ManualQuiz.isOpenAt(Date.UTC(2026, 10, 29, 0, 30)), false); // 03:30 МСК
+  assert.equal(ManualQuiz.msUntilOpen(msk(9, 0)), 60 * 60 * 1000);
+  assert.equal(ManualQuiz.msUntilOpen(msk(23, 0)), 11 * 60 * 60 * 1000);
+});

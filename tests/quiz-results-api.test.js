@@ -46,3 +46,14 @@ test('results page and D1 binding are wired up', () => {
   assert.match(html, /showresults\.js/);
   assert.ok(fs.existsSync(path.join(root, 'src', 'showresults.js')));
 });
+
+test('server accepts results only from 10:00 to 23:10 Moscow time', async () => {
+  const { isWithinHours } = await load();
+  const msk = (h, m = 0) => Date.UTC(2026, 10, 29, h - 3, m);
+  assert.equal(isWithinHours(msk(9, 59)), false);
+  assert.equal(isWithinHours(msk(10, 0)), true);
+  assert.equal(isWithinHours(msk(22, 59)), true);
+  assert.equal(isWithinHours(msk(23, 5)), true);
+  assert.equal(isWithinHours(msk(23, 11)), false);
+  assert.equal(isWithinHours(Date.UTC(2026, 10, 29, 0, 0)), false); // 03:00 МСК
+});
