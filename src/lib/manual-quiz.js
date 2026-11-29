@@ -5,7 +5,8 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function createManualQuiz(root) {
   'use strict';
 
-  const STORAGE_KEY = 'oh_manual_quiz_v1';
+  const RESULTS_KEY = 'oh_manual_quiz_v1';
+  const STATE_KEY = 'oh_manual_quiz_state_v1';
   const PASS_RATIO = 0.7;
   let active = null;
 
@@ -35,41 +36,216 @@
     return total > 0 && correct / total >= PASS_RATIO;
   }
 
-  function loadResults() {
+  /* Telegram username: 5–32 символа, латиница, цифры и «_», начинается с буквы.
+     Принимаем «@name», «name» и ссылки t.me/name. Возвращаем без «@» или ''. */
+  function normalizeUsername(value) {
+    let text = String(value || '').trim();
+    text = text.replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\//i, '');
+    text = text.replace(/^@+/, '').replace(/[/?#].*$/, '');
+    return /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(text) && !/__/.test(text) && !text.endsWith('_')
+      ? text : '';
+  }
+
+  function readJson(key) {
     try {
-      const saved = JSON.parse(root.localStorage.getItem(STORAGE_KEY) || '{}');
-      return saved && typeof saved === 'object' ? saved : {};
+      const value = JSON.parse(root.localStorage.getItem(key) || '{}');
+      return value && typeof value === 'object' ? value : {};
     } catch { return {}; }
   }
 
-  function saveResult(slug, correct, total) {
-    try {
-      const results = loadResults();
-      const previous = results[slug];
-      if (!previous || correct / total >= previous.correct / previous.total) {
-        results[slug] = { correct, total, at: Date.now() };
-        root.localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
-      }
-    } catch { /* localStorage can be unavailable in private contexts */ }
+  function writeJson(key, value) {
+    try { root.localStorage.setItem(key, JSON.stringify(value)); }
+    catch { /* localStorage can be unavailable in private contexts */ }
+  }
+
+  function loadState() {
+    const state = readJson(STATE_KEY);
+    if (!state.progress || typeof state.progress !== 'object') state.progress = {};
+    return state;
+  }
+
+  function savedUsername() {
+    return normalizeUsername(loadState().username);
+  }
+
+  function saveUsername(username) {
+    const state = loadState();
+    state.username = username;
+    writeJson(STATE_KEY, state);
+  }
+
+  function getProgress(slug, quiz, username) {
+    const progress = loadState().progress[slug];
+    if (!progress || progress.username !== username || !Array.isArray(progress.answers)) return null;
+    const total = quiz.questions.length;
+    const answers = progress.answers.slice(0, total).map((value, index) => {
+      const answers = quiz.questions[index].answers;
+      return Number.isInteger(value) && value >= 0 && value < answers.length ? value : null;
+    });
+    const index = Number.isInteger(progress.index) ? Math.min(Math.max(progress.index, 0), total - 1) : 0;
+    if (!answers.some((value) => value != null)) return null;
+    return { index, answers };
+  }
+
+  function saveProgress() {
+    if (!active) return;
+    const state = loadState();
+    state.progress[active.slug] = {
+      username: active.username,
+      index: active.index,
+      answers: active.answers,
+      updatedAt: Date.now()
+    };
+    writeJson(STATE_KEY, state);
+  }
+
+  function clearProgress(slug) {
+    const state = loadState();
+    delete state.progress[slug];
+    writeJson(STATE_KEY, state);
+  }
+
+  function saveResult(slug, username, correct, total) {
+    const results = readJson(RESULTS_KEY);
+    const previous = results[slug];
+    if (!previous || !previous.total || correct / total >= previous.correct / previous.total) {
+      results[slug] = { username, correct, total, at: Date.now() };
+      writeJson(RESULTS_KEY, results);
+    }
   }
 
   function bestResultText(slug) {
-    const best = loadResults()[slug];
+    const best = readJson(RESULTS_KEY)[slug];
     if (!best || !best.total) return '';
     return `Лучший результат: ${best.correct}/${best.total}`;
   }
 
+  function answeredCount(answers) {
+    return answers.filter((value) => value != null).length;
+  }
+
+  function refreshTrigger(trigger) {
+    if (!trigger) return;
+    const best = trigger.querySelector('.manual-quiz-best');
+    if (best) best.textContent = bestResultText(trigger.dataset.slug);
+    const status = trigger.querySelector('.manual-quiz-status');
+    if (status) {
+      const quiz = getQuiz(trigger.dataset.slug);
+      const username = savedUsername();
+      const progress = quiz && username ? getProgress(trigger.dataset.slug, quiz, username) : null;
+      status.textContent = progress
+        ? `Не закончен: ${answeredCount(progress.answers)} из ${quiz.questions.length}` : '';
+    }
+  }
+
   function close() {
     if (!active) return;
+    if (active.stage === 'quiz') saveProgress();
     root.document.removeEventListener('keydown', active.onKey);
     active.overlay.remove();
     const trigger = active.trigger;
     active = null;
     if (trigger && root.document.contains(trigger)) {
-      const best = trigger.querySelector('.manual-quiz-best');
-      if (best) best.textContent = bestResultText(trigger.dataset.slug);
+      refreshTrigger(trigger);
       trigger.focus();
     }
+  }
+
+  function setHeaderUser() {
+    active.user.textContent = active.username ? '@' + active.username : '';
+  }
+
+  function renderIntro() {
+    const { quiz, body, slug } = active;
+    active.stage = 'intro';
+    body.replaceChildren();
+
+    const intro = element('div', 'manual-quiz-intro');
+    intro.append(
+      element('h3', '', 'Перед началом теста'),
+      element('p', 'manual-quiz-intro-text',
+        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
+    );
+
+    const label = element('label', 'manual-quiz-field');
+    label.appendChild(element('span', 'manual-quiz-field-label', 'Юзернейм в Telegram'));
+    const inputWrap = element('span', 'manual-quiz-input-wrap');
+    inputWrap.appendChild(element('span', 'manual-quiz-input-prefix', '@'));
+    const input = element('input', 'manual-quiz-input');
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'username';
+    input.maxLength = 64;
+    input.value = active.username || savedUsername();
+    inputWrap.appendChild(input);
+    label.appendChild(inputWrap);
+    const error = element('span', 'manual-quiz-field-error hidden',
+      'Введите юзернейм Telegram: 5–32 символа, латинские буквы, цифры и «_».');
+    label.appendChild(error);
+    intro.appendChild(label);
+
+    const resumeInfo = element('p', 'manual-quiz-resume-info hidden');
+    intro.appendChild(resumeInfo);
+
+    const actions = element('div', 'manual-quiz-actions intro');
+    const primary = element('button', 'btn primary', 'Начать тест');
+    primary.type = 'button';
+    const restart = element('button', 'btn ghost hidden', 'Начать заново');
+    restart.type = 'button';
+    actions.append(restart, primary);
+    intro.appendChild(actions);
+    body.appendChild(intro);
+
+    const updateResume = () => {
+      const username = normalizeUsername(input.value);
+      const progress = username ? getProgress(slug, quiz, username) : null;
+      resumeInfo.classList.toggle('hidden', !progress);
+      restart.classList.toggle('hidden', !progress);
+      primary.textContent = progress ? 'Продолжить тест' : 'Начать тест';
+      if (progress) {
+        resumeInfo.textContent =
+          `Есть незаконченная попытка: отвечено ${answeredCount(progress.answers)} из ${quiz.questions.length}.`;
+      }
+      return { username, progress };
+    };
+
+    const begin = (fresh) => {
+      const { username, progress } = updateResume();
+      if (!username) {
+        error.classList.remove('hidden');
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      saveUsername(username);
+      active.username = username;
+      setHeaderUser();
+      if (fresh || !progress) {
+        clearProgress(slug);
+        active.index = 0;
+        active.answers = [];
+      } else {
+        active.index = progress.index;
+        active.answers = progress.answers;
+      }
+      active.stage = 'quiz';
+      saveProgress();
+      renderQuestion();
+    };
+
+    input.addEventListener('input', () => {
+      error.classList.add('hidden');
+      input.removeAttribute('aria-invalid');
+      updateResume();
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); begin(false); }
+    });
+    primary.addEventListener('click', () => begin(false));
+    restart.addEventListener('click', () => begin(true));
+    updateResume();
+    input.focus();
   }
 
   function renderQuestion() {
@@ -95,6 +271,22 @@
       index + 1 < total ? 'Следующий вопрос →' : 'Показать результат');
     next.type = 'button';
 
+    const reveal = (answerIndex) => {
+      const correct = answerIndex === question.correctIndex;
+      Array.from(list.children).forEach((node, nodeIndex) => {
+        node.disabled = true;
+        if (nodeIndex === question.correctIndex) node.classList.add('correct');
+        else if (nodeIndex === answerIndex) node.classList.add('wrong');
+      });
+      explanation.replaceChildren(
+        element('strong', '', correct ? 'Верно!' : 'Неверно.'),
+        element('span', '', ' ' + (question.explanation || ''))
+      );
+      explanation.classList.toggle('is-wrong', !correct);
+      explanation.classList.remove('hidden');
+      next.classList.remove('hidden');
+    };
+
     question.answers.forEach((answer, answerIndex) => {
       const button = element('button', 'manual-quiz-answer');
       button.type = 'button';
@@ -105,47 +297,48 @@
       button.addEventListener('click', () => {
         if (answers[index] != null) return;
         answers[index] = answerIndex;
-        const correct = answerIndex === question.correctIndex;
-        Array.from(list.children).forEach((node, nodeIndex) => {
-          node.disabled = true;
-          if (nodeIndex === question.correctIndex) node.classList.add('correct');
-          else if (nodeIndex === answerIndex) node.classList.add('wrong');
-        });
-        explanation.replaceChildren(
-          element('strong', '', correct ? 'Верно!' : 'Неверно.'),
-          element('span', '', ' ' + (question.explanation || ''))
-        );
-        explanation.classList.toggle('is-wrong', !correct);
-        explanation.classList.remove('hidden');
-        next.classList.remove('hidden');
+        saveProgress();
+        reveal(answerIndex);
         next.focus();
       });
       list.appendChild(button);
     });
 
     next.addEventListener('click', () => {
-      active.index += 1;
-      if (active.index < total) renderQuestion();
-      else renderResult();
+      if (active.index + 1 < total) {
+        active.index += 1;
+        saveProgress();
+        renderQuestion();
+      } else {
+        renderResult();
+      }
     });
 
     body.append(progress, bar, text, list, explanation, next);
-    const first = list.querySelector('button');
-    if (first) first.focus();
+    if (answers[index] != null) {
+      reveal(answers[index]);
+      next.focus();
+    } else {
+      const first = list.querySelector('button');
+      if (first) first.focus();
+    }
   }
 
   function renderResult() {
-    const { quiz, body, answers, slug } = active;
+    const { quiz, body, answers, slug, username } = active;
+    active.stage = 'result';
     const total = quiz.questions.length;
     const correct = score(quiz.questions, answers);
     const passed = isPassed(correct, total);
-    saveResult(slug, correct, total);
+    clearProgress(slug);
+    saveResult(slug, username, correct, total);
     body.replaceChildren();
 
     const result = element('div', 'manual-quiz-result' + (passed ? ' passed' : ' failed'));
     result.append(
       element('div', 'manual-quiz-result-icon', passed ? '✓' : '✕'),
       element('h3', '', passed ? 'Тест пройден' : 'Тест не пройден'),
+      element('p', 'manual-quiz-result-user', '@' + username),
       element('p', 'manual-quiz-result-score',
         `${correct} из ${total} · ${Math.round((correct / total) * 100)}%`),
       element('p', 'manual-quiz-result-hint',
@@ -162,7 +355,7 @@
       mistakes.forEach(({ question, index, answer }) => {
         const item = element('div', 'manual-quiz-mistake');
         item.appendChild(element('strong', '', `${index + 1}. ${question.text}`));
-        item.appendChild(element('span', 'wrong', `Ваш ответ: ${question.answers[answer] || '—'}`));
+        item.appendChild(element('span', 'wrong', `Ваш ответ: ${answer != null ? question.answers[answer] : '—'}`));
         item.appendChild(element('span', 'correct', `Правильно: ${question.answers[question.correctIndex]}`));
         list.appendChild(item);
       });
@@ -172,7 +365,13 @@
     const actions = element('div', 'manual-quiz-actions');
     const retry = element('button', 'btn ghost', 'Пройти заново');
     retry.type = 'button';
-    retry.addEventListener('click', () => start(slug, active.trigger));
+    retry.addEventListener('click', () => {
+      active.index = 0;
+      active.answers = [];
+      active.stage = 'quiz';
+      saveProgress();
+      renderQuestion();
+    });
     const done = element('button', 'btn primary', 'Закрыть');
     done.type = 'button';
     done.addEventListener('click', close);
@@ -184,10 +383,7 @@
   function start(slug, trigger) {
     const quiz = getQuiz(slug);
     if (!quiz || !root.document) return;
-    if (active) {
-      root.document.removeEventListener('keydown', active.onKey);
-      active.overlay.remove();
-    }
+    if (active) close();
 
     const overlay = element('div', 'manual-quiz-overlay');
     const dialog = element('div', 'manual-quiz-dialog');
@@ -195,10 +391,14 @@
     dialog.setAttribute('aria-modal', 'true');
     dialog.setAttribute('aria-label', quiz.title);
     const head = element('div', 'manual-quiz-head');
-    head.appendChild(element('span', '', quiz.title));
+    const titleWrap = element('span', 'manual-quiz-head-title');
+    const user = element('small', 'manual-quiz-head-user');
+    titleWrap.append(element('span', '', quiz.title), user);
+    head.appendChild(titleWrap);
     const closeButton = element('button', 'manual-quiz-close', '✕');
     closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Закрыть тест');
+    closeButton.setAttribute('aria-label', 'Закрыть тест (прогресс сохранится)');
+    closeButton.title = 'Закрыть — прогресс сохранится';
     closeButton.addEventListener('click', close);
     head.appendChild(closeButton);
     const body = element('div', 'manual-quiz-body');
@@ -215,8 +415,11 @@
     root.document.addEventListener('keydown', onKey);
     root.document.body.appendChild(overlay);
 
-    active = { slug, quiz, overlay, body, trigger, onKey, index: 0, answers: [] };
-    renderQuestion();
+    active = {
+      slug, quiz, overlay, body, trigger, onKey, user,
+      stage: 'intro', username: savedUsername(), index: 0, answers: []
+    };
+    renderIntro();
   }
 
   function createButton(slug) {
@@ -233,11 +436,15 @@
     button.append(
       element('span', 'manual-quiz-button-icon', '✓'),
       copy,
-      element('span', 'manual-quiz-best', bestResultText(slug))
+      element('span', 'manual-quiz-status'),
+      element('span', 'manual-quiz-best')
     );
     button.addEventListener('click', () => start(slug, button));
+    refreshTrigger(button);
     return button;
   }
 
-  return Object.freeze({ has, createButton, start, close, score, isPassed, PASS_RATIO });
+  return Object.freeze({
+    has, createButton, start, close, score, isPassed, normalizeUsername, PASS_RATIO
+  });
 });

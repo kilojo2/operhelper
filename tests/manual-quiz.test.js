@@ -63,3 +63,13 @@ test('scoring and pass threshold', () => {
   assert.equal(ManualQuiz.isPassed(6, 10), false);
   assert.equal(ManualQuiz.isPassed(0, 0), false);
 });
+
+test('telegram username is validated and normalized', () => {
+  assert.equal(ManualQuiz.normalizeUsername('@Operator_01'), 'Operator_01');
+  assert.equal(ManualQuiz.normalizeUsername('  operator01 '), 'operator01');
+  assert.equal(ManualQuiz.normalizeUsername('https://t.me/operator01'), 'operator01');
+  assert.equal(ManualQuiz.normalizeUsername('t.me/operator01?start=1'), 'operator01');
+  for (const bad of ['', '@', 'abc', '1operator', 'опер_тор', 'oper ator', 'operator_', 'op__erator', 'a'.repeat(33)]) {
+    assert.equal(ManualQuiz.normalizeUsername(bad), '', `должен быть отклонён: ${bad}`);
+  }
+});
