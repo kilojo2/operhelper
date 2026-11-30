@@ -52,6 +52,7 @@
     $$('.tab-page').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + name));
     if (name === 'experience' && window.ExperienceTab) ExperienceTab.load();
     if (name === 'manuals' && window.Manuals) window.Manuals.onShow();
+    if (name === 'help' && window.Troubleshoot) window.Troubleshoot.onShow();
   };
 
   function initTabs() {

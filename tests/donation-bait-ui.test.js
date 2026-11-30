@@ -133,11 +133,12 @@ test('donation-bait layout defines desktop cards and a responsive mobile collaps
   assert.match(css, /\.db-(?:alternatives-grid|followup-grid)\s*\{[\s\S]{0,240}grid-template-columns\s*:/);
 });
 
-test('donation bait stays inside Generator while Manuals is the seventh top-level destination', () => {
+test('donation bait stays inside Generator; Manuals and Help are top-level destinations', () => {
   const nav = html.match(/<nav id=["']tabs["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
   const buttons = nav.match(/<button\b[^>]*class=["'][^"']*\btab\b[^"']*["']/gi) || [];
 
-  assert.equal(buttons.length, 7);
+  assert.equal(buttons.length, 8);
   assert.match(nav, /data-tab=["']manuals["']/i);
+  assert.match(nav, /data-tab=["']help["']/i);
   assert.doesNotMatch(nav, /data-tab=["'](?:donation|bait|donation-bait)["']/i);
 });

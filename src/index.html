@@ -40,6 +40,22 @@
     <path d="M4 6h6M14 6h6M4 12h10M18 12h2M4 18h2M10 18h10"/>
     <circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>
   </symbol>
+  <symbol id="nav-lifebuoy" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
+    <path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>
+  </symbol>
+  <symbol id="ts-ban" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>
+  </symbol>
+  <symbol id="ts-online" viewBox="0 0 24 24">
+    <path d="m3 7 6 6 4-4 8 8"/><path d="M21 11v6h-6"/>
+  </symbol>
+  <symbol id="ts-toy" viewBox="0 0 24 24">
+    <rect x="9" y="4" width="6" height="16" rx="3"/><path d="M5.5 9v6M18.5 9v6M2.5 10.5v3M21.5 10.5v3"/>
+  </symbol>
+  <symbol id="ts-member" viewBox="0 0 24 24">
+    <circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0"/><path d="M20 8v5M20 16.5v.01"/>
+  </symbol>
   <symbol id="ui-copy" viewBox="0 0 24 24">
     <rect x="8" y="8" width="11" height="11" rx="2"/>
     <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
@@ -77,6 +93,7 @@
     <button class="tab" data-tab="goalsgen"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-wand"></use></svg></span><span class="tab-label">Генератор</span></button>
     <button class="tab" data-tab="experience"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-chart"></use></svg></span><span class="tab-label">Опыт</span></button>
     <button class="tab" data-tab="settings"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-sliders"></use></svg></span><span class="tab-label">Настройки</span></button>
+    <button class="tab tab-help" data-tab="help"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-lifebuoy"></use></svg></span><span class="tab-label">Решение проблем</span><span class="tab-label-short">Решения</span></button>
   </nav>
   <div class="rail-footer">
     <div class="system-state"><i></i><span>Система готова</span></div>
@@ -598,6 +615,21 @@
   </div>
 </section>
 
+<!-- ===================== РЕШЕНИЕ ПРОБЛЕМ ===================== -->
+<section id="tab-help" class="tab-page hidden">
+  <header class="page-intro">
+    <span class="eyebrow">Быстрая помощь</span>
+    <h1>Решение проблем</h1>
+    <p class="page-desc">Выберите ситуацию или опишите её своими словами — покажем, что делать по шагам и где прочитать подробнее в мануалах.</p>
+  </header>
+  <div class="ts-search">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+    <input id="tsSearch" type="search" autocomplete="off" placeholder="Например: забанили, мало зрителей, Lovense не вибрирует, просит бесплатно" aria-label="Поиск по ситуациям">
+  </div>
+  <div id="tsChips" class="pill-row ts-chips" role="group" aria-label="Частые ситуации"></div>
+  <div id="tsRoot" aria-live="polite"></div>
+</section>
+
 </main>
 
 <!-- Модалка при добавлении чата -->
@@ -630,6 +662,8 @@
 <script src="lib/quiz-schedule.js"></script>
 <script src="lib/manual-quiz.js"></script>
 <script src="lib/manuals.js"></script>
+<script src="lib/troubleshoot-data.js"></script>
+<script src="lib/troubleshoot.js"></script>
 <script src="prompts.js"></script>
 <script src="assistant.js"></script>
 <script src="app.js"></script>
