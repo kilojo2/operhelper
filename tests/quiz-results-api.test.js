@@ -57,3 +57,13 @@ test('server accepts results only from 10:00 to 23:10 Moscow time', async () => 
   assert.equal(isWithinHours(msk(23, 11)), false);
   assert.equal(isWithinHours(Date.UTC(2026, 10, 29, 0, 0)), false); // 03:00 МСК
 });
+
+test('server accepts results all night inside the special window', async () => {
+  const { isWithinHours } = await load();
+  const at = (month, d, h, m = 0) => Date.UTC(2026, month - 1, d, h - 3, m);
+  assert.equal(isWithinHours(at(11, 30, 23, 45)), true);
+  assert.equal(isWithinHours(at(12, 1, 4, 0)), true);
+  assert.equal(isWithinHours(at(12, 1, 23, 5)), true);   // запас после 23:00
+  assert.equal(isWithinHours(at(12, 1, 23, 11)), false);
+  assert.equal(isWithinHours(at(12, 2, 4, 0)), false);
+});

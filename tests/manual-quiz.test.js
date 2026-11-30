@@ -16,6 +16,7 @@ function load(file) {
 
 const quizzes = load('manual-quizzes.js').ManualQuizzes;
 const manuals = load('manuals-data.js').ManualsData;
+require('../src/lib/quiz-schedule.js');
 const ManualQuiz = require('../src/lib/manual-quiz.js');
 
 test('quizzes exist for Chaturbate, Stripchat, model communication and dictionary', () => {
@@ -84,4 +85,21 @@ test('quiz is open only from 10:00 to 23:00 Moscow time', () => {
   assert.equal(ManualQuiz.isOpenAt(Date.UTC(2026, 10, 29, 0, 30)), false); // 03:30 МСК
   assert.equal(ManualQuiz.msUntilOpen(msk(9, 0)), 60 * 60 * 1000);
   assert.equal(ManualQuiz.msUntilOpen(msk(23, 0)), 11 * 60 * 60 * 1000);
+});
+
+test('special window opens quizzes round the clock 21:30 MSK 30.11 – 21:30 MSK 01.12', () => {
+  const at = (day, h, m = 0) => Date.UTC(2026, day.month - 1, day.d, h - 3, m);
+  const nov30 = { month: 11, d: 30 };
+  const dec1 = { month: 12, d: 1 };
+  const dec2 = { month: 12, d: 2 };
+  assert.equal(ManualQuiz.isOpenAt(at(nov30, 21, 29)), true);   // обычные часы
+  assert.equal(ManualQuiz.isOpenAt(at(nov30, 23, 30)), true);   // ночью — особое окно
+  assert.equal(ManualQuiz.isOpenAt(at(dec1, 3, 0)), true);
+  assert.equal(ManualQuiz.isOpenAt(at(dec1, 9, 59)), true);
+  assert.equal(ManualQuiz.isOpenAt(at(dec1, 21, 29)), true);
+  assert.equal(ManualQuiz.isOpenAt(at(dec1, 23, 30)), false);   // окно кончилось, обычный режим
+  assert.equal(ManualQuiz.isOpenAt(at(dec2, 3, 0)), false);
+  const special = globalThis.QuizSchedule.specialWindowAt(at(dec1, 3, 0));
+  assert.equal(globalThis.QuizSchedule.formatTime(special.to), '21:30');
+  assert.equal(globalThis.QuizSchedule.formatDate(special.to), '1 декабря');
 });

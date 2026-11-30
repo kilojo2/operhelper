@@ -1,19 +1,16 @@
 import '../src/lib/manual-quizzes.js';
+import '../src/lib/quiz-schedule.js';
 
 const USERNAME_RE = /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/;
 const MAX_LIST = 2000;
-const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
-const OPEN_HOUR = 10;
-const CLOSE_HOUR = 23;
 // Запас после закрытия: тест, законченный в 22:59, успеет отправиться.
 const CLOSE_GRACE_MS = 10 * 60 * 1000;
 
-/* Приём результатов: 10:00–23:00 по Москве (+10 минут запаса после 23:00). */
+/* Приём результатов — по общему расписанию src/lib/quiz-schedule.js
+   (10:00–23:00 МСК и разовые окна без перерыва) + 10 минут запаса после закрытия. */
 export function isWithinHours(now = Date.now(), graceMs = CLOSE_GRACE_MS) {
-  const hour = new Date(now + MSK_OFFSET_MS).getUTCHours();
-  if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) return true;
-  const shifted = new Date(now - graceMs + MSK_OFFSET_MS).getUTCHours();
-  return shifted >= OPEN_HOUR && shifted < CLOSE_HOUR;
+  const schedule = globalThis.QuizSchedule;
+  return schedule.isOpenAt(now) || schedule.isOpenAt(now - graceMs);
 }
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS quiz_results (

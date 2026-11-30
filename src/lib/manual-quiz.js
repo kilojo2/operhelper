@@ -10,16 +10,35 @@
   const OUTBOX_KEY = 'oh_manual_quiz_outbox_v1';
   const SUBMIT_URL = '/api/quiz/results';
   const PASS_RATIO = 0.7;
-  // Тесты доступны только в рабочее время по Москве (UTC+3, без перехода на летнее время).
-  const OPEN_HOUR = 10;
-  const CLOSE_HOUR = 23;
-  const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
+  // Расписание — в lib/quiz-schedule.js (общее с сервером): обычно 10:00–23:00 МСК
+  // плюс разовые окна, когда тесты открыты без перерыва.
   const HOURS_TEXT = '10:00–23:00 МСК';
   let active = null;
 
+  // Запасной вариант, если файл расписания не загрузился: только обычные часы.
+  const FALLBACK_SCHEDULE = {
+    isOpenAt(now) {
+      const hour = new Date(now + 3 * 60 * 60 * 1000).getUTCHours();
+      return hour >= 10 && hour < 23;
+    },
+    specialWindowAt() { return null; },
+    nextOpenAt(now) {
+      const offset = 3 * 60 * 60 * 1000;
+      const msk = new Date(now + offset);
+      let next = Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate(), 10) - offset;
+      if (next <= now) next += 24 * 60 * 60 * 1000;
+      return this.isOpenAt(now) ? now : next;
+    },
+    formatTime() { return ''; },
+    formatDate() { return ''; }
+  };
+
+  function schedule() {
+    return root.QuizSchedule || FALLBACK_SCHEDULE;
+  }
+
   function isOpenAt(now) {
-    const hour = new Date(now + MSK_OFFSET_MS).getUTCHours();
-    return hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+    return schedule().isOpenAt(now);
   }
 
   function isOpen() {
@@ -27,10 +46,24 @@
   }
 
   function msUntilOpen(now) {
-    const msk = new Date(now + MSK_OFFSET_MS);
-    let target = Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate(), OPEN_HOUR);
-    if (msk.getUTCHours() >= OPEN_HOUR) target += 24 * 60 * 60 * 1000;
-    return target - msk.getTime();
+    return Math.max(0, schedule().nextOpenAt(now) - now);
+  }
+
+  /* Текст о режиме: во время особого окна — до какого времени тесты открыты без перерыва. */
+  function scheduleText(now) {
+    const plan = schedule();
+    const special = plan.specialWindowAt(now);
+    if (special) {
+      return `Сейчас тесты открыты круглосуточно — до ${plan.formatTime(special.to)} МСК ${plan.formatDate(special.to)}.`;
+    }
+    return 'Тесты доступны с 10:00 до 23:00 МСК.';
+  }
+
+  function nextOpenLabel(now) {
+    const plan = schedule();
+    const next = plan.nextOpenAt(now);
+    const time = plan.formatTime(next);
+    return time ? `${time} МСК` : '10:00 МСК';
   }
 
   function untilOpenText(now) {
@@ -179,9 +212,15 @@
     }
     const hours = trigger.querySelector('.manual-quiz-hours');
     if (hours) {
-      const open = isOpen();
-      hours.textContent = open ? `Доступен ${HOURS_TEXT}` : `Закрыт · откроется в 10:00 МСК`;
+      const now = Date.now();
+      const open = isOpenAt(now);
+      const plan = schedule();
+      const special = plan.specialWindowAt(now);
+      hours.textContent = special
+        ? `Открыт круглосуточно до ${plan.formatTime(special.to)} МСК ${plan.formatDate(special.to)}`
+        : open ? `Доступен ${HOURS_TEXT}` : `Закрыт · откроется в ${nextOpenLabel(now)}`;
       hours.classList.toggle('is-closed', !open);
+      hours.classList.toggle('is-special', Boolean(special));
     }
   }
 
@@ -285,7 +324,7 @@
     box.append(
       element('div', 'manual-quiz-closed-icon', '🕙'),
       element('h3', '', interrupted ? 'Время для прохождения закончилось' : 'Тест сейчас недоступен'),
-      element('p', '', `Тесты можно проходить только с 10:00 до 23:00 по московскому времени. Откроется через ${untilOpenText(Date.now())}.`)
+      element('p', '', `Тесты можно проходить с 10:00 до 23:00 по московскому времени. Откроется в ${nextOpenLabel(Date.now())} — через ${untilOpenText(Date.now())}.`)
     );
     if (interrupted && answered) {
       box.appendChild(element('p', 'manual-quiz-closed-note',
@@ -315,7 +354,7 @@
     intro.append(
       element('h3', '', 'Перед началом теста'),
       element('p', 'manual-quiz-intro-text',
-        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. Тесты доступны с 10:00 до 23:00 МСК. Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
+        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. ${scheduleText(Date.now())} Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
     );
 
     const label = element('label', 'manual-quiz-field');
