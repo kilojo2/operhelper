@@ -155,7 +155,7 @@ ipcMain.handle('data:get', () => {
   const cats = (Array.isArray(tipMenu) ? tipMenu : []).filter((c) => c && c.id !== 'goals');
   if (goalsCat && Array.isArray(goalsCat.items)) cats.push(goalsCat);
   return {
-    invitesRaw: readDataFile('Зазывы в приват.txt'),
+    invitesRaw: readDataFile('private-invites.txt'),
     tipMenu: cats,
     goalBank
   };

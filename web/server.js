@@ -455,7 +455,7 @@ async function handleApi(req, res, pathname) {
     let tipMenu = [];
     try { tipMenu = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'tipmenu.json'), 'utf-8')); } catch { /* пусто */ }
     let invitesRaw = '';
-    try { invitesRaw = fs.readFileSync(path.join(DATA_DIR, 'Зазывы в приват.txt'), 'utf-8'); } catch { /* пусто */ }
+    try { invitesRaw = fs.readFileSync(path.join(DATA_DIR, 'private-invites.txt'), 'utf-8'); } catch { /* пусто */ }
     let goalsCat = null;
     try { goalsCat = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'goals.json'), 'utf-8')); } catch { /* пусто */ }
     let goalBank = {};

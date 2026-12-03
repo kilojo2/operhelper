@@ -8,8 +8,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
 
   const REQUIRED_ASSISTANT_BLOCKS = [
-    'АНАЛИЗ', 'СТРАТЕГИЯ', 'ОТВЕТ', 'АЛЬТЕРНАТИВА 1',
-    'АЛЬТЕРНАТИВА 2', 'ПРОГНОЗ', 'ПОЧЕМУ'
+    'ANALYSIS', 'STRATEGY', 'RESPONSE', 'ALTERNATIVE 1',
+    'ALTERNATIVE 2', 'FORECAST', 'WHY'
   ];
 
   /* Разбор ответа модели на блоки [ЗАГОЛОВОК] ... содержимое */
@@ -36,9 +36,9 @@
     const missing = REQUIRED_ASSISTANT_BLOCKS.filter((name) => !blocks[name]);
     const duplicates = REQUIRED_ASSISTANT_BLOCKS.filter((name) => counts[name] > 1);
     const issues = [];
-    if (missing.length) issues.push('нет блоков: ' + missing.join(', '));
-    if (duplicates.length) issues.push('повторяются блоки: ' + duplicates.join(', '));
-    if ((blocks['ОТВЕТ'] || '').length > 420) issues.push('блок ОТВЕТ длиннее 420 символов');
+    if (missing.length) issues.push('missing blocks: ' + missing.join(', '));
+    if (duplicates.length) issues.push('repeated blocks: ' + duplicates.join(', '));
+    if ((blocks['RESPONSE'] || '').length > 420) issues.push('the RESPONSE block is longer than 420 characters');
     return { valid: issues.length === 0, issues, missing, duplicates, blocks };
   }
 

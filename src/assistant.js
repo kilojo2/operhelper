@@ -34,14 +34,14 @@
       localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
       return true;
     } catch (e) {
-      console.warn('Не удалось сохранить чаты:', e);
+      console.warn('Could not save chats:', e);
       return false;
     }
   }
   function scheduleSaveChats() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      if (!saveChats()) setStatus('Не удалось сохранить историю: хранилище браузера переполнено', true);
+      if (!saveChats()) setStatus('Could not save history: browser storage is full', true);
     }, 300);
   }
   function touch(c) { if (c) c.updatedAt = Date.now(); }
@@ -59,7 +59,7 @@
 
   function normalizeChatTitle(value, fallback) {
     const title = String(value || '').replace(/\s+/g, ' ').trim();
-    return (title || fallback || 'Без имени').slice(0, MAX_CHAT_TITLE_LENGTH);
+    return (title || fallback || 'Untitled').slice(0, MAX_CHAT_TITLE_LENGTH);
   }
 
   function commitChatTitle(c, value, syncHeader) {
@@ -73,7 +73,7 @@
   function newChatObj() {
     return {
       id: 'c' + Date.now() + Math.floor(Math.random() * 10000),
-      title: 'Чат ' + (chats.length + 1),
+      title: 'Chat ' + (chats.length + 1),
       history: '', strategy: 'auto', chatMode: 'auto', lastResult: '', replyTone: 'softer',
       sentReplyDraft: '', newMessageDraft: '',
       expId: null, expResult: '',
@@ -94,8 +94,8 @@
       const renameBtn = document.createElement('button');
       renameBtn.type = 'button';
       renameBtn.className = 'chat-rename-btn';
-      renameBtn.title = 'Переименовать чат';
-      renameBtn.setAttribute('aria-label', `Переименовать чат «${c.title}»`);
+      renameBtn.title = 'Rename chat';
+      renameBtn.setAttribute('aria-label', `Rename chat “${c.title}»`);
       renameBtn.innerHTML = '<svg aria-hidden="true"><use href="#ui-edit"></use></svg>';
       div.append(dot, name, renameBtn);
       div.addEventListener('click', () => openChat(c.id));
@@ -112,7 +112,7 @@
     input.className = 'chat-rename-input';
     input.value = c.title;
     input.maxLength = MAX_CHAT_TITLE_LENGTH;
-    input.setAttribute('aria-label', `Новое название чата «${c.title}»`);
+    input.setAttribute('aria-label', `New name for chat “${c.title}»`);
     name.replaceWith(input);
     button.classList.add('editing');
 
@@ -217,7 +217,7 @@
     chip.className = chipClass(result.strategy);
     $('#strategyCard').classList.toggle('hidden', !result.strategy);
 
-    $('#mainAnswer').textContent = result.reply || '(ассистент не вернул блок [ОТВЕТ])';
+    $('#mainAnswer').textContent = result.reply || '(the assistant did not return a [RESPONSE] block)';
     $('#altAnswer1').textContent = result.alternatives[0] || '—';
     $('#altAnswer2').textContent = result.alternatives[1] || '—';
 
@@ -231,14 +231,14 @@
 
       const isOpening = !String(c.history || '').trim();
       $('#continuationTitle').textContent = isOpening
-        ? 'Продолжить после первого ответа'
-        : 'Продолжить этот диалог';
+        ? 'Continue after the first message'
+        : 'Continue this dialog';
       $('#continuationDescription').textContent = isOpening
-        ? 'Первое сообщение готово. Когда пользователь ответит, вставьте только его новую реплику.'
-        : 'Прошлая история уже сохранена. Добавьте только новый обмен сообщениями.';
+        ? 'The first message is ready. When the user replies, paste only their new message.'
+        : 'The previous history is already saved. Add only the new exchange of messages.';
       $('#continuationContextChip').textContent = isOpening
-        ? 'Начало диалога'
-        : 'Контекст сохранён';
+        ? 'Start of the dialog'
+        : 'Context saved';
     }
 
     document.querySelectorAll('.copy-answer-btn').forEach((btn) => {
@@ -275,7 +275,7 @@
     const hist = (opts.historyOverride !== undefined
       ? opts.historyOverride : $('#historyInput').value).trim();
     if (!hist && !opts.opening) {
-      setStatus('⚠️ Сначала вставьте историю чата или нажмите «Первое сообщение»', true);
+      setStatus('⚠️ First paste the chat history or press “First message”', true);
       return false;
     }
 
@@ -288,7 +288,7 @@
     const cfg = (window.AppState && AppState.config) || {};
     const adultProfile = Prompts.getAdultProfileState(cfg.profile || {});
     if (!adultProfile.confirmed) {
-      setStatus('❌ Укажите подтверждённый возраст модели от 18 до 99 лет в настройках', true);
+      setStatus('❌ Set the model’s verified age (18 to 99) in Settings', true);
       if (window.switchTab) window.switchTab('settings');
       return false;
     }
@@ -297,7 +297,7 @@
     // сервере (cfg.hasKey об этом не знает) — не блокируем, сервер вернёт ошибку сам.
     const isWeb = document.documentElement.classList.contains('web');
     if (!isWeb && !cfg.hasKey && !(cfg.apiKey && String(cfg.apiKey).trim())) {
-      setStatus('❌ Нет API-ключа DeepSeek — откройте вкладку «Настройки»', true);
+      setStatus('❌ No DeepSeek API key — open the “Settings” tab', true);
       if (window.switchTab) window.switchTab('settings');
       return false;
     }
@@ -307,10 +307,10 @@
     setAnalysisInputsBusy(true);
     setReplyControlsBusy(true);
     setStatus(opts.opening
-      ? 'Создаю естественное первое сообщение в стиле модели...'
+      ? 'Writing a natural first message in the model’s style...'
       : opts.continuation
-        ? 'Учитываю сохранённую историю и новое сообщение пользователя...'
-        : '⏳ Ассистент изучает юзера, продумывает его возможные ответы и выбирает лучшую линию...');
+        ? 'Taking into account the saved history and the user’s new message...'
+        : '⏳ The assistant is studying the user, thinking through their possible replies and choosing the best line...');
 
     // Фаза 2: подтягиваем похожие успешные диалоги и статистику из базы опыта
     let expBlock = '';
@@ -360,7 +360,7 @@
       function inspectDraft(content) {
         const format = Parser.validateAssistantResponse(content);
         const policy = Prompts.validateReplyPolicy(
-          format.blocks['ОТВЕТ'] || '', conversationState, cfg.profile || {});
+          format.blocks['RESPONSE'] || '', conversationState, cfg.profile || {});
         return {
           valid: format.valid && policy.valid,
           issues: format.issues.concat(policy.issues),
@@ -372,13 +372,13 @@
       let inspection = inspectDraft(content);
       if (!inspection.valid) {
         if (activeId === chatId) {
-          setStatus('⏳ Проверяю структуру и мягкость ответа, исправляю замечания...');
+          setStatus('⏳ Checking the structure and softness of the response, fixing issues...');
         }
-        const correction = `Исправь предыдущий черновик. Замечания валидатора: ${inspection.issues.join('; ')}. ` +
+        const correction = `Fix the previous draft. Validator notes: ${inspection.issues.join('; ')}. ` +
           (opts.opening
-            ? 'Это первое сообщение без истории: сохрани CONNECT и PUBLIC_WARMUP, не упоминай приват, оплату или неизвестные факты. '
-            : 'Сохрани стадию и голос модели, убери давление и недопустимый CTA. ') +
-          'Верни все обязательные блоки. Ничего не пиши вне блоков.';
+            ? 'This is the first message without history: keep CONNECT and PUBLIC_WARMUP, do not mention private, payment or unknown facts. '
+            : 'Keep the stage and the model’s voice, remove pressure and any disallowed CTA. ') +
+          'Return all required blocks. Do not write anything outside the blocks.';
         res = await window.api.chat({
           model: cfg.model || 'deepseek-chat',
           temperature: Math.min(0.8, temperature),
@@ -400,7 +400,7 @@
       if (opts.commitHistoryOnSuccess) {
         if (targetChat.history !== opts.expectedHistory ||
             targetChat.lastResult !== opts.expectedResult) {
-          throw new Error('Диалог изменился во время генерации. Проверьте историю и повторите запрос.');
+          throw new Error('The dialog changed during generation. Check the history and try again.');
         }
         targetChat.history = hist;
       }
@@ -419,15 +419,15 @@
         renderResult(content);
         if (inspection.valid) {
           const message = opts.opening
-            ? 'Готово. Первое сообщение подготовлено в стиле модели — выберите и скопируйте вариант.'
+            ? 'Done. The first message is prepared in the model’s style — pick and copy a variant.'
             : opts.continuation
-              ? 'Готово. Новое сообщение добавлено к сохранённой истории, следующий ответ подготовлен.'
-              : '✅ Готово! Ответ проверен по стадии диалога и профилю модели.' +
-                (expCount ? ` (опыт: подмешано примеров — ${expCount})` : '');
+              ? 'Done. The new message was added to the saved history, the next reply is prepared.'
+              : '✅ Done! The response was checked against the dialog stage and the model profile.' +
+                (expCount ? ` (experience: examples mixed in — ${expCount})` : '');
           setStatus(message);
         } else {
-          setStatus('⚠️ Ответ создан, но автоматическая проверка нашла: ' +
-            inspection.issues.join('; ') + '. Проверьте текст перед отправкой.', true);
+          setStatus('⚠️ The response was created, but the automatic check found: ' +
+            inspection.issues.join('; ') + '. Check the text before sending.', true);
         }
       }
       return true;
@@ -446,7 +446,7 @@
     if (!c) return false;
 
     if ($('#historyInput').value.trim()) {
-      setStatus('Первое сообщение доступно только для нового диалога без истории.', true);
+      setStatus('The first message is only available for a new dialog without history.', true);
       $('#historyInput').focus();
       return false;
     }
@@ -463,25 +463,25 @@
   async function continueConversation() {
     const c = getActive();
     if (!c || !c.lastResult) {
-      setStatus('Сначала выполните полный анализ диалога.', true);
+      setStatus('Run a full dialog analysis first.', true);
       return false;
     }
 
     const sentReply = $('#sentReplyInput').value.trim();
     const userMessage = $('#newUserMessageInput').value.trim();
     if (!sentReply) {
-      setStatus('Укажите фразу, которую вы отправили пользователю.', true);
+      setStatus('Enter the phrase you sent to the user.', true);
       $('#sentReplyInput').focus();
       return false;
     }
     if (!userMessage) {
-      setStatus('Вставьте новое сообщение пользователя.', true);
+      setStatus('Paste the user’s new message.', true);
       $('#newUserMessageInput').focus();
       return false;
     }
     if (sentReply.length > AssistantResult.MAX_TURN_MESSAGE_LENGTH ||
         userMessage.length > AssistantResult.MAX_TURN_MESSAGE_LENGTH) {
-      setStatus('Каждое новое сообщение должно быть короче 4000 символов.', true);
+      setStatus('Each new message must be shorter than 4000 characters.', true);
       return false;
     }
 
@@ -492,7 +492,7 @@
     try {
       nextHistory = AssistantResult.appendConversationTurn(baseHistory, sentReply, userMessage);
     } catch (error) {
-      setStatus('Не удалось добавить новый ход диалога: ' + error.message, true);
+      setStatus('Could not add a new dialog turn: ' + error.message, true);
       return false;
     }
 
@@ -521,7 +521,7 @@
     [variants.reply, ...variants.alternatives].forEach((reply, index) => {
       const check = Prompts.validateReplyPolicy(reply, state, profile);
       check.issues.forEach((issue) => {
-        const label = index === 0 ? 'основной вариант' : `альтернатива ${index}`;
+        const label = index === 0 ? 'main variant' : `alternative ${index}`;
         issues.push(`${label}: ${issue}`);
       });
     });
@@ -531,21 +531,21 @@
   async function regenerateReply() {
     const c = getActive();
     if (!c || !c.lastResult) {
-      setStatus('Сначала выполните полный анализ диалога.', true);
+      setStatus('Run a full dialog analysis first.', true);
       return;
     }
 
     const sourceResult = c.lastResult;
     const current = AssistantResult.toViewModel(sourceResult);
     if (!current.complete) {
-      setStatus('Не удалось изменить только ответ: в исходном результате не хватает готовых вариантов.', true);
+      setStatus('Could not change only the reply: the original result is missing ready-made variants.', true);
       return;
     }
 
     const cfg = (window.AppState && AppState.config) || {};
     const adultProfile = Prompts.getAdultProfileState(cfg.profile || {});
     if (!adultProfile.confirmed) {
-      setStatus('Укажите подтверждённый возраст модели от 18 до 99 лет в настройках.', true);
+      setStatus('Set the model’s verified age (18 to 99) in Settings.', true);
       return;
     }
 
@@ -571,7 +571,7 @@
     analyzeButton.disabled = true;
     setAnalysisInputsBusy(true);
     setReplyControlsBusy(true);
-    setStatus('Создаю новую формулировку, не меняя анализ диалога...');
+    setStatus('Creating a new wording without changing the dialog analysis...');
 
     try {
       const baseMessages = prompt.messages;
@@ -585,8 +585,8 @@
           { role: 'assistant', content: previousContent || '{}' },
           {
             role: 'user',
-            content: 'Исправь только JSON. Замечания валидатора: ' + lastIssues.join('; ') +
-              '. Верни неповторяющиеся reply и ровно две alternatives, соблюдая ту же стадию и все ограничения.'
+            content: 'Fix only the JSON. Validator notes: ' + lastIssues.join('; ') +
+              '. Return a non-repeating reply and exactly two alternatives, keeping the same stage and all restrictions.'
           }
         ]);
         const res = await window.api.chat({
@@ -596,7 +596,7 @@
           responseFormat: 'json_object',
           messages
         });
-        if (!res.ok) throw new Error(res.error || 'Сервис генерации вернул ошибку.');
+        if (!res.ok) throw new Error(res.error || 'The generation service returned an error.');
         previousContent = res.content;
 
         try {
@@ -613,12 +613,12 @@
       }
 
       if (!variants) {
-        throw new Error('Новая версия не прошла проверку: ' + lastIssues.join('; '));
+        throw new Error('The new version failed the check: ' + lastIssues.join('; '));
       }
 
       const targetChat = chats.find((chat) => chat.id === chatId);
       if (!targetChat || targetChat.lastResult !== sourceResult) {
-        throw new Error('Исходный ответ уже изменился. Запустите перегенерацию ещё раз.');
+        throw new Error('The original response has already changed. Run the regeneration again.');
       }
       targetChat.lastResult = AssistantResult.replaceReplyBlocks(sourceResult, variants);
       targetChat.replyTone = tone;
@@ -628,10 +628,10 @@
 
       if (activeId === chatId) {
         renderResult(targetChat.lastResult);
-        setStatus('Готово. Изменены только три готовые фразы; служебный анализ сохранён.');
+        setStatus('Done. Only the three ready-made phrases were changed; the internal analysis was kept.');
       }
     } catch (error) {
-      if (activeId === chatId) setStatus(error.message || 'Не удалось обновить ответ.', true);
+      if (activeId === chatId) setStatus(error.message || 'Could not update the response.', true);
     } finally {
       button.classList.remove('is-loading');
       analyzeButton.disabled = false;
@@ -645,7 +645,7 @@
     invitesRawText = raw || '';
     invitesLib = Parser.parseInvites(invitesRawText)
       .filter((item) => Prompts.isSafeInvitePhrase(item.en));
-    $('#libCount').textContent = invitesLib.length + ' фраз';
+    $('#libCount').textContent = invitesLib.length + ' phrases';
     renderLib('');
   }
 
@@ -662,12 +662,12 @@
       const ru = document.createElement('div'); ru.className = 'lib-ru'; ru.textContent = item.ru || '';
       const btn = document.createElement('button');
       btn.className = 'btn small ghost'; btn.textContent = '📋';
-      btn.title = 'Копировать английский вариант';
+      btn.title = 'Copy';
       btn.addEventListener('click', () => window.copyText(item.en));
       row.append(en, ru, btn);
       box.appendChild(row);
     }
-    if (!list.length) box.innerHTML = '<div class="pane-note">Ничего не найдено</div>';
+    if (!list.length) box.innerHTML = '<div class="pane-note">Nothing found</div>';
   }
 
   /* ---------- База опыта: сохранение чата и отметка исхода ---------- */
@@ -683,7 +683,7 @@
     }
     saveBtn.classList.add('hidden');
     outBtns.classList.remove('hidden');
-    st.textContent = '💾 В базе опыта, №' + c.expId;
+    st.textContent = '💾 In the experience base, #' + c.expId;
     document.querySelectorAll('#expOutcomeBtns .outcome').forEach((b) =>
       b.classList.toggle('active', b.dataset.outcome === c.expResult));
   }
@@ -693,7 +693,7 @@
     if (!c) return;
     const hist = ($('#historyInput').value || '').trim();
     if (hist.length < 5) {
-      $('#expStatus').textContent = '⚠️ Сначала вставьте историю чата';
+      $('#expStatus').textContent = '⚠️ First paste the chat history';
       return;
     }
     c.history = hist;
@@ -710,12 +710,12 @@
         profileName: String(cfg.profile && cfg.profile.name || ''),
         platform: ''
       });
-      if (!res.ok) throw new Error(res.error || 'Ошибка сохранения');
+      if (!res.ok) throw new Error(res.error || 'Saving error');
       c.expId = res.chatId;
       saveChats();
       renderExpState(c);
       $('#expStatus').textContent =
-        '💾 Сохранено (№' + res.chatId + ', сообщений: ' + res.msgCount + ') — отметь исход:';
+        '💾 Saved (#' + res.chatId + ', messages: ' + res.msgCount + ') — mark the outcome:';
     } catch (e) {
       $('#expStatus').textContent = '❌ ' + e.message;
     } finally {
@@ -728,11 +728,11 @@
     if (!c || !c.expId) return;
     try {
       const res = await window.api.expOutcome({ chatId: c.expId, result });
-      if (!res.ok) throw new Error(res.error || 'Ошибка');
+      if (!res.ok) throw new Error(res.error || 'Error');
       c.expResult = result;
       saveChats();
       renderExpState(c);
-      $('#expStatus').textContent = '✅ Исход сохранён — благодаря этой метке ассистент учится';
+      $('#expStatus').textContent = '✅ Outcome saved — this label helps the assistant learn';
     } catch (e) {
       $('#expStatus').textContent = '❌ ' + e.message;
     }
@@ -763,7 +763,7 @@
     $('#deleteChatBtn').addEventListener('click', () => {
       const c = getActive();
       if (!c) return;
-      if (confirm('Удалить чат «' + c.title + '» вместе с историей?')) {
+      if (confirm('Delete chat “' + c.title + '” together with its history?')) {
         chats = chats.filter(x => x.id !== c.id);
         activeId = null;
         saveChats();
@@ -783,8 +783,8 @@
 
     // F-09: кнопка «Очистить все чаты»
     $('#clearAllChatsBtn').addEventListener('click', () => {
-      if (!chats.length) { alert('Сохранённых чатов нет.'); return; }
-      if (confirm('Удалить ВСЕ чаты вместе с историями безвозвратно?')) clearAllChats();
+      if (!chats.length) { alert('No saved chats.'); return; }
+      if (confirm('Delete ALL chats with their histories permanently?')) clearAllChats();
     });
 
     $('#analyzeBtn').addEventListener('click', analyze);

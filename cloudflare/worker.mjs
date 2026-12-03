@@ -1,7 +1,7 @@
 import tipMenu from '../data/tipmenu.json';
 import goals from '../data/goals.json';
 import goalBank from '../data/goal-bank.json';
-import invitesRaw from '../data/Зазывы в приват.txt';
+import invitesRaw from '../data/private-invites.txt';
 import { handleQuizResults } from './quiz-results.mjs';
 
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
@@ -37,18 +37,18 @@ function withCors(response, request) {
 
 async function readJson(request) {
   const type = String(request.headers.get('content-type') || '').split(';')[0].trim();
-  if (type !== 'application/json') throw new Error('Ожидается Content-Type: application/json');
+  if (type !== 'application/json') throw new Error('Expected Content-Type: application/json');
   const raw = await request.text();
-  if (raw.length > MAX_BODY) throw new Error('Слишком большое тело запроса');
+  if (raw.length > MAX_BODY) throw new Error('Request body is too large');
   if (!raw) return {};
   try { return JSON.parse(raw); }
-  catch { throw new Error('Некорректный JSON в теле запроса'); }
+  catch { throw new Error('Invalid JSON in the request body'); }
 }
 
 async function callDeepSeek(env, options) {
   const key = String(options.apiKey || env.DEEPSEEK_API_KEY || '').trim();
   if (!key) {
-    throw new Error('В Cloudflare Runtime Variables & Secrets не настроен DEEPSEEK_API_KEY.');
+    throw new Error('DEEPSEEK_API_KEY is not set in Cloudflare Runtime Variables & Secrets.');
   }
   const model = ALLOWED_MODELS.has(String(options.model || ''))
     ? String(options.model) : 'deepseek-chat';
@@ -78,8 +78,8 @@ async function callDeepSeek(env, options) {
       body: JSON.stringify(requestBody)
     });
   } catch (error) {
-    if (error && error.name === 'AbortError') throw new Error('DeepSeek не ответил за 90 секунд.');
-    throw new Error('Нет соединения с api.deepseek.com.');
+    if (error && error.name === 'AbortError') throw new Error('DeepSeek did not respond within 90 seconds.');
+    throw new Error('No connection to api.deepseek.com.');
   } finally {
     clearTimeout(timeout);
   }
@@ -95,9 +95,9 @@ async function callDeepSeek(env, options) {
   const content = data && data.choices && data.choices[0] &&
     data.choices[0].message && data.choices[0].message.content;
   if (data && data.choices && data.choices[0] && data.choices[0].finish_reason === 'length') {
-    throw new Error('DeepSeek обрезал ответ по лимиту. Попробуйте ещё раз.');
+    throw new Error('DeepSeek cut the response off at the limit. Please try again.');
   }
-  if (!content) throw new Error('DeepSeek вернул пустой ответ.');
+  if (!content) throw new Error('DeepSeek returned an empty response.');
   return content;
 }
 
@@ -127,7 +127,7 @@ async function handleApi(request, env, pathname) {
     if (String(body.apiKey || '').trim()) {
       return json(400, {
         ok: false,
-        error: 'API-ключ нельзя сохранить из сайта. Добавьте его как Cloudflare Runtime Secret.'
+        error: 'The API key can’t be saved from the site. Add it as a Cloudflare Runtime Secret.'
       });
     }
     return json(200, { ok: true, hasKey: !!String(env.DEEPSEEK_API_KEY || '').trim() });
@@ -157,18 +157,18 @@ async function handleApi(request, env, pathname) {
     const body = await readJson(request);
     const messages = Array.isArray(body.messages) ? body.messages : null;
     if (!messages || !messages.length || messages.length > 20) {
-      return json(400, { ok: false, error: 'messages: ожидается непустой массив до 20 сообщений' });
+      return json(400, { ok: false, error: 'messages: a non-empty array of up to 20 messages is expected' });
     }
     let totalChars = 0;
     for (const message of messages) {
       if (!message || typeof message.content !== 'string' ||
           !['system', 'user', 'assistant'].includes(message.role)) {
-        return json(400, { ok: false, error: 'messages: некорректное сообщение' });
+        return json(400, { ok: false, error: 'messages: invalid message' });
       }
       totalChars += message.content.length;
     }
     if (totalChars > MAX_CHAT_CHARS) {
-      return json(413, { ok: false, error: 'Суммарный текст сообщений слишком большой' });
+      return json(413, { ok: false, error: 'The total message text is too large' });
     }
     try {
       const content = await callDeepSeek(env, {
@@ -200,10 +200,10 @@ async function handleApi(request, env, pathname) {
     await readJson(request);
     return json(200, {
       ok: false,
-      error: 'Постоянная база опыта пока не подключена к Cloudflare KV/D1.'
+      error: 'The persistent experience base is not connected to Cloudflare KV/D1 yet.'
     });
   }
-  return json(404, { error: 'Неизвестный API-маршрут' });
+  return json(404, { error: 'Unknown API route' });
 }
 
 export default {
@@ -218,7 +218,7 @@ export default {
     try {
       return withCors(await handleApi(request, env, url.pathname), request);
     } catch (error) {
-      return withCors(json(400, { ok: false, error: error.message || 'Некорректный запрос' }), request);
+      return withCors(json(400, { ok: false, error: error.message || 'Invalid request' }), request);
     }
   }
 };

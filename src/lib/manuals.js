@@ -161,7 +161,7 @@
     return Object.values(data.articles)
       .map((article) => ({ article, score: scoreArticle(article, normalized) }))
       .filter((entry) => entry.score > 0)
-      .sort((left, right) => right.score - left.score || left.article.title.localeCompare(right.article.title, 'ru'))
+      .sort((left, right) => right.score - left.score || left.article.title.localeCompare(right.article.title, 'en'))
       .slice(0, limit || 10)
       .map((entry) => entry.article);
   }
@@ -187,7 +187,7 @@
     }
     const results = searchArticles(data, query, 10);
     if (!results.length) {
-      const empty = element('div', 'manual-search-empty', 'Ничего не найдено');
+      const empty = element('div', 'manual-search-empty', 'Nothing found');
       container.appendChild(empty);
     } else {
       results.forEach((article) => {
@@ -250,7 +250,7 @@
         const parentButton = navButton(article, 0);
         const toggle = element('button', 'manual-parent-toggle', '⌄');
         toggle.type = 'button';
-        toggle.title = 'Показать подразделы';
+        toggle.title = 'Show subsections';
         toggle.setAttribute('aria-expanded', String(state.expandedParents.has(item.slug)));
         const children = element('div', 'manual-nav-children');
         children.classList.toggle('hidden', !state.expandedParents.has(item.slug));
@@ -282,8 +282,8 @@
 
   function renderBreadcrumb(article, data, container) {
     const breadcrumb = element('nav', 'manual-breadcrumb');
-    breadcrumb.setAttribute('aria-label', 'Путь к статье');
-    const home = element('button', '', 'Мануалы');
+    breadcrumb.setAttribute('aria-label', 'Path to the article');
+    const home = element('button', '', 'Manuals');
     home.type = 'button';
     home.addEventListener('click', () => openArticle(data.defaultSlug));
     breadcrumb.appendChild(home);
@@ -345,7 +345,7 @@
         break;
       case 'note': {
         node = element('aside', 'manual-note');
-        node.appendChild(element('strong', '', 'Важно'));
+        node.appendChild(element('strong', '', 'Important'));
         const text = element('p');
         appendInline(text, block.text || '', state.query);
         node.appendChild(text);

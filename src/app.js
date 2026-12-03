@@ -22,7 +22,7 @@
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Скопировано ✓');
+      showToast('Copied ✓');
     } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -30,7 +30,7 @@
       ta.select();
       document.execCommand('copy');
       ta.remove();
-      showToast('Скопировано ✓');
+      showToast('Copied ✓');
     }
   }
   window.copyText = copyText;
@@ -64,13 +64,13 @@
     const btn = $('#clearExperienceBtn');
     if (!btn) return;
     btn.addEventListener('click', async () => {
-      if (!confirm('Удалить всю базу опыта и статистику без возможности восстановления?')) return;
+      if (!confirm('Delete the entire experience base and statistics? This cannot be undone.')) return;
       btn.disabled = true;
       const status = $('#clearExperienceStatus');
       try {
         const res = await window.api.expClear();
-        if (!res || !res.ok) throw new Error((res && res.error) || 'Ошибка очистки');
-        status.textContent = `Удалено диалогов: ${res.deleted || 0}. Локальные рабочие чаты сохранены.`;
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Clearing error');
+        status.textContent = `Dialogs deleted: ${res.deleted || 0}. Local working chats were kept.`;
         await ExperienceTab.load();
       } catch (e) {
         status.textContent = '❌ ' + e.message;
@@ -86,7 +86,7 @@
     if (!el) return; // в веб-версии элемент скрыт/отсутствует
     el.addEventListener('change', (e) => {
       window.api.setOnTop(e.target.checked);
-      showToast(e.target.checked ? '📌 Окно поверх всех' : 'Обычный режим окна');
+      showToast(e.target.checked ? '📌 Always on top' : 'Normal window mode');
     });
   }
 
@@ -96,7 +96,7 @@
       const box = $('#expKpis');
       try {
         const res = await window.api.expStats();
-        if (!res.ok) throw new Error(res.error || 'Ошибка загрузки');
+        if (!res.ok) throw new Error(res.error || 'Loading error');
         ExperienceTab.render(res.stats || {});
       } catch (e) {
         box.innerHTML = '<div class="pane-note">❌ ' + escHtml(e.message) + '</div>';
@@ -106,11 +106,11 @@
     render(s) {
       const won = (s.byStatus && ((s.byStatus.won_private || 0) + (s.byStatus.won_tip || 0))) || 0;
       const kpis = [
-        ['Всего диалогов', s.total || 0],
-        ['Конверсия', (s.conversion || 0) + '%'],
-        ['Победы', won],
-        ['Ср. длина диалога', s.avgMsgs || 0],
-        ['Доход (оценка)', s.revenue || 0]
+        ['Total dialogs', s.total || 0],
+        ['Conversion', (s.conversion || 0) + '%'],
+        ['Wins', won],
+        ['Avg. dialog length', s.avgMsgs || 0],
+        ['Income (estimate)', s.revenue || 0]
       ];
       $('#expKpis').innerHTML = kpis.map(([l, v]) =>
         `<div class="kpi"><div class="kpi-v">${escHtml(v)}</div><div class="kpi-l">${escHtml(l)}</div></div>`).join('');
@@ -118,10 +118,10 @@
       const rows = s.byStrategy || [];
       const st = $('#expStrategyTable');
       if (!s.total) {
-        st.innerHTML = '<div class="pane-note">Пока нет данных — сохраняй чаты в опыт и отмечай исходы</div>';
+        st.innerHTML = '<div class="pane-note">No data yet — save chats to experience and mark their outcomes</div>';
       } else {
         st.innerHTML =
-          '<div class="str-row str-head"><span>Стратегия</span><span>Диалогов</span><span>Побед</span><span>Конверсия</span></div>' +
+          '<div class="str-row str-head"><span>Strategy</span><span>Dialogs</span><span>Wins</span><span>Conversion</span></div>' +
           rows.map((r) => {
             const conv = r.total ? Math.round(r.won / r.total * 100) : 0;
             return `<div class="str-row"><span>${escHtml(r.strategy)}</span><span>${r.total}</span><span>${r.won}</span><span class="${conv >= 50 ? 'good' : 'mid'}">${conv}%</span></div>`;
@@ -131,7 +131,7 @@
       const topics = s.topTopics || [];
       $('#expTopics').innerHTML = (s.total && topics.length)
         ? topics.map((t) => `<span class="topic-chip">${escHtml(t.topic)} <b>×${t.count}</b></span>`).join('')
-        : '<span class="hint">Появятся после сохранения успешных чатов</span>';
+        : '<span class="hint">Will appear after you save successful chats</span>';
 
       const weeks = s.weeks || [];
       const maxT = Math.max(1, ...weeks.map((w) => w.total));
@@ -156,7 +156,7 @@
     // плейсхолдер подсказывает, сохранён ли ключ ранее
     const keyInput = $('#apiKeyInput');
     keyInput.value = '';
-    keyInput.placeholder = cfg.hasKey ? '•••• (ключ сохранён)' : 'sk-...';
+    keyInput.placeholder = cfg.hasKey ? '•••• (key saved)' : 'sk-...';
     $('#modelSel').value = cfg.model || 'deepseek-chat';
     const t = typeof cfg.temperature === 'number' ? cfg.temperature : 1.3;
     $('#tempRange').value = t;
@@ -178,7 +178,7 @@
     const ageText = $('#pfAge').value.trim();
     const age = Number(ageText);
     if (ageText && (!Number.isInteger(age) || age < 18 || age > 99)) {
-      throw new Error('Возраст модели должен быть целым числом от 18 до 99');
+      throw new Error('Model age must be a whole number from 18 to 99');
     }
     return {
       apiKey: $('#apiKeyInput').value.trim(),
@@ -208,22 +208,22 @@
     $('#toggleKeyBtn').addEventListener('click', () => {
       const inp = $('#apiKeyInput');
       inp.type = inp.type === 'password' ? 'text' : 'password';
-      $('#toggleKeyBtn').textContent = inp.type === 'password' ? '👁 Показать' : '🙈 Скрыть';
+      $('#toggleKeyBtn').textContent = inp.type === 'password' ? '👁 Show' : '🙈 Hide';
     });
 
     $('#testKeyBtn').addEventListener('click', async () => {
       const st = $('#testKeyStatus');
       const typedKey = $('#apiKeyInput').value.trim();
-      st.className = ''; st.textContent = typedKey ? '⏳ Проверяю...' : '⏳ Проверяю сохранённый ключ...';
+      st.className = ''; st.textContent = typedKey ? '⏳ Checking...' : '⏳ Checking the saved key...';
       try {
         const res = await window.api.testKey({
           apiKey: typedKey, // пусто = проверить ключ, хранящийся на сервере / в main-процессе (F-01)
           model: $('#modelSel').value
         });
-        if (!res || !res.ok) throw new Error((res && res.error) || 'Проверка не удалась');
+        if (!res || !res.ok) throw new Error((res && res.error) || 'Check failed');
         AppState.config.hasKey = true;
-        $('#apiKeyInput').placeholder = '•••• (ключ сохранён)';
-        st.className = 'ok'; st.textContent = '✅ Ключ работает (' + res.ms + ' мс)';
+        $('#apiKeyInput').placeholder = '•••• (key saved)';
+        st.className = 'ok'; st.textContent = '✅ Key works (' + res.ms + ' ms)';
       } catch (e) {
         st.className = 'err'; st.textContent = '❌ ' + e.message;
       }
@@ -235,14 +235,14 @@
       try {
         const next = Object.assign({}, AppState.config, collectSettings());
         const res = await window.api.saveConfig(next);
-        if (res && res.ok === false) throw new Error(res.error || 'Ошибка сохранения');
+        if (res && res.ok === false) throw new Error(res.error || 'Saving error');
         delete next.apiKey;
         if (typedKey) next.hasKey = true;
         AppState.config = next;
         $('#apiKeyInput').value = '';
-        if (next.hasKey) $('#apiKeyInput').placeholder = '•••• (ключ сохранён)';
+        if (next.hasKey) $('#apiKeyInput').placeholder = '•••• (key saved)';
         s.className = 'ok';
-        s.textContent = '✅ Настройки сохранены';
+        s.textContent = '✅ Settings saved';
       } catch (e) {
         s.className = 'err';
         s.textContent = '❌ ' + e.message;
@@ -270,7 +270,7 @@
       window.onYouTubeIframeAPIReady = () => {
         if (typeof previousReady === 'function') previousReady();
         if (window.YT && typeof window.YT.Player === 'function') resolve(window.YT);
-        else reject(new Error('YouTube IFrame API не инициализирован'));
+        else reject(new Error('YouTube IFrame API is not initialized'));
       };
 
       const script = document.createElement('script');
@@ -278,7 +278,7 @@
       script.async = true;
       script.addEventListener('error', () => {
         youtubeApiPromise = null;
-        reject(new Error('Не удалось загрузить управление плеером YouTube'));
+        reject(new Error('Could not load YouTube player controls'));
       }, { once: true });
       document.head.appendChild(script);
     });
@@ -314,8 +314,8 @@
         '<div class="music-num">' + (i + 1) + '</div>' +
         '<input class="m-url" placeholder="https://www.youtube.com/watch?v=..." spellcheck="false"></div>' +
         '<div class="music-btns">' +
-        '<button class="btn small ghost m-open">🌐 Открыть в браузере</button>' +
-        '<button class="btn small ghost m-play">▶ Мини-плеер</button></div>';
+        '<button class="btn small ghost m-open">🌐 Open in browser</button>' +
+        '<button class="btn small ghost m-play">▶ Mini player</button></div>';
 
       const input = card.querySelector('.m-url');
       input.value = url || '';
@@ -323,7 +323,7 @@
 
       card.querySelector('.m-open').addEventListener('click', () => {
         const u = input.value.trim();
-        if (!ytId(u)) { showToast('⚠️ Вставьте корректную ссылку YouTube'); return; }
+        if (!ytId(u)) { showToast('⚠️ Paste a valid YouTube link'); return; }
         window.api.openExternal(u.startsWith('http') ? u : 'https://' + u);
       });
 
@@ -335,18 +335,18 @@
             exist.youtubePlayer.destroy();
           }
           exist.remove();
-          playBtn.textContent = '▶ Мини-плеер';
+          playBtn.textContent = '▶ Mini player';
           return;
         }
         const id = ytId(input.value.trim());
-        if (!id) { showToast('⚠️ Некорректная ссылка YouTube'); return; }
+        if (!id) { showToast('⚠️ Invalid YouTube link'); return; }
 
         const shell = document.createElement('div');
         shell.className = 'music-player-shell';
         const fr = document.createElement('iframe');
         fr.className = 'music-frame';
         fr.id = `music-player-${i + 1}-${++musicPlayerSequence}`;
-        fr.title = 'YouTube мини-плеер ' + (i + 1);
+        fr.title = 'YouTube mini player ' + (i + 1);
         const embedUrl = new URL('https://www.youtube-nocookie.com/embed/' + id);
         embedUrl.searchParams.set('autoplay', '1');
         embedUrl.searchParams.set('loop', '1');
@@ -363,13 +363,13 @@
         const volume = document.createElement('label');
         volume.className = 'music-volume';
         volume.innerHTML =
-          '<span class="music-volume-label"><svg aria-hidden="true"><use href="#ui-volume"></use></svg>Громкость</span>' +
+          '<span class="music-volume-label"><svg aria-hidden="true"><use href="#ui-volume"></use></svg>Volume</span>' +
           '<input class="m-volume" type="range" min="0" max="100" step="1">' +
           '<output class="m-volume-value"></output>';
         const volumeInput = volume.querySelector('.m-volume');
         const volumeValue = volume.querySelector('.m-volume-value');
         volumeInput.value = String(volumes[i]);
-        volumeInput.setAttribute('aria-label', `Громкость мини-плеера ${i + 1}`);
+        volumeInput.setAttribute('aria-label', `Mini player volume ${i + 1}`);
         volumeValue.value = volumes[i] + '%';
         volumeValue.textContent = volumes[i] + '%';
 
@@ -392,7 +392,7 @@
         applyVolume(volumes[i], false);
         shell.append(fr, volume);
         card.appendChild(shell);
-        playBtn.textContent = '⏹ Стоп';
+        playBtn.textContent = '⏹ Stop';
 
         loadYouTubePlayerApi().then((YT) => {
           if (!shell.isConnected) return;
@@ -408,7 +408,7 @@
           if (!shell.isConnected) return;
           volumeInput.disabled = true;
           volume.title = error.message;
-          showToast('⚠️ Видео запущено, но управление громкостью недоступно');
+          showToast('⚠️ The video is playing, but volume control is unavailable');
         });
       });
 
@@ -449,7 +449,7 @@
       return b;
     };
 
-    pills.appendChild(mkPill('all', 'Все стили'));
+    pills.appendChild(mkPill('all', 'All styles'));
     cats.forEach(c => pills.appendChild(mkPill(c.id, (c.icon || '') + ' ' + c.name)));
 
     $('#tmSearch').addEventListener('input', (e) => {
@@ -467,7 +467,7 @@
     let count = 0;
 
     if (!order) {
-      grid.innerHTML = '<div class="pane-note">Модуль порядка тип-меню не загрузился</div>';
+      grid.innerHTML = '<div class="pane-note">The tip menu order module did not load</div>';
       return;
     }
 
@@ -523,7 +523,7 @@
         }
       }
     }
-    if (!count) grid.innerHTML = '<div class="pane-note">Ничего не найдено</div>';
+    if (!count) grid.innerHTML = '<div class="pane-note">Nothing found</div>';
   }
 
   /* ---------- Генератор целей (хештеги) ---------- */
@@ -561,7 +561,7 @@
     const cat = bank[ggTag] || { items: [] };
     ggItems = (cat.items || []).map((i) => ({ en: i.en, ru: i.ru, ai: false }));
     $('#ggTitle').textContent = (cat.label || '#' + ggTag) +
-      ' — ' + ggItems.length + ' готовых целей';
+      ' — ' + ggItems.length + ' ready-made goals';
     renderGgGrid();
   }
 
@@ -573,7 +573,7 @@
       `<div class="gg-ru">${escHtml(it.ru)}</div>` +
       `<div class="gg-btns">` +
       `<button class="tm-copy" data-act="copy" data-idx="${idx}">📋 copy</button>` +
-      `<button class="tm-copy" data-act="save" data-idx="${idx}">⭐ в мои</button>` +
+      `<button class="tm-copy" data-act="save" data-idx="${idx}">⭐ to mine</button>` +
       `</div></div>`).join('');
     grid.querySelectorAll('button').forEach((b) =>
       b.addEventListener('click', () => {
@@ -594,25 +594,25 @@
       messages: window.GoalGenerator.buildMessages(ggTag, avoid, retry)
     });
     if (!response || !response.ok) {
-      throw new Error(response && response.error ? response.error : 'Ошибка генерации');
+      throw new Error(response && response.error ? response.error : 'Generation error');
     }
     return window.GoalGenerator.parseResponse(response.content, window.AiJson, 10);
   }
 
   async function generateAiGoals() {
-    if (!ggTag) { $('#ggStatus').textContent = '⚠️ Сначала выбери хештег'; return; }
+    if (!ggTag) { $('#ggStatus').textContent = '⚠️ Pick a hashtag first'; return; }
     const btn = $('#ggGenerateBtn');
     btn.disabled = true;
-    $('#ggStatus').textContent = '⏳ DeepSeek придумывает свежие цели...';
+    $('#ggStatus').textContent = '⏳ DeepSeek is coming up with fresh goals...';
     try {
-      if (!window.AiJson) throw new Error('Модуль проверки JSON не загрузился');
+      if (!window.AiJson) throw new Error('The JSON check module did not load');
       const cfg = (window.AppState && AppState.config) || {};
       let generated = [];
       let firstError = null;
       try { generated = await requestAiGoalBatch(cfg, false); }
       catch (error) { firstError = error; }
       if (generated.length < 8) {
-        $('#ggStatus').textContent = '⏳ Исправляю формат ответа...';
+        $('#ggStatus').textContent = '⏳ Fixing the response format...';
         try {
           const retried = await requestAiGoalBatch(cfg, true);
           generated = generated.concat(retried);
@@ -631,13 +631,13 @@
         if (fresh.length === 10) break;
       }
       if (!fresh.length) {
-        throw new Error('ИИ не смог вернуть новые цели в правильном формате. Нажми ещё раз.');
+        throw new Error('The AI could not return new goals in the right format. Press again.');
       }
       ggItems = ggItems.concat(fresh);
       renderGgGrid();
-      $('#ggStatus').textContent = `✨ AI добавил целей: ${fresh.length}`;
+      $('#ggStatus').textContent = `✨ AI added goals: ${fresh.length}`;
     } catch (e) {
-      $('#ggStatus').textContent = '❌ ' + (e && e.message ? e.message : 'Не удалось сгенерировать цели');
+      $('#ggStatus').textContent = '❌ ' + (e && e.message ? e.message : 'Could not generate goals');
     } finally {
       btn.disabled = false;
     }
@@ -646,13 +646,13 @@
   function addToMyGoals(it) {
     const list = loadMyGoals();
     if (list.some((g) => g.en === it.en)) {
-      $('#ggStatus').textContent = '⭐ Эта цель уже в моих';
+      $('#ggStatus').textContent = '⭐ This goal is already in yours';
       return;
     }
     list.push({ tag: ggTag || '', en: it.en, ru: it.ru });
     saveMyGoals(list);
     renderMyGoals();
-    $('#ggStatus').textContent = '⭐ Добавлено в мои цели (' + list.length + ')';
+    $('#ggStatus').textContent = '⭐ Added to my goals (' + list.length + ')';
   }
 
   function renderMyGoals() {
@@ -664,7 +664,7 @@
           `<div class="lib-ru">${escHtml(g.ru)}</div>` +
           `<button class="btn small ghost" data-i="${i}" data-act="copy">📋</button>` +
           `<button class="btn small ghost" data-i="${i}" data-act="del">✖</button></div>`).join('')
-      : '<div class="pane-note">Отмечай ⭐ у целей — они соберутся сюда для стрима</div>';
+      : '<div class="pane-note">Mark goals with ⭐ — they will be collected here for the stream</div>';
     box.querySelectorAll('button').forEach((b) =>
       b.addEventListener('click', () => {
         const list2 = loadMyGoals();
@@ -674,12 +674,12 @@
         else { list2.splice(Number(b.dataset.i), 1); saveMyGoals(list2); renderMyGoals(); }
       }));
     const cnt = $('#myGoalsCount');
-    if (cnt) cnt.textContent = list.length ? list.length + ' шт.' : '';
+    if (cnt) cnt.textContent = list.length ? list.length + ' pcs.' : '';
   }
 
   function copyAllMyGoals() {
     const list = loadMyGoals();
-    if (!list.length) { $('#ggStatus').textContent = '⚠️ Список пуст'; return; }
+    if (!list.length) { $('#ggStatus').textContent = '⚠️ The list is empty'; return; }
     window.copyText(list.map((g, i) => (i + 1) + '. ' + g.en).join('\n'));
   }
 
@@ -722,7 +722,7 @@
     try {
       localStorage.setItem(DONATION_BAIT_STORAGE_KEY, JSON.stringify(donationBaitState));
     } catch (error) {
-      console.warn('Не удалось сохранить условия донат-предложения:', error);
+      console.warn('Could not save the tip offer settings:', error);
     }
   }
 
@@ -829,8 +829,8 @@
     const priceMode = $('#dbPriceMode');
     if (priceMode) {
       priceMode.textContent = result.pricePlacement === 'now'
-        ? 'Цена в следующей реплике'
-        : 'Сначала интерес, цена — по вопросу';
+        ? 'Price in the next message'
+        : 'Interest first, price on request';
     }
     const resultBox = $('#dbResult');
     if (resultBox) resultBox.classList.remove('hidden');
@@ -853,8 +853,8 @@
       messages.push({
         role: 'user',
         content: [
-          'Предыдущий ответ не прошёл локальную проверку: ' + previousError,
-          'Создай полностью новый ответ. Строго соблюдай исходную JSON-схему, единственную цену и все границы.'
+          'The previous response failed the local check: ' + previousError,
+          'Create a completely new response. Strictly follow the original JSON schema, the single price and all boundaries.'
         ].join('\n')
       });
     }
@@ -866,7 +866,7 @@
       messages
     });
     if (!response || !response.ok) {
-      throw new Error(response && response.error ? response.error : 'Сервер не вернул результат');
+      throw new Error(response && response.error ? response.error : 'The server returned no result');
     }
     return window.DonationBait.parseResponse(response.content, prepared);
   }
@@ -878,7 +878,7 @@
     const profile = cfg.profile || {};
     const input = collectDonationBaitInput();
     if (!window.DonationBait) {
-      setDonationBaitStatus('Модуль генератора не загрузился. Обнови страницу.', 'error');
+      setDonationBaitStatus('The generator module did not load. Refresh the page.', 'error');
       return;
     }
 
@@ -904,24 +904,24 @@
     try {
       prepared = window.DonationBait.buildMessages(validation.value, profile);
     } catch (error) {
-      setDonationBaitStatus(error.message || 'Не удалось подготовить безопасный запрос.', 'error');
+      setDonationBaitStatus(error.message || 'Could not prepare a safe request.', 'error');
       return;
     }
 
     button.disabled = true;
-    setDonationBaitStatus('Готовлю следующую реплику…', 'loading');
+    setDonationBaitStatus('Preparing the next message…', 'loading');
     let previousError = '';
     try {
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
           const result = await requestDonationBait(cfg, prepared, attempt, previousError);
           renderDonationBaitResult(result, profile);
-          setDonationBaitStatus('Готово. Проверь фразу перед отправкой.', 'success');
+          setDonationBaitStatus('Done. Check the phrase before sending.', 'success');
           return;
         } catch (error) {
-          previousError = error && error.message ? error.message : 'неизвестная ошибка формата';
+          previousError = error && error.message ? error.message : 'unknown format error';
           if (attempt === 0) {
-            setDonationBaitStatus('Исправляю формат и правила ответа…', 'loading');
+            setDonationBaitStatus('Fixing the format and response rules…', 'loading');
             continue;
           }
           throw error;
@@ -929,8 +929,8 @@
       }
     } catch (error) {
       setDonationBaitStatus(
-        (error && error.message ? error.message : 'Не удалось сгенерировать фразу.') +
-          (donationBaitLastResult ? ' Последний успешный результат сохранён ниже.' : ''),
+        (error && error.message ? error.message : 'Could not generate a phrase.') +
+          (donationBaitLastResult ? ' The last successful result is saved below.' : ''),
         'error'
       );
     } finally {
@@ -1000,15 +1000,15 @@
       initExperience();
       initOnTop();
       Assistant.init();
-    } catch (e) { console.error('Ошибка инициализации интерфейса:', e); }
+    } catch (e) { console.error('Interface initialization error:', e); }
 
     // 2) Затем подтягиваем конфиг и данные — сбой здесь больше не ломает кнопки
     try { AppState.config = await window.api.loadConfig() || {}; }
-    catch (e) { console.warn('Конфиг недоступен:', e); AppState.config = {}; }
+    catch (e) { console.warn('Config unavailable:', e); AppState.config = {}; }
 
     try { AppState.data = await window.api.getData(); }
     catch (e) {
-      console.warn('Заготовки недоступны:', e);
+      console.warn('Presets unavailable:', e);
       AppState.data = { invitesRaw: '', tipMenu: [] };
     }
 
@@ -1021,6 +1021,6 @@
       initGoalsGen();
       initDonationBait();
       Assistant.initLibrary(AppState.data.invitesRaw || '');
-    } catch (e) { console.error('Ошибка отрисовки данных:', e); }
+    } catch (e) { console.error('Data rendering error:', e); }
   });
 })();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,19 +86,19 @@
     <div class="brand-copy"><b>Operator Helper</b><span>stream operations</span></div>
   </div>
   <nav id="tabs">
-    <button class="tab active" data-tab="assistant" aria-current="page"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-chat"></use></svg></span><span class="tab-label">Ассистент</span></button>
-    <button class="tab" data-tab="music"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-headphones"></use></svg></span><span class="tab-label">Музыка</span></button>
-    <button class="tab" data-tab="tipmenu"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-list"></use></svg></span><span class="tab-label">Тип-меню</span></button>
-    <button class="tab" data-tab="manuals"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-book"></use></svg></span><span class="tab-label">Мануалы</span></button>
-    <button class="tab" data-tab="goalsgen"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-wand"></use></svg></span><span class="tab-label">Генератор</span></button>
-    <button class="tab" data-tab="experience"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-chart"></use></svg></span><span class="tab-label">Опыт</span></button>
-    <button class="tab" data-tab="settings"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-sliders"></use></svg></span><span class="tab-label">Настройки</span></button>
-    <button class="tab tab-help" data-tab="help"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-lifebuoy"></use></svg></span><span class="tab-label">Решение проблем</span><span class="tab-label-short">Решения</span></button>
+    <button class="tab active" data-tab="assistant" aria-current="page"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-chat"></use></svg></span><span class="tab-label">Assistant</span></button>
+    <button class="tab" data-tab="music"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-headphones"></use></svg></span><span class="tab-label">Music</span></button>
+    <button class="tab" data-tab="tipmenu"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-list"></use></svg></span><span class="tab-label">Tip menu</span></button>
+    <button class="tab" data-tab="manuals"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-book"></use></svg></span><span class="tab-label">Manuals</span></button>
+    <button class="tab" data-tab="goalsgen"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-wand"></use></svg></span><span class="tab-label">Generator</span></button>
+    <button class="tab" data-tab="experience"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-chart"></use></svg></span><span class="tab-label">Experience</span></button>
+    <button class="tab" data-tab="settings"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-sliders"></use></svg></span><span class="tab-label">Settings</span></button>
+    <button class="tab tab-help" data-tab="help"><span class="tab-icon" aria-hidden="true"><svg><use href="#nav-lifebuoy"></use></svg></span><span class="tab-label">Troubleshooting</span><span class="tab-label-short">Solutions</span></button>
   </nav>
   <div class="rail-footer">
-    <div class="system-state"><i></i><span>Система готова</span></div>
-    <label class="ontop" title="Держать окно поверх стрима и браузера">
-      <input type="checkbox" id="onTop"><span>Поверх окон</span>
+    <div class="system-state"><i></i><span>System ready</span></div>
+    <label class="ontop" title="Keep the window on top of the stream and browser">
+      <input type="checkbox" id="onTop"><span>Always on top</span>
     </label>
   </div>
 </header>
@@ -108,12 +108,12 @@
 <!-- ===================== АССИСТЕНТ ===================== -->
 <section id="tab-assistant" class="tab-page active">
   <aside id="chatListPane">
-    <div class="pane-heading"><span class="eyebrow">Сессии</span><strong>Активные диалоги</strong></div>
-    <button id="addChatBtn" class="btn primary wide"><span>＋</span> Новый чат</button>
+    <div class="pane-heading"><span class="eyebrow">Sessions</span><strong>Active dialogs</strong></div>
+    <button id="addChatBtn" class="btn primary wide"><span>＋</span> New chat</button>
     <div id="chatList"></div>
     <div class="chat-pane-footer">
-      <div class="pane-note">Один диалог — один пользователь. История сохраняется автоматически.</div>
-      <button id="clearAllChatsBtn" class="btn danger subtle-danger wide" title="Удалить все чаты и их истории безвозвратно">Очистить список</button>
+      <div class="pane-note">One dialog — one user. History is saved automatically.</div>
+      <button id="clearAllChatsBtn" class="btn danger subtle-danger wide" title="Delete all chats and their histories permanently">Clear list</button>
     </div>
   </aside>
 
@@ -121,61 +121,61 @@
     <div id="noChatPlaceholder">
       <div class="empty-orbit"><span>✦</span></div>
       <span class="eyebrow">AI response studio</span>
-      <h2>Начните с нового диалога</h2>
-      <p>Создайте отдельную сессию, вставьте историю переписки — ассистент предложит стратегию и готовые ответы.</p>
-      <button class="btn primary empty-add" type="button">Создать первый чат</button>
+      <h2>Start with a new dialog</h2>
+      <p>Create a separate session, paste the chat history — the assistant will suggest a strategy and ready replies.</p>
+      <button class="btn primary empty-add" type="button">Create the first chat</button>
     </div>
 
     <div id="chatSession" class="hidden">
       <div id="sessionHeader">
-        <div class="session-identity"><span class="eyebrow">Текущая сессия</span><input id="chatTitle" maxlength="80" title="Название чата — нажмите, чтобы изменить"></div>
-        <button id="deleteChatBtn" class="btn danger small">Удалить</button>
+        <div class="session-identity"><span class="eyebrow">Current session</span><input id="chatTitle" maxlength="80" title="Chat name — click to change"></div>
+        <button id="deleteChatBtn" class="btn danger small">Delete</button>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <h3>📋 История чата с пользователем</h3>
-          <span class="hint">вставьте переписку как есть — ассистент сам разберётся</span>
+          <h3>📋 Chat history with the user</h3>
+          <span class="hint">paste the conversation as is — the assistant will figure it out</span>
         </div>
         <textarea id="historyInput" spellcheck="false"
-          placeholder="Пример:&#10;user: hey beautiful, how are you?&#10;model: hii im great honey, u seem fun ^^&#10;user: you look amazing... what are you into?"></textarea>
+          placeholder="Example:&#10;user: hey beautiful, how are you?&#10;model: hii im great honey, u seem fun ^^&#10;user: you look amazing... what are you into?"></textarea>
         <!-- F-09: предупреждение об обработке PII сторонним сервисом -->
-        <p class="hint">🔒 Приватность: история отправляется во внешний API (DeepSeek) для обработки.
-           Рабочая копия хранится локально до 30 дней и удаляется кнопкой «Очистить все чаты».
-           Если чат отдельно сохранён в опыт, его копия удаляется только на вкладке «Опыт».</p>
+        <p class="hint">🔒 Privacy: the history is sent to an external API (DeepSeek) for processing.
+           The working copy is stored locally for up to 30 days and is deleted with the “Clear all chats” button.
+           If the chat was separately saved to experience, its copy is deleted only on the “Experience” tab.</p>
         <div class="controls-row">
-          <select id="strategySel" title="Стратегия работы с пользователем">
-            <option value="auto">🧠 Авто — ассистент решает сам</option>
-            <option value="slow">🐢 Мягкий подвод к привату</option>
-            <option value="fast">⚡ Быстрый инвайт (юзер явно готов)</option>
-            <option value="donate">💎 Уместное платное предложение</option>
+          <select id="strategySel" title="Strategy with the user">
+            <option value="auto">🧠 Auto — the assistant decides</option>
+            <option value="slow">🐢 Gentle lead-up to private</option>
+            <option value="fast">⚡ Quick invite (the user is clearly ready)</option>
+            <option value="donate">💎 A fitting paid offer</option>
           </select>
-          <select id="chatModeSel" title="Где сейчас идёт разговор">
-            <option value="auto">🪄 Контекст: определить автоматически</option>
-            <option value="public">💬 Публичный чат</option>
-            <option value="private">🔒 Приват уже идёт</option>
-            <option value="aftercare">🌙 Завершение / aftercare</option>
+          <select id="chatModeSel" title="Where the conversation is happening now">
+            <option value="auto">🪄 Context: detect automatically</option>
+            <option value="public">💬 Public chat</option>
+            <option value="private">🔒 Private already running</option>
+            <option value="aftercare">🌙 Wrap-up / aftercare</option>
           </select>
           <div class="generation-actions">
             <button id="generateFirstMessageBtn" type="button" class="btn ghost first-message-btn"
-              title="Создать первое сообщение, когда переписки ещё нет">
+              title="Create the first message when there is no conversation yet">
               <svg class="button-icon" aria-hidden="true"><use href="#nav-chat"></use></svg>
-              <span>Первое сообщение</span>
+              <span>First message</span>
             </button>
-            <button id="analyzeBtn" class="btn primary">✨ Проанализировать<small>Ctrl+Enter</small></button>
+            <button id="analyzeBtn" class="btn primary">✨ Analyze<small>Ctrl+Enter</small></button>
           </div>
         </div>
         <div id="statusLine"></div>
       </div>
 
       <div id="expRow" class="exp-row">
-        <button id="expSaveBtn" class="btn ghost">💾 Сохранить чат в опыт</button>
+        <button id="expSaveBtn" class="btn ghost">💾 Save chat to experience</button>
         <div id="expOutcomeBtns" class="hidden">
-          <span class="hint">Чем закончилось?</span>
-          <button class="btn small outcome" data-outcome="won_private">🎉 Приват</button>
-          <button class="btn small outcome" data-outcome="won_tip">💰 Донат</button>
-          <button class="btn small outcome" data-outcome="lost">❌ Слился</button>
-          <button class="btn small outcome" data-outcome="open">⚪ Ведётся</button>
+          <span class="hint">How did it end?</span>
+          <button class="btn small outcome" data-outcome="won_private">🎉 Private</button>
+          <button class="btn small outcome" data-outcome="won_tip">💰 Tip</button>
+          <button class="btn small outcome" data-outcome="lost">❌ Lost</button>
+          <button class="btn small outcome" data-outcome="open">⚪ Ongoing</button>
         </div>
         <span id="expStatus" class="hint"></span>
       </div>
@@ -184,21 +184,21 @@
         <div class="response-studio-head">
           <div class="response-studio-title">
             <span class="eyebrow">Response studio</span>
-            <h2>Готовые фразы</h2>
-            <p>Основной вариант уже готов к отправке. Выберите другой тон, если нужно быстро изменить только формулировку.</p>
+            <h2>Ready phrases</h2>
+            <p>The main variant is ready to send. Pick another tone if you need to quickly change just the wording.</p>
           </div>
           <div class="response-controls">
             <div class="tone-picker">
-              <span class="tone-caption">Тон новой версии</span>
-              <div class="tone-options" role="group" aria-label="Тон новой версии ответа">
-                <button type="button" class="tone-option active" data-tone="softer" aria-pressed="true">Мягче</button>
-                <button type="button" class="tone-option" data-tone="bolder" aria-pressed="false">Смелее</button>
-                <button type="button" class="tone-option" data-tone="shorter" aria-pressed="false">Короче</button>
+              <span class="tone-caption">Tone of the new version</span>
+              <div class="tone-options" role="group" aria-label="Tone of the new reply version">
+                <button type="button" class="tone-option active" data-tone="softer" aria-pressed="true">Softer</button>
+                <button type="button" class="tone-option" data-tone="bolder" aria-pressed="false">Bolder</button>
+                <button type="button" class="tone-option" data-tone="shorter" aria-pressed="false">Shorter</button>
               </div>
             </div>
             <button id="regenerateReplyBtn" type="button" class="btn ghost regenerate-reply-btn">
               <svg class="button-icon" aria-hidden="true"><use href="#ui-refresh"></use></svg>
-              <span>Перегенерировать только ответ</span>
+              <span>Regenerate only the reply</span>
             </button>
           </div>
         </div>
@@ -206,38 +206,38 @@
         <article class="card answer-card best">
           <div class="card-head answer-card-head">
             <div>
-              <span class="answer-kicker">Рекомендуемый вариант</span>
-              <h3>Готово к отправке</h3>
+              <span class="answer-kicker">Recommended variant</span>
+              <h3>Ready to send</h3>
             </div>
-            <button type="button" class="btn small copy-answer-btn copy-main-btn" data-copy-target="mainAnswer" aria-label="Скопировать рекомендуемый ответ">
+            <button type="button" class="btn small copy-answer-btn copy-main-btn" data-copy-target="mainAnswer" aria-label="Copy the recommended reply">
               <svg class="button-icon" aria-hidden="true"><use href="#ui-copy"></use></svg>
-              <span>Скопировать</span>
+              <span>Copy</span>
             </button>
           </div>
           <div id="mainAnswer" class="answer-text" aria-live="polite"></div>
         </article>
 
         <div class="alternatives-heading">
-          <h3>Альтернативы</h3>
-          <span>Тот же контекст, другая подача</span>
+          <h3>Alternatives</h3>
+          <span>Same context, different delivery</span>
         </div>
         <div id="altsWrap" class="alts-grid">
           <article class="card answer-card alt">
             <div class="card-head answer-card-head">
-              <span class="answer-kicker">Вариант 2</span>
-              <button type="button" class="btn small ghost copy-answer-btn" data-copy-target="altAnswer1" aria-label="Скопировать альтернативу 1">
+              <span class="answer-kicker">Variant 2</span>
+              <button type="button" class="btn small ghost copy-answer-btn" data-copy-target="altAnswer1" aria-label="Copy alternative 1">
                 <svg class="button-icon" aria-hidden="true"><use href="#ui-copy"></use></svg>
-                <span>Скопировать</span>
+                <span>Copy</span>
               </button>
             </div>
             <div id="altAnswer1" class="answer-text"></div>
           </article>
           <article class="card answer-card alt">
             <div class="card-head answer-card-head">
-              <span class="answer-kicker">Вариант 3</span>
-              <button type="button" class="btn small ghost copy-answer-btn" data-copy-target="altAnswer2" aria-label="Скопировать альтернативу 2">
+              <span class="answer-kicker">Variant 3</span>
+              <button type="button" class="btn small ghost copy-answer-btn" data-copy-target="altAnswer2" aria-label="Copy alternative 2">
                 <svg class="button-icon" aria-hidden="true"><use href="#ui-copy"></use></svg>
-                <span>Скопировать</span>
+                <span>Copy</span>
               </button>
             </div>
             <div id="altAnswer2" class="answer-text"></div>
@@ -247,30 +247,30 @@
         <section id="continuationCard" class="card continuation-card" aria-labelledby="continuationTitle">
           <div class="continuation-head">
             <div>
-              <span class="answer-kicker">Следующий ход</span>
-              <h3 id="continuationTitle">Продолжить этот диалог</h3>
-              <p id="continuationDescription">Прошлая история уже сохранена. Добавьте только новый обмен сообщениями.</p>
+              <span class="answer-kicker">Next turn</span>
+              <h3 id="continuationTitle">Continue this dialog</h3>
+              <p id="continuationDescription">The previous history is already saved. Add only the new exchange of messages.</p>
             </div>
-            <span id="continuationContextChip" class="chip subtle">Контекст сохранён</span>
+            <span id="continuationContextChip" class="chip subtle">Context saved</span>
           </div>
           <div class="continuation-grid">
             <label class="continuation-field">
-              <span>Что вы отправили пользователю</span>
+              <span>What you sent to the user</span>
               <textarea id="sentReplyInput" rows="3" maxlength="4000" spellcheck="false"
-                placeholder="Фраза, которую вы действительно отправили"></textarea>
-              <small>Рекомендуемая фраза уже подставлена; скопированная альтернатива заменит её автоматически.</small>
+                placeholder="The phrase you actually sent"></textarea>
+              <small>The recommended phrase is already filled in; a copied alternative will replace it automatically.</small>
             </label>
             <label class="continuation-field continuation-field-new">
-              <span>Новое сообщение пользователя</span>
+              <span>The user’s new message</span>
               <textarea id="newUserMessageInput" rows="3" maxlength="4000" spellcheck="false"
-                placeholder="Вставьте только новое сообщение пользователя"></textarea>
-              <small>Всю переписку повторно вставлять не нужно.</small>
+                placeholder="Paste only the user’s new message"></textarea>
+              <small>No need to paste the whole conversation again.</small>
             </label>
           </div>
           <div class="continuation-actions">
-            <span class="hint">Ctrl+Enter — сгенерировать следующий ответ</span>
+            <span class="hint">Ctrl+Enter — generate the next reply</span>
             <button id="continueChatBtn" type="button" class="btn primary continue-chat-btn">
-              <span>Сгенерировать следующий ответ</span>
+              <span>Generate the next reply</span>
               <svg class="button-icon" aria-hidden="true"><use href="#ui-arrow-right"></use></svg>
             </button>
           </div>
@@ -279,8 +279,8 @@
         <details id="analysisDetails" class="analysis-details">
           <summary>
             <span class="analysis-summary-copy">
-              <strong>Служебный анализ</strong>
-              <small>Стратегия, портрет пользователя, прогноз и логика решения</small>
+              <strong>Internal analysis</strong>
+              <small>Strategy, user profile, forecast and decision logic</small>
             </span>
             <span class="details-chevron" aria-hidden="true">
               <svg><use href="#ui-chevron"></use></svg>
@@ -288,20 +288,20 @@
           </summary>
           <div class="analysis-details-body">
             <div id="strategyCard" class="analysis-panel hidden">
-              <span class="analysis-label">Стратегия</span>
+              <span class="analysis-label">Strategy</span>
               <span id="strategyChip" class="chip slow"></span>
             </div>
             <div class="analysis-grid">
               <section id="analysisCard" class="analysis-panel hidden">
-                <h3>Портрет пользователя</h3>
+                <h3>User profile</h3>
                 <pre id="analysisText"></pre>
               </section>
               <section id="forecastCard" class="analysis-panel hidden">
-                <h3>Прогноз продолжения</h3>
+                <h3>Forecast</h3>
                 <pre id="forecastText"></pre>
               </section>
               <section id="whyCard" class="analysis-panel hidden">
-                <h3>Логика решения</h3>
+                <h3>Decision logic</h3>
                 <pre id="whyText"></pre>
               </section>
             </div>
@@ -310,8 +310,8 @@
       </div>
 
       <details id="libraryBox">
-        <summary>📚 Библиотека заготовок — инвайты в приват <span id="libCount" class="chip subtle"></span></summary>
-        <input id="libSearch" placeholder="🔍 Поиск по заготовкам...">
+        <summary>📚 Preset library — private invites <span id="libCount" class="chip subtle"></span></summary>
+        <input id="libSearch" placeholder="🔍 Search presets...">
         <div id="libList"></div>
       </details>
     </div>
@@ -320,15 +320,15 @@
 
 <!-- ===================== МУЗЫКА ===================== -->
 <section id="tab-music" class="tab-page hidden">
-  <header class="page-intro"><span class="eyebrow">Stream soundtrack</span><h1>Музыкальная панель</h1><p class="page-desc">Соберите рабочий плейлист для эфира. Открывайте треки во внешнем браузере или запускайте во встроенном мини-плеере — ссылки сохраняются автоматически.</p></header>
+  <header class="page-intro"><span class="eyebrow">Stream soundtrack</span><h1>Music panel</h1><p class="page-desc">Put together a working playlist for the broadcast. Open tracks in an external browser or play them in the built-in mini player — links are saved automatically.</p></header>
   <div id="musicGrid"></div>
 </section>
 
 <!-- ===================== ТИП-МЕНЮ ===================== -->
 <section id="tab-tipmenu" class="tab-page hidden">
-  <header class="page-intro"><span class="eyebrow">Quick library</span><h1>Тип-меню</h1><p class="page-desc">Действия идут по нарастающей: от разогрева и лёгкого флирта до самых откровенных форматов.</p></header>
-  <div id="tmProgression" class="tm-progression" aria-label="Порядок действий"></div>
-  <input id="tmSearch" placeholder="🔍 Поиск по пунктам меню...">
+  <header class="page-intro"><span class="eyebrow">Quick library</span><h1>Tip menu</h1><p class="page-desc">Actions go in increasing order: from warm-up and light flirting to the most explicit formats.</p></header>
+  <div id="tmProgression" class="tm-progression" aria-label="Order of actions"></div>
+  <input id="tmSearch" placeholder="🔍 Search menu items...">
   <div id="tmCats" class="pill-row"></div>
   <div id="tmGrid"></div>
 </section>
@@ -338,24 +338,24 @@
   <div class="manuals-orb manuals-orb-one" aria-hidden="true"></div>
   <div class="manuals-orb manuals-orb-two" aria-hidden="true"></div>
   <header class="manuals-header">
-    <button id="manualsMenuBtn" class="manuals-menu-btn" type="button" aria-label="Открыть разделы мануалов" aria-expanded="false" aria-controls="manualsSidebar">
+    <button id="manualsMenuBtn" class="manuals-menu-btn" type="button" aria-label="Open manual sections" aria-expanded="false" aria-controls="manualsSidebar">
       <span></span><span></span><span></span>
     </button>
     <div class="manuals-brand">
       <img src="manual-assets/logo-purple.svg" alt="KILLASNAZZ">
-      <div><strong>KILLASNAZZ</strong><span>База знаний оператора</span></div>
+      <div><strong>KILLASNAZZ</strong><span>Operator knowledge base</span></div>
     </div>
     <div id="manualsSearchWrap" class="manuals-search-wrap">
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-      <input id="manualsSearch" type="search" autocomplete="off" placeholder="Поиск по мануалам..." aria-label="Поиск по мануалам">
+      <input id="manualsSearch" type="search" autocomplete="off" placeholder="Search the manuals..." aria-label="Search the manuals">
       <kbd>Ctrl K</kbd>
-      <div id="manualsSearchResults" class="manual-search-results hidden" role="listbox" aria-label="Результаты поиска"></div>
+      <div id="manualsSearchResults" class="manual-search-results hidden" role="listbox" aria-label="Search results"></div>
     </div>
   </header>
   <div class="manuals-layout">
     <div id="manualsOverlay" class="manuals-overlay hidden" aria-hidden="true"></div>
-    <aside id="manualsSidebar" class="manuals-sidebar" aria-label="Разделы мануалов">
-      <div class="manuals-sidebar-head"><span>Навигация</span><small>50 материалов</small></div>
+    <aside id="manualsSidebar" class="manuals-sidebar" aria-label="Manual sections">
+      <div class="manuals-sidebar-head"><span>Navigation</span><small>50 articles</small></div>
       <div id="manualsTree" class="manuals-tree"></div>
     </aside>
     <article id="manualsArticle" class="manuals-article" aria-live="polite"></article>
@@ -364,30 +364,30 @@
 
 <!-- ===================== ГЕНЕРАТОР ЦЕЛЕЙ ===================== -->
 <section id="tab-goalsgen" class="tab-page hidden">
-  <header class="page-intro"><span class="eyebrow">Conversion workshop</span><h1>Генератор</h1><p class="page-desc">Соберите цели для стрима или подготовьте короткое персональное предложение для уже начавшегося приватного шоу.</p></header>
+  <header class="page-intro"><span class="eyebrow">Conversion workshop</span><h1>Generator</h1><p class="page-desc">Put together goals for the stream or prepare a short personal offer for a private show that has already started.</p></header>
 
-  <div class="generator-mode-switch" role="tablist" aria-label="Режим генератора">
+  <div class="generator-mode-switch" role="tablist" aria-label="Generator mode">
     <button id="generatorModeGoals" class="generator-mode-btn active" type="button" role="tab" aria-selected="true" aria-controls="goalsGeneratorPanel" data-mode="goals">
-      <span>Цели</span>
-      <small>Набор для стрима</small>
+      <span>Goals</span>
+      <small>A set for the stream</small>
     </button>
     <button id="generatorModeBait" class="generator-mode-btn" type="button" role="tab" aria-selected="false" aria-controls="donationBaitPanel" data-mode="bait">
-      <span>Байт на донат</span>
-      <small>Предложение в привате</small>
+      <span>Tip bait</span>
+      <small>An offer in private</small>
     </button>
   </div>
 
   <div id="goalsGeneratorPanel" class="generator-mode-panel" role="tabpanel" aria-labelledby="generatorModeGoals">
     <div id="ggTags" class="pill-row"></div>
     <div class="row-gap" style="margin-bottom: 12px">
-      <button id="ggGenerateBtn" class="btn primary">✨ Сгенерировать ещё (AI)</button>
-      <button id="ggCopyAllBtn" class="btn ghost">📋 Копировать все мои цели</button>
+      <button id="ggGenerateBtn" class="btn primary">✨ Generate more (AI)</button>
+      <button id="ggCopyAllBtn" class="btn ghost">📋 Copy all my goals</button>
       <span id="ggStatus" class="hint"></span>
     </div>
-    <h3 id="ggTitle" style="margin-bottom: 10px">Выбери хештег выше ↑</h3>
+    <h3 id="ggTitle" style="margin-bottom: 10px">Pick a hashtag above ↑</h3>
     <div id="ggGrid" class="tm-grid"></div>
     <div class="card" style="margin-top: 14px">
-      <div class="card-head"><h3>⭐ Мои цели на стрим <span id="myGoalsCount" class="chip subtle"></span></h3></div>
+      <div class="card-head"><h3>⭐ My goals for the stream <span id="myGoalsCount" class="chip subtle"></span></h3></div>
       <div id="myGoalsList"></div>
     </div>
   </div>
@@ -397,35 +397,35 @@
       <section class="card db-form-card" aria-labelledby="dbFormTitle">
         <div class="db-section-head">
           <div>
-            <span class="db-step">Условия предложения</span>
-            <h2 id="dbFormTitle">Что предложить пользователю</h2>
+            <span class="db-step">Offer conditions</span>
+            <h2 id="dbFormTitle">What to offer the user</h2>
           </div>
-          <span class="db-private-badge">Приват уже идёт</span>
+          <span class="db-private-badge">Private already running</span>
         </div>
 
         <fieldset class="db-fieldset">
-          <legend>Объект</legend>
-          <div id="dbTargetPills" class="db-option-row" role="radiogroup" aria-label="Объект предложения">
-            <button class="db-option active" type="button" role="radio" aria-checked="true" data-target="breast">Грудь</button>
-            <button class="db-option" type="button" role="radio" aria-checked="false" data-target="butt">Попа</button>
-            <button class="db-option" type="button" role="radio" aria-checked="false" data-target="other">Другое</button>
+          <legend>Target</legend>
+          <div id="dbTargetPills" class="db-option-row" role="radiogroup" aria-label="Offer target">
+            <button class="db-option active" type="button" role="radio" aria-checked="true" data-target="breast">Breasts</button>
+            <button class="db-option" type="button" role="radio" aria-checked="false" data-target="butt">Butt</button>
+            <button class="db-option" type="button" role="radio" aria-checked="false" data-target="other">Other</button>
           </div>
         </fieldset>
 
         <div id="dbCustomTargetRow" class="field-row hidden">
-          <label for="dbCustomTarget">Свой вариант объекта</label>
-          <input id="dbCustomTarget" type="text" minlength="2" maxlength="50" autocomplete="off" placeholder="Например: масло для тела">
-          <small class="db-field-help">От 2 до 50 символов</small>
+          <label for="dbCustomTarget">Custom target</label>
+          <input id="dbCustomTarget" type="text" minlength="2" maxlength="50" autocomplete="off" placeholder="For example: body oil">
+          <small class="db-field-help">From 2 to 50 characters</small>
         </div>
 
         <div class="db-form-grid">
           <div class="field-row db-action-field">
-            <label for="dbAction">Точное действие</label>
-            <input id="dbAction" type="text" minlength="2" maxlength="120" autocomplete="off" placeholder="Что именно модель готова сделать">
-            <small class="db-field-help">Формулировка должна соответствовать реальным границам модели</small>
+            <label for="dbAction">Exact action</label>
+            <input id="dbAction" type="text" minlength="2" maxlength="120" autocomplete="off" placeholder="What exactly the model is ready to do">
+            <small class="db-field-help">The wording must match the model’s real boundaries</small>
           </div>
           <div class="field-row db-token-field">
-            <label for="dbTokens">Цена в токенах</label>
+            <label for="dbTokens">Price in tokens</label>
             <div class="db-token-input">
               <input id="dbTokens" type="number" min="1" max="999999" step="1" inputmode="numeric" placeholder="500">
               <span>TK</span>
@@ -434,29 +434,29 @@
         </div>
 
         <div class="field-row">
-          <label for="dbContext">Последние сообщения переписки <span class="db-optional">необязательно</span></label>
-          <textarea id="dbContext" rows="5" maxlength="6000" placeholder="Вставьте последние сообщения — генератор поймёт, нужно назвать цену сразу или сначала заинтересовать"></textarea>
-          <small class="db-field-help">До 6 000 символов. Переписка используется только как контекст.</small>
+          <label for="dbContext">Latest messages of the conversation <span class="db-optional">optional</span></label>
+          <textarea id="dbContext" rows="5" maxlength="6000" placeholder="Paste the latest messages — the generator will understand whether to name the price right away or build interest first"></textarea>
+          <small class="db-field-help">Up to 6,000 characters. The conversation is used only as context.</small>
         </div>
 
         <div class="field-row">
-          <label for="dbBoundary">Ограничение этого предложения <span class="db-optional">необязательно</span></label>
-          <input id="dbBoundary" type="text" maxlength="500" autocomplete="off" placeholder="Например: бельё полностью не снимаю">
+          <label for="dbBoundary">Restriction for this offer <span class="db-optional">optional</span></label>
+          <input id="dbBoundary" type="text" maxlength="500" autocomplete="off" placeholder="For example: I don’t take my lingerie off completely">
         </div>
 
         <fieldset class="db-fieldset db-tone-fieldset">
-          <legend>Тон сообщения</legend>
-          <div id="dbToneOptions" class="db-option-row db-tone-options" role="radiogroup" aria-label="Тон сообщения">
-            <button class="db-option" type="button" role="radio" aria-checked="false" data-tone="soft">Мягко</button>
-            <button class="db-option active" type="button" role="radio" aria-checked="true" data-tone="playful">Игриво</button>
-            <button class="db-option" type="button" role="radio" aria-checked="false" data-tone="bold">Смело</button>
+          <legend>Message tone</legend>
+          <div id="dbToneOptions" class="db-option-row db-tone-options" role="radiogroup" aria-label="Message tone">
+            <button class="db-option" type="button" role="radio" aria-checked="false" data-tone="soft">Soft</button>
+            <button class="db-option active" type="button" role="radio" aria-checked="true" data-tone="playful">Playful</button>
+            <button class="db-option" type="button" role="radio" aria-checked="false" data-tone="bold">Bold</button>
           </div>
         </fieldset>
 
         <div class="db-submit-row">
           <button id="dbGenerateBtn" class="btn primary db-generate-btn" type="button">
             <svg aria-hidden="true"><use href="#nav-wand"></use></svg>
-            <span>Сгенерировать предложение</span>
+            <span>Generate an offer</span>
           </button>
           <span id="dbStatus" class="hint db-status" role="status" aria-live="polite"></span>
         </div>
@@ -465,8 +465,8 @@
       <section id="dbResult" class="db-result hidden" aria-labelledby="dbResultTitle" aria-live="polite">
         <div class="db-result-head">
           <div>
-            <span class="db-step">Готовый сценарий</span>
-            <h2 id="dbResultTitle">Следующая реплика</h2>
+            <span class="db-step">Ready scenario</span>
+            <h2 id="dbResultTitle">Next message</h2>
           </div>
           <span id="dbPriceMode" class="db-price-mode"></span>
         </div>
@@ -474,59 +474,59 @@
         <div id="dbVariants" class="db-variants">
           <article class="db-variant-card db-primary-variant">
             <div class="db-card-head">
-              <div><span class="db-card-kicker">Рекомендация</span><h3>Лучший вариант</h3></div>
-              <button class="db-copy-btn" type="button" data-copy="variant-0" aria-label="Скопировать рекомендуемую фразу">
-                <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span>
+              <div><span class="db-card-kicker">Recommendation</span><h3>Best variant</h3></div>
+              <button class="db-copy-btn" type="button" data-copy="variant-0" aria-label="Copy the recommended phrase">
+                <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span>
               </button>
             </div>
             <p id="dbVariant0Text" class="db-source-text"></p>
-            <div class="db-translation"><span>Перевод</span><p id="dbVariant0Ru"></p></div>
+            <div class="db-translation"><span>Translation</span><p id="dbVariant0Ru"></p></div>
           </article>
 
-          <div class="db-alternatives-grid" aria-label="Альтернативные варианты">
+          <div class="db-alternatives-grid" aria-label="Alternative variants">
             <article class="db-variant-card">
               <div class="db-card-head">
-                <h3>Альтернатива 1</h3>
-                <button class="db-copy-btn compact" type="button" data-copy="variant-1" aria-label="Скопировать первую альтернативу">
-                  <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span>
+                <h3>Alternative 1</h3>
+                <button class="db-copy-btn compact" type="button" data-copy="variant-1" aria-label="Copy the first alternative">
+                  <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span>
                 </button>
               </div>
               <p id="dbVariant1Text" class="db-source-text"></p>
-              <div class="db-translation"><span>Перевод</span><p id="dbVariant1Ru"></p></div>
+              <div class="db-translation"><span>Translation</span><p id="dbVariant1Ru"></p></div>
             </article>
             <article class="db-variant-card">
               <div class="db-card-head">
-                <h3>Альтернатива 2</h3>
-                <button class="db-copy-btn compact" type="button" data-copy="variant-2" aria-label="Скопировать вторую альтернативу">
-                  <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span>
+                <h3>Alternative 2</h3>
+                <button class="db-copy-btn compact" type="button" data-copy="variant-2" aria-label="Copy the second alternative">
+                  <svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span>
                 </button>
               </div>
               <p id="dbVariant2Text" class="db-source-text"></p>
-              <div class="db-translation"><span>Перевод</span><p id="dbVariant2Ru"></p></div>
+              <div class="db-translation"><span>Translation</span><p id="dbVariant2Ru"></p></div>
             </article>
           </div>
         </div>
 
         <section class="db-followups" aria-labelledby="dbFollowupsTitle">
           <div class="db-section-head db-followups-head">
-            <div><span class="db-step">Продолжение</span><h2 id="dbFollowupsTitle">Если пользователь…</h2></div>
-            <span class="hint">Заранее готовые ответы для трёх сценариев</span>
+            <div><span class="db-step">Follow-up</span><h2 id="dbFollowupsTitle">If the user…</h2></div>
+            <span class="hint">Ready answers for three scenarios</span>
           </div>
           <div class="db-followup-grid">
             <article class="db-followup-card">
-              <div class="db-card-head"><h3>Спросит цену</h3><button class="db-copy-btn compact" type="button" data-copy="asksPrice" aria-label="Скопировать ответ о цене"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span></button></div>
+              <div class="db-card-head"><h3>Asks the price</h3><button class="db-copy-btn compact" type="button" data-copy="asksPrice" aria-label="Copy the price answer"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span></button></div>
               <p id="dbFollowAsksPriceText" class="db-source-text"></p>
-              <div class="db-translation"><span>Перевод</span><p id="dbFollowAsksPriceRu"></p></div>
+              <div class="db-translation"><span>Translation</span><p id="dbFollowAsksPriceRu"></p></div>
             </article>
             <article class="db-followup-card">
-              <div class="db-card-head"><h3>Согласится</h3><button class="db-copy-btn compact" type="button" data-copy="agrees" aria-label="Скопировать ответ на согласие"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span></button></div>
+              <div class="db-card-head"><h3>Agrees</h3><button class="db-copy-btn compact" type="button" data-copy="agrees" aria-label="Copy the answer to agreement"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span></button></div>
               <p id="dbFollowAgreesText" class="db-source-text"></p>
-              <div class="db-translation"><span>Перевод</span><p id="dbFollowAgreesRu"></p></div>
+              <div class="db-translation"><span>Translation</span><p id="dbFollowAgreesRu"></p></div>
             </article>
             <article class="db-followup-card">
-              <div class="db-card-head"><h3>Засомневается</h3><button class="db-copy-btn compact" type="button" data-copy="hesitates" aria-label="Скопировать ответ на сомнение"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Скопировать</span></button></div>
+              <div class="db-card-head"><h3>Hesitates</h3><button class="db-copy-btn compact" type="button" data-copy="hesitates" aria-label="Copy the answer to hesitation"><svg aria-hidden="true"><use href="#ui-copy"></use></svg><span>Copy</span></button></div>
               <p id="dbFollowHesitatesText" class="db-source-text"></p>
-              <div class="db-translation"><span>Перевод</span><p id="dbFollowHesitatesRu"></p></div>
+              <div class="db-translation"><span>Translation</span><p id="dbFollowHesitatesRu"></p></div>
             </article>
           </div>
         </section>
@@ -537,25 +537,25 @@
 
 <!-- ===================== ОПЫТ (аналитика) ===================== -->
 <section id="tab-experience" class="tab-page hidden">
-  <header class="page-intro"><span class="eyebrow">Performance intelligence</span><h1>Опыт и аналитика</h1><p class="page-desc">Сохранённые и размеченные диалоги улучшают подсказки ассистента. Здесь собраны конверсия, стратегии, темы и динамика результатов.</p></header>
+  <header class="page-intro"><span class="eyebrow">Performance intelligence</span><h1>Experience and analytics</h1><p class="page-desc">Saved and labeled dialogs improve the assistant’s suggestions. Conversion, strategies, topics and result trends are collected here.</p></header>
   <div class="row-gap exp-actions">
-    <button id="clearExperienceBtn" class="btn danger">🧹 Очистить базу опыта</button>
-    <span id="clearExperienceStatus" class="hint">Локальные рабочие чаты останутся без изменений.</span>
+    <button id="clearExperienceBtn" class="btn danger">🧹 Clear the experience base</button>
+    <span id="clearExperienceStatus" class="hint">Local working chats will stay unchanged.</span>
   </div>
   <div id="expKpis" class="kpi-grid"></div>
 
   <div class="card">
-    <div class="card-head"><h3>🎯 Конверсия по стратегиям</h3></div>
+    <div class="card-head"><h3>🎯 Conversion by strategy</h3></div>
     <div id="expStrategyTable"></div>
   </div>
 
   <div class="card">
-    <div class="card-head"><h3>🔥 Топ-темы успешных диалогов</h3></div>
+    <div class="card-head"><h3>🔥 Top topics of successful dialogs</h3></div>
     <div id="expTopics" class="chip-row"></div>
   </div>
 
   <div class="card">
-    <div class="card-head"><h3>📅 Динамика по неделям <span class="hint">— тёмный столбик: всего диалогов, градиентный: победы</span></h3></div>
+    <div class="card-head"><h3>📅 Weekly trends <span class="hint">— dark bar: total dialogs, gradient: wins</span></h3></div>
     <div id="expWeeks" class="weeks-row"></div>
   </div>
 </section>
@@ -563,54 +563,54 @@
 <!-- ===================== НАСТРОЙКИ ===================== -->
 <section id="tab-settings" class="tab-page hidden">
   <div class="settings-wrap">
-    <header class="page-intro"><span class="eyebrow">Workspace setup</span><h1>Настройки</h1><p class="page-desc">Подключите DeepSeek и опишите профиль модели. Ключ скрыт после сохранения и не возвращается в интерфейс.</p></header>
+    <header class="page-intro"><span class="eyebrow">Workspace setup</span><h1>Settings</h1><p class="page-desc">Connect DeepSeek and describe the model profile. The key is hidden after saving and is never returned to the interface.</p></header>
 
     <div class="card">
       <div class="card-head"><h3>🔑 DeepSeek API</h3></div>
       <div class="field-row">
-        <label>API-ключ</label>
+        <label>API key</label>
         <div class="key-line">
           <input type="password" id="apiKeyInput" placeholder="sk-..." spellcheck="false">
-          <button id="toggleKeyBtn" class="btn ghost small" type="button">👁 Показать</button>
+          <button id="toggleKeyBtn" class="btn ghost small" type="button">👁 Show</button>
         </div>
       </div>
       <div class="field-row">
-        <label>Модель</label>
+        <label>Model</label>
         <select id="modelSel">
-          <option value="deepseek-chat">deepseek-chat — быстро, для стрима (рекомендую)</option>
-          <option value="deepseek-reasoner">deepseek-reasoner — умнее, но медленнее</option>
+          <option value="deepseek-chat">deepseek-chat — fast, for streaming (recommended)</option>
+          <option value="deepseek-reasoner">deepseek-reasoner — smarter, but slower</option>
         </select>
       </div>
       <div class="field-row">
-        <label>Креативность ответов: <span id="tempVal">1.3</span></label>
+        <label>Reply creativity: <span id="tempVal">1.3</span></label>
         <input type="range" id="tempRange" min="0" max="2" step="0.1" value="1.3">
       </div>
       <div class="row-gap">
-        <button id="testKeyBtn" class="btn ghost">🔌 Проверить ключ</button>
+        <button id="testKeyBtn" class="btn ghost">🔌 Check key</button>
         <span id="testKeyStatus"></span>
       </div>
-      <p class="hint">В веб-версии ключ задаётся как зашифрованный Cloudflare Runtime Secret и никогда не возвращается в браузер. Поле выше предназначено только для разовой проверки ключа и не сохраняет его.</p>
+      <p class="hint">In the web version the key is set as an encrypted Cloudflare Runtime Secret and is never returned to the browser. The field above is only for a one-time key check and does not save it.</p>
     </div>
 
     <div class="card">
-      <div class="card-head"><h3>👤 Профиль модели — ассистент пишет от её лица</h3></div>
+      <div class="card-head"><h3>👤 Model profile — the assistant writes on her behalf</h3></div>
       <div class="field-grid">
-        <div class="field-row"><label>Имя</label><input id="pfName" placeholder="Например: Sophie"></div>
-        <div class="field-row"><label>Возраст (только 18+)</label><input id="pfAge" type="number" min="18" max="99" inputmode="numeric" placeholder="22"></div>
-        <div class="field-row"><label>Язык ответов</label><input id="pfLanguage" placeholder="English"></div>
-        <div class="field-row"><label>Типаж / внешность</label><input id="pfLook" placeholder="блондинка, спортивная, милое лицо"></div>
+        <div class="field-row"><label>Name</label><input id="pfName" placeholder="For example: Sophie"></div>
+        <div class="field-row"><label>Age (18+ only)</label><input id="pfAge" type="number" min="18" max="99" inputmode="numeric" placeholder="22"></div>
+        <div class="field-row"><label>Reply language</label><input id="pfLanguage" placeholder="English"></div>
+        <div class="field-row"><label>Type / appearance</label><input id="pfLook" placeholder="blonde, athletic, cute face"></div>
       </div>
-      <div class="field-row"><label>Характер / образ</label><textarea id="pfPersona" rows="2" placeholder="тёплая, игривая, уверенная; любит сначала узнать человека"></textarea></div>
-      <div class="field-row"><label>Голос и привычки письма</label><textarea id="pfVoice" rows="2" placeholder="короткие lowercase-сообщения, u вместо you, максимум один эмодзи, baby — редко"></textarea></div>
-      <div class="field-row"><label>Примеры настоящих сообщений модели</label><textarea id="pfExamples" rows="4" placeholder="Добавьте 5–20 её типичных сообщений, по одному на строку. Ассистент будет повторять манеру, а не текст дословно."></textarea></div>
-      <div class="field-row"><label>Доступные шоу, действия и точные цены</label><textarea id="pfOffers" rows="3" placeholder="Указывайте только то, что реально доступно. Если цены нет здесь, ассистент не будет её придумывать."></textarea></div>
+      <div class="field-row"><label>Personality / persona</label><textarea id="pfPersona" rows="2" placeholder="warm, playful, confident; likes to get to know a person first"></textarea></div>
+      <div class="field-row"><label>Voice and writing habits</label><textarea id="pfVoice" rows="2" placeholder="short lowercase messages, u instead of you, at most one emoji, baby — rarely"></textarea></div>
+      <div class="field-row"><label>Examples of the model’s real messages</label><textarea id="pfExamples" rows="4" placeholder="Add 5–20 of her typical messages, one per line. The assistant will copy the manner, not the text word for word."></textarea></div>
+      <div class="field-row"><label>Available shows, actions and exact prices</label><textarea id="pfOffers" rows="3" placeholder="List only what is actually available. If a price isn’t here, the assistant won’t make it up."></textarea></div>
       <div class="field-grid">
-        <div class="field-row"><label>Можно упоминать</label><input id="pfAllowed" placeholder="любимые фетиши, игрушки..."></div>
-        <div class="field-row"><label>Запрещено упоминать</label><input id="pfForbidden" placeholder="анал и т.п."></div>
+        <div class="field-row"><label>Allowed to mention</label><input id="pfAllowed" placeholder="favorite fetishes, toys..."></div>
+        <div class="field-row"><label>Forbidden to mention</label><input id="pfForbidden" placeholder="anal, etc."></div>
       </div>
     </div>
 
-    <button id="saveSettingsBtn" class="btn primary wide-big">💾 Сохранить настройки</button>
+    <button id="saveSettingsBtn" class="btn primary wide-big">💾 Save settings</button>
     <span id="saveStatus"></span>
   </div>
 </section>
@@ -618,15 +618,15 @@
 <!-- ===================== РЕШЕНИЕ ПРОБЛЕМ ===================== -->
 <section id="tab-help" class="tab-page hidden">
   <header class="page-intro">
-    <span class="eyebrow">Быстрая помощь</span>
-    <h1>Решение проблем</h1>
-    <p class="page-desc">Выберите ситуацию или опишите её своими словами — покажем, что делать по шагам и где прочитать подробнее в мануалах.</p>
+    <span class="eyebrow">Quick help</span>
+    <h1>Troubleshooting</h1>
+    <p class="page-desc">Choose a situation or describe it in your own words — we’ll show what to do step by step and where to read more in the manuals.</p>
   </header>
   <div class="ts-search">
     <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-    <input id="tsSearch" type="search" autocomplete="off" placeholder="Например: забанили, мало зрителей, Lovense не вибрирует, просит бесплатно" aria-label="Поиск по ситуациям">
+    <input id="tsSearch" type="search" autocomplete="off" placeholder="For example: banned, few viewers, Lovense doesn’t vibrate, asks for free stuff" aria-label="Search situations">
   </div>
-  <div id="tsChips" class="pill-row ts-chips" role="group" aria-label="Частые ситуации"></div>
+  <div id="tsChips" class="pill-row ts-chips" role="group" aria-label="Common situations"></div>
   <div id="tsRoot" aria-live="polite"></div>
 </section>
 
@@ -636,17 +636,17 @@
 <div id="modalOverlay" class="hidden">
   <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-icon">✦</div>
-    <span class="eyebrow">Новая сессия</span>
-    <h3 id="modalTitle">Один пользователь — один чат</h3>
-    <p>Так контекст останется чистым, а рекомендации и ответы ассистента будут точнее.</p>
+    <span class="eyebrow">New session</span>
+    <h3 id="modalTitle">One user — one chat</h3>
+    <p>This keeps the context clean, and the assistant’s recommendations and replies will be more accurate.</p>
     <div class="modal-btns">
-      <button id="modalBackBtn" class="btn ghost">← Назад</button>
-      <button id="modalOkBtn" class="btn primary">Понятно</button>
+      <button id="modalBackBtn" class="btn ghost">← Back</button>
+      <button id="modalOkBtn" class="btn primary">Got it</button>
     </div>
   </div>
 </div>
 
-<div id="toast" class="hidden">Скопировано ✓</div>
+<div id="toast" class="hidden">Copied ✓</div>
 
 <script src="lib/browser-experience.js"></script>
 <script src="lib/api-web.js"></script>

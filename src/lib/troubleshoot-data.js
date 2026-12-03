@@ -7,233 +7,233 @@
     situations: [
       {
         id: 'ban',
-        title: 'Забанили',
+        title: 'Got banned',
         tone: 'danger',
         icon: 'ts-ban',
-        lead: 'Аккаунт модели заблокировали, отключили рассылку или выкинули из чужой комнаты.',
-        keywords: ['бан', 'забанили', 'забанен', 'заблокировали', 'блокировка', 'блок', 'аккаунт заблокирован',
-          'suspended', 'banned', 'нарушение', 'предупреждение', 'модератор', 'кикнули', 'выкинули'],
+        lead: 'The model’s account was blocked, the newsletter was disabled, or you were kicked out of someone else’s room.',
+        keywords: ['ban', 'banned', 'is banned', 'blocked', 'blocking', 'block', 'account blocked',
+          'suspended', 'banned', 'violation', 'warning', 'moderator', 'kicked', 'kicked out'],
         blocks: [
           {
-            title: 'Что делать прямо сейчас',
+            title: 'What to do right now',
             kind: 'steps',
-            source: 'рекомендация',
+            source: 'recommendation',
             items: [
-              'Сразу напишите коучу: площадка, ник модели и что видно на экране.',
-              'Сделайте скриншот уведомления о бане или письма от сайта — по нему видно причину и срок.',
-              'Не создавайте новый аккаунт и не пытайтесь обойти бан — блокировка может стать постоянной.',
-              'Письмо в поддержку сайта — только по согласованию с коучем.',
-              'Найдите причину по списку ниже, чтобы это не повторилось.'
+              'Write to your coach right away: the platform, the model’s nickname and what you see on the screen.',
+              'Take a screenshot of the ban notification or the email from the site — it shows the reason and the duration.',
+              'Don’t create a new account and don’t try to get around the ban — the block may become permanent.',
+              'A letter to the site’s support — only if agreed with your coach.',
+              'Find the reason in the list below so it doesn’t happen again.'
             ]
           },
           {
-            title: 'За что банят',
+            title: 'What gets you banned',
             kind: 'list',
-            source: 'Правила сайтов',
+            source: 'Site rules',
             items: [
-              'Детство и детские фото — бан на 30 дней.',
-              'Просьбы скинуть деньги на карту или на другой сайт — перманентный бан.',
-              'Кровь и месячные, любые физиологические жидкости, кроме спермы и смазки.',
-              'Алкоголь, наркотики, стрим в нетрезвом состоянии.',
-              'Насилие, расизм, инцест, зоофилия, оружие, религия, костюмы служащих.',
-              'Нюд-фото в рассылке Chaturbate — блокировка рассылки.'
+              'Childhood and childhood photos — a 30-day ban.',
+              'Asking to send money to a card or another site — a permanent ban.',
+              'Blood and periods, any bodily fluids except semen and lube.',
+              'Alcohol, drugs, streaming while intoxicated.',
+              'Violence, racism, incest, zoophilia, weapons, religion, uniform costumes.',
+              'Nude photos in a Chaturbate newsletter — the newsletter gets blocked.'
             ]
           },
           {
-            title: 'Забанили в чужой комнате',
+            title: 'Banned in someone else’s room',
             kind: 'text',
-            source: 'Поднятие онлайна',
-            text: 'Так бывает, когда заходим на стримы к другим моделям за онлайном: многие это замечают и банят. Ничего страшного — заходите аккуратно, не задерживайтесь и идите в другую комнату.'
+            source: 'Raising the viewer count',
+            text: 'This happens when we visit other models’ streams for viewers: many notice and ban. It’s no big deal — visit carefully, don’t stay long, and go to another room.'
           }
         ],
         links: [
-          { slug: 'site-rules', why: 'полный список запретов' },
-          { slug: 'chaturbate-announcements', why: 'какие фото можно в рассылке' },
-          { slug: 'online-boost', why: 'как заходить в чужие стримы' }
+          { slug: 'site-rules', why: 'full list of bans' },
+          { slug: 'chaturbate-announcements', why: 'which photos are allowed in the newsletter' },
+          { slug: 'online-boost', why: 'how to visit other streams' }
         ]
       },
       {
         id: 'online',
-        title: 'Упал онлайн',
+        title: 'Viewer count dropped',
         tone: 'warn',
         icon: 'ts-online',
-        lead: 'Зрителей стало мало, в комнату никто не заходит или все быстро уходят.',
-        keywords: ['онлайн', 'упал онлайн', 'мало зрителей', 'нет зрителей', 'зрители уходят', 'никто не заходит',
-          'пустая комната', 'пусто', 'трафик', 'просмотры', 'viewers', 'поднять онлайн', 'рассылка', 'не смотрят'],
+        lead: 'There are few viewers, nobody comes into the room, or everyone leaves quickly.',
+        keywords: ['viewers', 'viewer count dropped', 'few viewers', 'no viewers', 'viewers leave', 'nobody comes in',
+          'empty room', 'empty', 'traffic', 'views', 'viewers', 'raise viewer count', 'newsletter', 'nobody watches'],
         blocks: [
           {
-            title: 'Сначала проверьте трансляцию',
+            title: 'First check the broadcast',
             kind: 'steps',
-            source: 'Основы Stripchat',
+            source: 'Stripchat basics',
             items: [
-              'Стрим онлайн, а качество — «Отличное». «Неважное» — тихий звук и размытая картинка, «Плохое» — нет звука или очень низкий битрейт.',
-              'Если качество плохое — сначала чиним звук и картинку, онлайн поднимаем потом.'
+              'The stream is online and the quality is “Excellent”. “Poor” means quiet sound and a blurry picture, “Bad” means no sound or a very low bitrate.',
+              'If the quality is bad, fix the sound and picture first; raise the viewer count later.'
             ]
           },
           {
-            title: 'Позовите подписчиков',
+            title: 'Call your followers',
             kind: 'steps',
-            source: 'Рассылка',
+            source: 'Newsletter',
             items: [
-              'Stripchat: иконка газеты в правом верхнем углу → зелёная кнопка с карандашом → рассылка друзьям и подписчикам фанклуба.',
-              'Chaturbate: Announce you’re online → фото без нюда → Send notifications. Лучше всего — в первые 2–3 минуты стрима.'
+              'Stripchat: the newspaper icon in the top right corner → the green pencil button → a newsletter to friends and fan club subscribers.',
+              'Chaturbate: Announce you’re online → a photo without nudity → Send notifications. Best in the first 2–3 minutes of the stream.'
             ]
           },
           {
-            title: '4 рабочих способа',
+            title: '4 working methods',
             kind: 'steps',
-            source: 'Поднятие онлайна',
+            source: 'Raising the viewer count',
             items: [
-              'Усильте визуальное дразнение: плечи, лямки топа и трусиков. Дразнить, а не раздеваться сразу.',
-              'Меняйте позы и ракурс: ближе к камере, приподнять грудь руками, «сейчас спущу топ».',
-              'Пересмотрите цели: от дешёвых к дорогим. Если на цель не реагируют — посмотрите, какие цели быстро закрывают у других моделей.',
-              'Зайдите на стрим с большим онлайном — часть зрителей перейдёт к вам. Аккуратно и недолго: модели замечают и банят.'
+              'Increase visual teasing: shoulders, top and panty straps. Tease, don’t undress right away.',
+              'Change poses and angle: closer to the camera, lift the breasts with your hands, “I’m about to pull my top down”.',
+              'Review the goals: from cheap to expensive. If nobody reacts to a goal, see which goals other models get completed quickly.',
+              'Visit a stream with a lot of viewers — some viewers will come over to you. Carefully and briefly: models notice and ban.'
             ]
           },
           {
-            title: 'Удержите тех, кто зашёл',
+            title: 'Keep those who came in',
             kind: 'list',
-            source: 'Первые 20 секунд',
+            source: 'The first 20 seconds',
             items: [
-              'Комната должна «жить»: лёгкие движения, смена позы, короткий взгляд в камеру.',
-              'Крючки: «mmm, nice timing…», «come closer for a sec», игра с тканью и волосами.',
-              'Не звать в приват сразу («let’s go pvt») и не поправлять камеру без конца.'
+              'The room has to “live”: light movements, changing poses, a short look into the camera.',
+              'Hooks: “mmm, nice timing…”, “come closer for a sec”, playing with fabric and hair.',
+              'Don’t invite to private right away (“let’s go pvt”) and don’t keep adjusting the camera.'
             ]
           }
         ],
         links: [
-          { slug: 'online-boost', why: 'все 4 способа подробно' },
-          { slug: 'first-20-seconds', why: 'как удержать зрителя' },
-          { slug: 'stripchat-newsletter', why: 'рассылка на Stripchat' },
-          { slug: 'chaturbate-announcements', why: 'рассылка на Chaturbate' },
-          { slug: 'goals', why: 'какие цели ставить' }
+          { slug: 'online-boost', why: 'all 4 methods in detail' },
+          { slug: 'first-20-seconds', why: 'how to keep a viewer' },
+          { slug: 'stripchat-newsletter', why: 'newsletter on Stripchat' },
+          { slug: 'chaturbate-announcements', why: 'newsletter on Chaturbate' },
+          { slug: 'goals', why: 'which goals to set' }
         ]
       },
       {
         id: 'toy',
-        title: 'Не работает игрушка',
+        title: 'The toy isn’t working',
         tone: 'cyan',
         icon: 'ts-toy',
-        lead: 'Lovense / Lush не подключается, не вибрирует от чаевых или не видна на сайте.',
-        keywords: ['игрушка', 'игрушку', 'не работает игрушка', 'lovense', 'ловенс', 'lush', 'лаш', 'вибрация',
-          'не вибрирует', 'не реагирует на типы', 'не подключается', 'connected', 'qr', 'блютуз', 'bluetooth',
-          'расширение', 'cam extension', 'ссылка управления', 'give control', 'контроль игрушки'],
+        lead: 'Lovense / Lush doesn’t connect, doesn’t vibrate from tips, or isn’t visible on the site.',
+        keywords: ['toy', 'toys', 'toy not working', 'lovense', 'lovense', 'lush', 'lush', 'vibration',
+          'doesn’t vibrate', 'doesn’t react to tips', 'won’t connect', 'connected', 'qr', 'bluetooth', 'bluetooth',
+          'extension', 'cam extension', 'control link', 'give control', 'toy control'],
         blocks: [
           {
-            title: 'Быстрая проверка',
+            title: 'Quick check',
             kind: 'steps',
-            source: 'Мануал по Lovense',
+            source: 'Lovense manual',
             items: [
-              'Игрушка заряжена (минимум 70–80%), включена и мигает.',
-              'В кабинете Lovense статус игрушки — Connected, она видна в «Toy Status».',
-              'На сайте трансляции Lovense виден (зелёный индикатор). Отправьте тестовый tip на минимальный уровень.'
+              'The toy is charged (at least 70–80%), turned on and blinking.',
+              'In the Lovense account the toy status is Connected and it shows in “Toy Status”.',
+              'Lovense is visible on the broadcast site (green indicator). Send a test tip at the minimum level.'
             ]
           },
           {
-            title: 'Найдите свою проблему',
+            title: 'Find your problem',
             kind: 'cases',
-            source: 'Мануал по Lovense',
+            source: 'Lovense manual',
             items: [
-              { q: 'Не подключается по QR-коду', a: ['Проверьте, что на телефоне модели включены Bluetooth и Wi‑Fi.', 'Сгенерируйте QR заново: «другие режимы» → новый код.'] },
-              { q: 'Статус не меняется на Connected', a: ['Пусть модель полностью закроет и заново откроет Lovense Connect.', 'Проверьте заряд игрушки.'] },
-              { q: 'Чаевые приходят, но игрушка не вибрирует', a: ['Проверьте, что нужный сайт выбран в разделе «Вебкам-сайт».', 'Уровни Tip’ов должны быть настроены именно для этой площадки.'] },
-              { q: 'Расширение Lovense Cam Extension не видно в браузере', a: ['В ShineBrowser включите «Режим разработчика» и загрузите расширение из папки «Lovense».'] },
-              { q: 'Мембер получил ссылку управления, но она не работает', a: ['Ссылка одноразовая и ограничена по времени: создайте новую и отправьте снова.', 'Только в личные сообщения, не в общий чат.'] }
+              { q: 'Won’t connect via QR code', a: ['Check that Bluetooth and Wi‑Fi are on on the model’s phone.', 'Generate the QR again: “other modes” → new code.'] },
+              { q: 'Status doesn’t change to Connected', a: ['Have the model fully close and reopen Lovense Connect.', 'Check the toy’s charge.'] },
+              { q: 'Tips come in, but the toy doesn’t vibrate', a: ['Check that the right site is selected in the “Cam site” section.', 'Tip levels must be set up for this specific platform.'] },
+              { q: 'The Lovense Cam Extension isn’t visible in the browser', a: ['In ShineBrowser, turn on “Developer mode” and load the extension from the “Lovense” folder.'] },
+              { q: 'The member got the control link, but it doesn’t work', a: ['The link is single-use and time-limited: create a new one and send it again.', 'Only in private messages, not in the public chat.'] }
             ]
           },
           {
-            title: 'Не помогло',
+            title: 'Didn’t help',
             kind: 'text',
-            source: 'Мануал по Lovense',
-            text: 'Сделайте скриншоты кабинета Lovense (статус игрушки и вкладка «Вебкам-сайт») и обратитесь к старшему оператору или в поддержку Lovense.'
+            source: 'Lovense manual',
+            text: 'Take screenshots of the Lovense account (toy status and the “Cam site” tab) and contact a senior operator or Lovense support.'
           }
         ],
         links: [
-          { slug: 'lovense-guide', why: 'подключение, уровни чаевых и чек-лист' }
+          { slug: 'lovense-guide', why: 'connection, tip levels and checklist' }
         ]
       },
       {
         id: 'member',
-        title: 'Проблемы с мембером',
+        title: 'Problems with a member',
         tone: 'accent',
         icon: 'ts-member',
-        lead: 'Обижается, требует бесплатно, обвиняет, молчит или просит то, что модель не делает.',
-        keywords: ['мембер', 'юзер', 'проблемы с мембером', 'обиделся', 'обида', 'обидки', 'ревнует', 'ревность', 'ушёл',
-          'уходит', 'халява', 'бесплатно', 'бонус', 'друзья', 'фрилодер', 'только ради токенов', 'обвиняет',
-          'манипуляция', 'сними трусы', 'просит раздеться', 'нет денег', 'молчит', 'тихий', 'возражение', 'запрещённое',
-          'грубит', 'хамит', 'оскорбляет', 'конфликт'],
+        lead: 'Gets offended, demands things for free, accuses, stays silent or asks for something the model doesn’t do.',
+        keywords: ['member', 'user', 'problems with a member', 'got offended', 'offense', 'grudges', 'jealous', 'jealousy', 'left',
+          'leaving', 'freebie', 'for free', 'bonus', 'friends', 'freeloader', 'only for the tokens', 'accuses',
+          'manipulation', 'take off your panties', 'asks to undress', 'no money', 'silent', 'quiet', 'objection', 'forbidden',
+          'rude', 'insolent', 'insults', 'conflict'],
         blocks: [
           {
-            title: 'Найдите ситуацию',
+            title: 'Find the situation',
             kind: 'cases',
-            source: 'Топ-3 обидки, Обработка возражений, Общие правила общения',
+            source: 'Top 3 grudges, Handling objections, General communication rules',
             items: [
               {
-                q: '«Я вижу, ты занята, я пошёл» — ревность',
-                note: 'Пассивная агрессия, попытка привлечь внимание.',
+                q: '“I see you’re busy, I’m leaving” — jealousy',
+                note: 'Passive aggression, an attempt to get attention.',
                 a: [
-                  '«Ты не обязан уходить. Но если хочешь — это твой выбор. Я буду готова поговорить позже, когда ты совладаешь со своими эмоциями.»',
-                  '«Если тебе чего-то не хватает — скажи прямо, я не понимаю намёками.»',
-                  '«Драма и эмоциональные качели — точно не путь к моему сердцу. Ты знаешь, что на самом деле нужно делать, чтобы я могла сосредоточиться на тебе.»'
+                  '“You don’t have to leave. But if you want to, it’s your choice. I’ll be ready to talk later, when you’ve dealt with your emotions.”',
+                  '“If you’re missing something, say it directly, I don’t understand hints.”',
+                  '“Drama and emotional swings are definitely not the way to my heart. You know what you really need to do so I can focus on you.”'
                 ]
               },
               {
-                q: '«Разве я не заслужил бонуса? Я думал, мы друзья» — халява',
-                note: 'Если прогнуться — потеряет уважение.',
+                q: '“Haven’t I earned a bonus? I thought we were friends” — a freebie',
+                note: 'If you give in, he’ll lose respect.',
                 a: [
-                  '«Ого, не ожидала от тебя такого. Это грустный сюрприз, я представляла тебя другим.»',
-                  '«Друзья? Ты хочешь остаться во френд-зоне? 🫢»',
-                  '«По секрету скажу, девушек возбуждает, когда ради них могут горы свернуть. Намёк на фрилодерство — это совсем не сексуально.»'
+                  '“Wow, I didn’t expect that from you. That’s a sad surprise, I imagined you differently.”',
+                  '“Friends? You want to stay in the friend zone? 🫢”',
+                  '“I’ll tell you a secret: girls get turned on when someone can move mountains for them. Hinting at freeloading is not sexy at all.”'
                 ]
               },
               {
-                q: '«Ты общаешься со мной только ради токенов» — обвинение',
-                note: 'Манипуляция. Не защищаться и не оправдываться.',
+                q: '“You only talk to me for the tokens” — an accusation',
+                note: 'Manipulation. Don’t defend yourself or make excuses.',
                 a: [
-                  '«Странно, раньше я за тобой такого не замечала. Хм, на тебя это не похоже.»',
-                  '«Я была бы рада и дальше нашим тёплым отношениям, поэтому сделаю вид, что этого разговора не было.»'
+                  '“Strange, I’ve never noticed that in you before. Hmm, that’s not like you.”',
+                  '“I’d be happy to keep our warm relationship going, so I’ll pretend this conversation never happened.”'
                 ]
               },
               {
-                q: 'Просит то, чего модель не делает («сними трусы»)',
-                note: 'Дайте альтернативу: смена белья, спустить лямки трусиков.',
+                q: 'Asks for something the model doesn’t do (“take off your panties”)',
+                note: 'Offer an alternative: change of lingerie, pull down the panty straps.',
                 a: [
-                  '«У меня сейчас месячные, надеюсь, это не проблема».',
-                  '«Я не делаю этого при первой встрече, я должна доверять человеку».',
-                  'Постоянному: «Это запрещено в моей стране».'
+                  '“I’m on my period right now, I hope that’s not a problem.”',
+                  '“I don’t do that on a first meeting, I need to trust the person.”',
+                  'To a regular: “It’s forbidden in my country”.'
                 ]
               },
               {
-                q: '«Нет денег»',
-                a: ['Скажите, что он вам нравится и вы сделаете подарок в следующий раз.']
+                q: '“No money”',
+                a: ['Say you like him and you’ll give him a gift next time.']
               },
               {
-                q: 'Молчит в привате — «тихий» мембер',
-                a: ['Предложите свой сценарий, делайте паузы, меняйте формат.']
+                q: 'Silent in private — a “quiet” member',
+                a: ['Offer your own scenario, take pauses, change the format.']
               },
               {
-                q: 'Просит запрещённое: детство, насилие, инцест, расизм',
-                a: ['Отказываем и не поддерживаем тему — за это банят. Полный список — в «Правилах сайтов».']
+                q: 'Asks for forbidden things: childhood, violence, incest, racism',
+                a: ['We refuse and don’t support the topic — this gets you banned. The full list is in “Site rules”.']
               }
             ]
           },
           {
-            title: 'Общие правила',
+            title: 'General rules',
             kind: 'list',
-            source: 'Общие правила общения, Сопровождение после шоу',
+            source: 'General communication rules, Aftercare after the show',
             items: [
-              'Мембер ушёл — разберите причину.',
-              'Не ведите пустые разговоры и не будьте ботом: отвечайте развёрнуто и задавайте встречный вопрос.',
-              'После шоу не прощайтесь сразу: спросите, понравилось ли, — часто оставляют чаевые.'
+              'A member left — figure out why.',
+              'Don’t have empty conversations and don’t be a bot: give detailed answers and ask a question back.',
+              'Don’t say goodbye right after the show: ask whether he liked it — people often leave tips.'
             ]
           }
         ],
         links: [
-          { slug: 'top-3-grievances', why: 'готовые ответы на обидки' },
-          { slug: 'objections', why: 'обработка возражений' },
-          { slug: 'communication-rules', why: 'общие правила общения' },
-          { slug: 'private-mistakes', why: 'ошибки в привате' },
-          { slug: 'site-rules', why: 'запрещённые темы' }
+          { slug: 'top-3-grievances', why: 'ready answers to grudges' },
+          { slug: 'objections', why: 'handling objections' },
+          { slug: 'communication-rules', why: 'general communication rules' },
+          { slug: 'private-mistakes', why: 'mistakes in private' },
+          { slug: 'site-rules', why: 'forbidden topics' }
         ]
       }
     ]

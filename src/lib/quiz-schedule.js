@@ -15,8 +15,8 @@
     { from: [2026, 11, 30, 21, 30], to: [2026, 12, 1, 21, 30] }
   ];
 
-  const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля',
-    'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
 
   function mskTime(parts) {
     const [year, month, day, hour, minute] = parts;

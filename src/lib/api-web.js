@@ -58,7 +58,7 @@
       r = await fetch(url, Object.assign({}, opts, { headers }));
     } catch (e) {
       const reason = e && e.message ? `: ${e.message}` : '';
-      throw new Error(`Не удалось связаться с сервером${reason}`);
+      throw new Error(`Could not reach the server${reason}`);
     }
 
     return r;
@@ -70,9 +70,9 @@
 
     if (!text.trim()) {
       const hint = [502, 503, 504].includes(r.status)
-        ? ' Сервер или внешний AI-сервис временно недоступен либо не успел ответить.'
+        ? ' The server or the external AI service is temporarily unavailable or did not respond in time.'
         : '';
-      throw new Error(`Сервер вернул пустой ответ (${status}).${hint}`);
+      throw new Error(`The server returned an empty response (${status}).${hint}`);
     }
 
     let body;
@@ -81,9 +81,9 @@
     } catch {
       const type = String(r.headers.get('content-type') || '').toLowerCase();
       const hint = type.includes('text/html')
-        ? ' Вместо API ответила служебная страница хостинга.'
+        ? ' A hosting service page answered instead of the API.'
         : '';
-      throw new Error(`Сервер вернул некорректный ответ (${status}).${hint}`);
+      throw new Error(`The server returned an invalid response (${status}).${hint}`);
     }
 
     if (!r.ok && body && typeof body === 'object' && body.ok === undefined) {
@@ -136,16 +136,16 @@
     // База опыта (обучение на чатах, Фаза 1)
     expSave: async (payload) => localExperience
       ? localExperience.saveChat(payload || {})
-      : { ok: false, error: 'Локальная база опыта недоступна' },
+      : { ok: false, error: 'Local experience base is unavailable' },
     expOutcome: async (payload) => localExperience
       ? localExperience.setOutcome(payload || {})
-      : { ok: false, error: 'Локальная база опыта недоступна' },
+      : { ok: false, error: 'Local experience base is unavailable' },
     expStats: async () => localExperience
       ? localExperience.stats()
-      : { ok: false, error: 'Локальная база опыта недоступна' },
+      : { ok: false, error: 'Local experience base is unavailable' },
     expClear: async () => localExperience
       ? localExperience.clear()
-      : { ok: false, error: 'Локальная база опыта недоступна' },
+      : { ok: false, error: 'Local experience base is unavailable' },
 
     // Подбор примеров из опыта (Фаза 2)
     expExamples: async (payload) => localExperience

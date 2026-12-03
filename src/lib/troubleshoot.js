@@ -188,10 +188,10 @@
     if (results && !results.length) {
       const empty = el('div', 'ts-empty card');
       empty.append(
-        el('h3', '', 'Готового решения нет'),
-        el('p', 'hint', 'Попробуйте другие слова или поищите по всем мануалам — там больше 50 статей.')
+        el('h3', '', 'No ready solution'),
+        el('p', 'hint', 'Try other words or search all the manuals — there are more than 50 articles.')
       );
-      const button = el('button', 'btn primary', `Искать «${state.query.trim()}» в мануалах`);
+      const button = el('button', 'btn primary', `Search “${state.query.trim()}” in the manuals`);
       button.type = 'button';
       button.addEventListener('click', () => searchInManuals(state.query.trim()));
       empty.appendChild(button);
@@ -201,8 +201,8 @@
 
     if (results && !results.some((entry) => entry.all)) {
       const fuzzy = el('div', 'ts-fuzzy');
-      fuzzy.appendChild(el('span', '', 'Точного совпадения нет — показываем похожее.'));
-      const button = el('button', 'btn ghost small', `Искать «${state.query.trim()}» в мануалах`);
+      fuzzy.appendChild(el('span', '', 'No exact match — showing similar ones.'));
+      const button = el('button', 'btn ghost small', `Search “${state.query.trim()}” in the manuals`);
       button.type = 'button';
       button.addEventListener('click', () => searchInManuals(state.query.trim()));
       fuzzy.appendChild(button);
@@ -215,7 +215,7 @@
       card.tabIndex = 0;
       card.dataset.id = situation.id;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `${situation.title}: открыть решение`);
+      card.setAttribute('aria-label', `${situation.title}: open the solution`);
       const head = el('div', 'ts-card-head');
       const badge = el('span', 'ts-icon');
       badge.appendChild(icon(situation.icon));
@@ -224,7 +224,7 @@
 
       if (cases && cases.length) {
         const matches = el('div', 'ts-matches');
-        matches.appendChild(el('span', 'ts-matches-label', 'Похоже на:'));
+        matches.appendChild(el('span', 'ts-matches-label', 'Similar to:'));
         caseList(situation).filter((item) => cases.includes(item.key)).forEach((item) => {
           const link = el('button', 'ts-match', item.q);
           link.type = 'button';
@@ -238,7 +238,7 @@
       }
 
       const more = el('span', 'ts-card-more');
-      more.append(el('span', '', 'Что делать'), icon('ui-arrow-right'));
+      more.append(el('span', '', 'What to do'), icon('ui-arrow-right'));
       card.appendChild(more);
       card.addEventListener('click', () => openSituation(situation.id, cases));
       card.addEventListener('keydown', (event) => {
@@ -265,7 +265,7 @@
       });
       if (articles.length) {
         const box = el('div', 'ts-also');
-        box.appendChild(el('h4', '', 'Ещё в мануалах'));
+        box.appendChild(el('h4', '', 'More in the manuals'));
         const row = el('div', 'ts-links');
         articles.forEach((article) => row.appendChild(manualLink(article.slug, article.description || '')));
         box.appendChild(row);
@@ -287,9 +287,9 @@
 
   function sourceTag(source) {
     if (!source) return null;
-    const isTip = source === 'рекомендация';
+    const isTip = source === 'recommendation';
     return el('span', 'ts-source' + (isTip ? ' is-tip' : ''),
-      isTip ? 'Рекомендация — в мануалах этого нет' : `Из мануала: ${source}`);
+      isTip ? 'Recommendation — not covered in the manuals' : `From the manual: ${source}`);
   }
 
   function renderBlock(block, blockIndex) {
@@ -330,7 +330,7 @@
   }
 
   function renderDetail(rootBox, situation) {
-    const back = el('button', 'btn ghost small ts-back', '← Все ситуации');
+    const back = el('button', 'btn ghost small ts-back', '← All situations');
     back.type = 'button';
     back.addEventListener('click', closeSituation);
     rootBox.appendChild(back);
@@ -352,7 +352,7 @@
 
     if (situation.links && situation.links.length) {
       const box = el('div', 'ts-also');
-      box.appendChild(el('h4', '', 'Подробнее в мануалах'));
+      box.appendChild(el('h4', '', 'More in the manuals'));
       const row = el('div', 'ts-links');
       situation.links.filter((link) => manualTitle(link.slug))
         .forEach((link) => row.appendChild(manualLink(link.slug, link.why)));

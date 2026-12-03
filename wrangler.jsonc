@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "operhelper",
+  "name": "operhelper-en",
   "main": "./cloudflare/worker.mjs",
   "compatibility_date": "2026-10-02",
   "keep_vars": true,
@@ -20,8 +20,8 @@
   "d1_databases": [
     {
       "binding": "QUIZ_DB",
-      "database_name": "operhelper-quiz-results",
-      "database_id": "30641cf2-e4c2-486d-a84d-ef08b4e38346"
+      "database_name": "operhelper-en-quiz-results",
+      "database_id": "7795faa2-9abf-4dc3-bcd3-787ba36035dd"
     }
   ]
 }

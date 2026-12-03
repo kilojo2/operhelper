@@ -61,13 +61,13 @@ async function ensureSchema(db) {
    снимок вопросов, чтобы история не менялась при правке тестов. */
 export function buildResult(body, now = Date.now()) {
   const username = validUsername(body && body.username);
-  if (!username) throw new Error('Некорректный юзернейм Telegram');
+  if (!username) throw new Error('Invalid Telegram username');
   const slug = String(body.slug || '');
   const quiz = Object.prototype.hasOwnProperty.call(quizzes(), slug) ? quizzes()[slug] : null;
-  if (!quiz) throw new Error('Неизвестный тест');
+  if (!quiz) throw new Error('Unknown test');
   const questions = quiz.questions;
   const answers = Array.isArray(body.answers) ? body.answers : [];
-  if (answers.length !== questions.length) throw new Error('Ответы не соответствуют тесту');
+  if (answers.length !== questions.length) throw new Error('The answers don’t match the test');
   const times = Array.isArray(body.answerTimes) ? body.answerTimes : [];
   const startedMs = Number(body.startedAt) || null;
 
@@ -141,7 +141,7 @@ function rowToResult(row) {
 
 export async function handleQuizResults(request, env, readJson, json) {
   const db = env.QUIZ_DB;
-  if (!db) return json(503, { ok: false, error: 'База результатов (D1 QUIZ_DB) не подключена.' });
+  if (!db) return json(503, { ok: false, error: 'The results database (D1 QUIZ_DB) is not connected.' });
   await ensureSchema(db);
 
   if (request.method === 'POST') {
@@ -149,7 +149,7 @@ export async function handleQuizResults(request, env, readJson, json) {
       return json(423, {
         ok: false,
         code: 'outside_hours',
-        error: 'Результаты тестов принимаются только с 10:00 до 23:00 по Москве.'
+        error: 'Test results are accepted only from 10:00 to 23:00 Moscow time.'
       });
     }
     const body = await readJson(request);

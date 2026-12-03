@@ -47,7 +47,7 @@ ok(Parser.validateAssistantResponse(sample).valid,
 
 /* ---- Парсер библиотеки зазывов на РЕАЛЬНОМ файле оператора ---- */
 const raw = fs.readFileSync(
-  path.join(__dirname, '..', 'data', 'Зазывы в приват.txt'), 'utf-8');
+  path.join(__dirname, '..', 'data', 'private-invites.txt'), 'utf-8');
 const invites = Parser.parseInvites(raw);
 ok(invites.length > 50, 'parseInvites: извлечено фраз > 50 (получено ' + invites.length + ')');
 ok(invites.every(i => i.en && i.en.length > 12), 'parseInvites: у каждой фразы есть EN-текст');

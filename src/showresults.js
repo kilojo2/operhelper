@@ -22,28 +22,25 @@
   function formatDuration(sec) {
     if (sec == null || !Number.isFinite(Number(sec))) return '—';
     sec = Number(sec);
-    if (sec < 60) return `${sec} с`;
+    if (sec < 60) return `${sec} s`;
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
     const s = sec % 60;
-    return h ? `${h} ч ${m} мин` : `${m} мин ${pad(s)} с`;
+    return h ? `${h} h ${m} min` : `${m} min ${pad(s)} s`;
   }
   function plural(n, one, few, many) {
-    const m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return one;
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
-    return many;
+    return Number(n) === 1 ? one : many;
   }
   function parseAgent(ua) {
     ua = String(ua || '');
     if (!ua) return '—';
-    const browser = /YaBrowser/.test(ua) ? 'Яндекс Браузер' : /Edg\//.test(ua) ? 'Edge' :
+    const browser = /YaBrowser/.test(ua) ? 'Yandex Browser' : /Edg\//.test(ua) ? 'Edge' :
       /OPR\/|Opera/.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' :
-      /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Браузер';
+      /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
     const os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' :
       /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' :
       /Linux/.test(ua) ? 'Linux' : '';
-    const mobile = /Mobile|Android|iPhone/.test(ua) ? ' · телефон' : '';
+    const mobile = /Mobile|Android|iPhone/.test(ua) ? ' · phone' : '';
     return `${browser}${os ? ' · ' + os : ''}${mobile}`;
   }
   function userLink(username) {
@@ -55,7 +52,7 @@
     return link;
   }
   function badge(passed) {
-    return el('span', 'sr-badge ' + (passed ? 'ok' : 'bad'), passed ? 'Сдал' : 'Не сдал');
+    return el('span', 'sr-badge ' + (passed ? 'ok' : 'bad'), passed ? 'Passed' : 'Failed');
   }
   function scoreCell(r) {
     const wrap = el('div', 'sr-score');
@@ -110,12 +107,12 @@
     const todayCount = list.filter((r) => new Date(r.createdAt) >= today).length;
     const avgTime = list.filter((r) => r.durationSec != null);
     const cards = [
-      ['Попыток', String(list.length)],
-      ['Операторов', String(users.size)],
-      ['Сдано', list.length ? `${passed} · ${Math.round((passed / list.length) * 100)}%` : '—'],
-      ['Средний балл', list.length ? avg + '%' : '—'],
-      ['Среднее время', avgTime.length ? formatDuration(Math.round(avgTime.reduce((s, r) => s + r.durationSec, 0) / avgTime.length)) : '—'],
-      ['Сегодня', String(todayCount)]
+      ['Attempts', String(list.length)],
+      ['Operators', String(users.size)],
+      ['Passed', list.length ? `${passed} · ${Math.round((passed / list.length) * 100)}%` : '—'],
+      ['Average score', list.length ? avg + '%' : '—'],
+      ['Average time', avgTime.length ? formatDuration(Math.round(avgTime.reduce((s, r) => s + r.durationSec, 0) / avgTime.length)) : '—'],
+      ['Today', String(todayCount)]
     ];
     cards.forEach(([label, value]) => {
       const card = el('div', 'sr-card');
@@ -128,16 +125,16 @@
     const box = el('div', 'sr-details');
     const meta = el('dl', 'sr-meta');
     [
-      ['Оператор', '@' + r.username],
-      ['Тест', quizTitle(r.quizSlug, r.quizTitle)],
-      ['Начал', formatDate(r.startedAt)],
-      ['Закончил', formatDate(r.finishedAt || r.createdAt)],
-      ['Время прохождения', formatDuration(r.durationSec)],
-      ['Заходов в тест', r.sessions ? `${r.sessions}${r.sessions > 1 ? ' (выходил и возвращался)' : ''}` : '—'],
-      ['Ошибок', String(r.total - r.correct)],
-      ['Откуда', [r.city, r.country].filter(Boolean).join(', ') || '—'],
-      ['Устройство', parseAgent(r.userAgent)],
-      ['ID записи', '#' + r.id]
+      ['Operator', '@' + r.username],
+      ['Test', quizTitle(r.quizSlug, r.quizTitle)],
+      ['Started', formatDate(r.startedAt)],
+      ['Finished', formatDate(r.finishedAt || r.createdAt)],
+      ['Completion time', formatDuration(r.durationSec)],
+      ['Test entries', r.sessions ? `${r.sessions}${r.sessions > 1 ? ' (left and came back)' : ''}` : '—'],
+      ['Mistakes', String(r.total - r.correct)],
+      ['Location', [r.city, r.country].filter(Boolean).join(', ') || '—'],
+      ['Device', parseAgent(r.userAgent)],
+      ['Record ID', '#' + r.id]
     ].forEach(([k, v]) => {
       const pair = el('div', 'sr-meta-item');
       pair.append(el('dt', '', k), el('dd', '', v));
@@ -161,11 +158,11 @@
         const isChosen = index === q.chosenIndex;
         const li = el('li', (isCorrect ? 'correct ' : '') + (isChosen && !isCorrect ? 'wrong' : ''));
         li.append(el('span', 'sr-letter', String.fromCharCode(65 + index)), el('span', '', answer));
-        if (isChosen) li.appendChild(el('em', '', isCorrect ? 'ответ оператора · верно' : 'ответ оператора'));
-        else if (isCorrect) li.appendChild(el('em', '', 'правильный ответ'));
+        if (isChosen) li.appendChild(el('em', '', isCorrect ? 'operator’s answer · correct' : 'operator’s answer'));
+        else if (isCorrect) li.appendChild(el('em', '', 'correct answer'));
         answers.appendChild(li);
       });
-      if (q.chosenIndex == null) answers.appendChild(el('li', 'wrong', 'Оператор не ответил'));
+      if (q.chosenIndex == null) answers.appendChild(el('li', 'wrong', 'The operator did not answer'));
       item.appendChild(answers);
       list.appendChild(item);
     });
@@ -179,7 +176,7 @@
     const table = el('table', 'sr-table');
     const head = el('thead');
     const hr = el('tr');
-    ['Дата', 'Оператор', 'Тест', 'Результат', 'Итог', 'Время', 'Попытка', ''].forEach((h) => hr.appendChild(el('th', '', h)));
+    ['Date', 'Operator', 'Test', 'Result', 'Total', 'Time', 'Attempt', ''].forEach((h) => hr.appendChild(el('th', '', h)));
     head.appendChild(hr);
     table.appendChild(head);
     const body = el('tbody');
@@ -239,19 +236,19 @@
       const avg = Math.round(u.items.reduce((s, r) => s + r.percent, 0) / u.items.length);
       const title = el('div');
       title.appendChild(userLink(u.username));
-      title.appendChild(el('small', '', `последняя активность ${formatDate(u.items[0].createdAt)}`));
+      title.appendChild(el('small', '', `last activity ${formatDate(u.items[0].createdAt)}`));
       const stats = el('div', 'sr-op-stats');
       stats.append(
-        el('span', '', `${u.items.length} ${plural(u.items.length, 'попытка', 'попытки', 'попыток')}`),
-        el('span', '', `сдано тестов: ${passedSlugs.size} из ${state.quizzes.length}`),
-        el('span', '', `средний балл ${avg}%`)
+        el('span', '', `${u.items.length} ${plural(u.items.length, 'attempt', 'attempts', 'attempts')}`),
+        el('span', '', `tests passed: ${passedSlugs.size} of ${state.quizzes.length}`),
+        el('span', '', `average score ${avg}%`)
       );
       head.append(title, stats);
       card.appendChild(head);
 
       const table = el('table', 'sr-table compact');
       const hr = el('tr');
-      ['Тест', 'Лучший', 'Последний', 'Попыток', 'Статус'].forEach((h) => hr.appendChild(el('th', '', h)));
+      ['Test', 'Best', 'Latest', 'Attempts', 'Status'].forEach((h) => hr.appendChild(el('th', '', h)));
       const thead = el('thead'); thead.appendChild(hr); table.appendChild(thead);
       const tbody = el('tbody');
       state.quizzes.forEach((quiz) => {
@@ -260,7 +257,7 @@
         row.appendChild(el('td', '', quiz.title));
         if (!attempts.length) {
           row.append(el('td', 'muted', '—'), el('td', 'muted', '—'), el('td', 'muted', '0'));
-          const td = el('td'); td.appendChild(el('span', 'sr-badge none', 'Не проходил')); row.appendChild(td);
+          const td = el('td'); td.appendChild(el('span', 'sr-badge none', 'Not taken')); row.appendChild(td);
         } else {
           const best = attempts.reduce((a, b) => (b.percent > a.percent ? b : a));
           const last = attempts[0];
@@ -288,19 +285,19 @@
       const card = el('article', 'sr-op');
       const head = el('header', 'sr-op-head');
       const title = el('div');
-      title.append(el('strong', 'sr-quiz-title', quiz.title), el('small', '', `${quiz.questions} вопросов`));
+      title.append(el('strong', 'sr-quiz-title', quiz.title), el('small', '', `${quiz.questions} questions`));
       const stats = el('div', 'sr-op-stats');
       if (attempts.length) {
         const passed = attempts.filter((r) => r.passed).length;
         const users = new Set(attempts.map((r) => r.username.toLowerCase()));
         stats.append(
-          el('span', '', `${attempts.length} ${plural(attempts.length, 'попытка', 'попытки', 'попыток')}`),
-          el('span', '', `${users.size} ${plural(users.size, 'оператор', 'оператора', 'операторов')}`),
-          el('span', '', `сдали ${Math.round((passed / attempts.length) * 100)}%`),
-          el('span', '', `средний балл ${Math.round(attempts.reduce((s, r) => s + r.percent, 0) / attempts.length)}%`)
+          el('span', '', `${attempts.length} ${plural(attempts.length, 'attempt', 'attempts', 'attempts')}`),
+          el('span', '', `${users.size} ${plural(users.size, 'operator', 'operators', 'operators')}`),
+          el('span', '', `passed ${Math.round((passed / attempts.length) * 100)}%`),
+          el('span', '', `average score ${Math.round(attempts.reduce((s, r) => s + r.percent, 0) / attempts.length)}%`)
         );
       } else {
-        stats.appendChild(el('span', '', 'ещё никто не проходил'));
+        stats.appendChild(el('span', '', 'no one has taken it yet'));
       }
       head.append(title, stats);
       card.appendChild(head);
@@ -312,22 +309,22 @@
           entry.total += 1;
           if (!q.isCorrect) {
             entry.wrong += 1;
-            const pick = q.chosenIndex != null ? (q.answers || [])[q.chosenIndex] : 'нет ответа';
+            const pick = q.chosenIndex != null ? (q.answers || [])[q.chosenIndex] : 'no answer';
             entry.picks.set(pick, (entry.picks.get(pick) || 0) + 1);
           }
           wrong.set(q.question, entry);
         }));
         const hardest = [...wrong.values()].filter((e) => e.wrong).sort((a, b) => b.wrong / b.total - a.wrong / a.total).slice(0, 6);
         const box = el('div', 'sr-hard');
-        box.appendChild(el('h4', '', hardest.length ? 'Самые сложные вопросы' : 'Ошибок пока нет'));
+        box.appendChild(el('h4', '', hardest.length ? 'Hardest questions' : 'No mistakes yet'));
         hardest.forEach((e) => {
           const item = el('div', 'sr-hard-item');
           const topPick = [...e.picks.entries()].sort((a, b) => b[1] - a[1])[0];
           item.append(
             el('strong', '', `${e.n}. ${e.question}`),
-            el('span', 'bad', `Ошибаются ${Math.round((e.wrong / e.total) * 100)}% (${e.wrong} из ${e.total})`),
-            el('span', '', `Частый неверный ответ: ${topPick ? topPick[0] : '—'}`),
-            el('span', 'ok', `Правильно: ${e.correct || '—'}`)
+            el('span', 'bad', `Got it wrong ${Math.round((e.wrong / e.total) * 100)}% (${e.wrong} of ${e.total})`),
+            el('span', '', `Common wrong answer: ${topPick ? topPick[0] : '—'}`),
+            el('span', 'ok', `Correct: ${e.correct || '—'}`)
           );
           box.appendChild(item);
         });
@@ -344,12 +341,12 @@
     view.replaceChildren();
     const status = $('srState');
     if (!state.results.length) {
-      status.textContent = 'Пока нет ни одного результата. Они появятся, когда операторы пройдут тесты в разделе «Мануалы».';
+      status.textContent = 'No results yet. They will appear when operators take the tests in the “Manuals” section.';
       status.classList.remove('hidden');
       return;
     }
     if (!list.length && state.view !== 'quizzes') {
-      status.textContent = 'По выбранным фильтрам ничего не найдено.';
+      status.textContent = 'Nothing found for the selected filters.';
       status.classList.remove('hidden');
       return;
     }
@@ -363,14 +360,14 @@
     const list = filtered();
     const numbers = attemptNumbers();
     const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    const head = ['ID', 'Дата', 'Telegram', 'Тест', 'Верно', 'Всего', 'Процент', 'Итог', 'Попытка №',
-      'Начал', 'Закончил', 'Длительность, сек', 'Заходов', 'Страна', 'Город', 'Устройство', 'Ошибки (вопрос: ответ → правильно)'];
+    const head = ['ID', 'Date', 'Telegram', 'Test', 'Correct', 'Total', 'Percent', 'Total', 'Attempt #',
+      'Started', 'Finished', 'Duration, sec', 'Entries', 'Country', 'City', 'Device', 'Mistakes (question: answer → correct)'];
     const rows = list.map((r) => [
       r.id, formatDate(r.createdAt), '@' + r.username, quizTitle(r.quizSlug, r.quizTitle), r.correct, r.total,
-      r.percent, r.passed ? 'Сдал' : 'Не сдал', numbers.get(r.id) || 1, formatDate(r.startedAt),
+      r.percent, r.passed ? 'Passed' : 'Failed', numbers.get(r.id) || 1, formatDate(r.startedAt),
       formatDate(r.finishedAt), r.durationSec, r.sessions, r.country, r.city, parseAgent(r.userAgent),
       (r.details || []).filter((q) => !q.isCorrect).map((q) =>
-        `${q.n}. ${q.question}: ${q.chosenIndex != null ? q.answers[q.chosenIndex] : 'нет ответа'} → ${q.answers[q.correctIndex]}`).join(' | ')
+        `${q.n}. ${q.question}: ${q.chosenIndex != null ? q.answers[q.chosenIndex] : 'no answer'} → ${q.answers[q.correctIndex]}`).join(' | ')
     ]);
     const csv = '﻿' + [head, ...rows].map((row) => row.map(esc).join(';')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
@@ -396,7 +393,7 @@
         Object.entries(window.ManualQuizzes || {}).map(([slug, q]) => ({ slug, title: q.title, questions: q.questions.length }));
       const select = $('srQuiz');
       const current = select.value;
-      select.replaceChildren(el('option', '', 'Все тесты'));
+      select.replaceChildren(el('option', '', 'All tests'));
       select.firstChild.value = '';
       state.quizzes.forEach((q) => {
         const option = el('option', '', q.title);
@@ -404,10 +401,10 @@
         select.appendChild(option);
       });
       select.value = current;
-      $('srUpdated').textContent = 'Обновлено ' + formatDate(new Date().toISOString()).split(' ')[1];
+      $('srUpdated').textContent = 'Updated ' + formatDate(new Date().toISOString()).split(' ')[1];
       render();
     } catch (error) {
-      status.textContent = 'Не удалось загрузить результаты: ' + (error.message || error);
+      status.textContent = 'Could not load results: ' + (error.message || error);
       status.classList.remove('hidden');
     } finally {
       button.disabled = false;

@@ -86,7 +86,7 @@
 
     function saveChat(payload) {
       const history = cleanText(payload && payload.history, 100000).trim();
-      if (history.length < 5) return { ok: false, error: 'Сначала добавьте историю чата' };
+      if (history.length < 5) return { ok: false, error: 'Add the chat history first' };
       const state = load();
       const messages = parseHistory(history);
       const now = Date.now();
@@ -111,10 +111,10 @@
     function setOutcome(payload) {
       const id = Number(payload && payload.chatId);
       const result = cleanText(payload && payload.result, 30);
-      if (!OUTCOMES.has(result)) return { ok: false, error: 'Недопустимый исход' };
+      if (!OUTCOMES.has(result)) return { ok: false, error: 'Invalid outcome' };
       const state = load();
       const chat = state.chats.find((item) => item.id === id);
-      if (!chat) return { ok: false, error: 'Диалог не найден' };
+      if (!chat) return { ok: false, error: 'Dialog not found' };
       chat.result = result;
       chat.updatedAt = Date.now();
       persist(state);
@@ -196,9 +196,9 @@
         .slice(0, 3);
 
       const examplesBlock = successful.length
-        ? 'ПРОВЕРЕННЫЕ ПРИМЕРЫ ИЗ ЛОКАЛЬНОГО ОПЫТА (сохраняй принцип и голос, не копируй дословно и не переноси откровенность между стадиями):\n' +
+        ? 'VERIFIED EXAMPLES FROM LOCAL EXPERIENCE (keep the principle and voice, do not copy word for word and do not carry explicitness between stages):\n' +
           successful.map(({ chat }, index) =>
-            `--- Пример ${index + 1} (стадия: ${chat.stage || 'не указана'}, исход: ${chat.result}) ---\n` +
+            `--- Example ${index + 1} (stage: ${chat.stage || 'not specified'}, outcome: ${chat.result}) ---\n` +
             cleanText(chat.history, 1400)).join('\n')
         : '';
 
@@ -208,13 +208,13 @@
         .filter((item) => item.score >= 0)
         .sort((a, b) => b.score - a.score)[0];
       const antiBlock = lost
-        ? 'ПОХОЖИЙ НЕУДАЧНЫЙ ДИАЛОГ (не копируй его давление или ошибки):\n' + cleanText(lost.chat.history, 1000)
+        ? 'SIMILAR UNSUCCESSFUL DIALOG (do not copy its pressure or mistakes):\n' + cleanText(lost.chat.history, 1000)
         : '';
 
       const stats = buildStats(state);
       const statsBlock = stats.total
-        ? `ЛОКАЛЬНАЯ СТАТИСТИКА: ${stats.total} диалогов, отмеченная конверсия ${stats.conversion}%. ` +
-          'Это слабая подсказка, а не повод давить на пользователя.'
+        ? `LOCAL STATISTICS: ${stats.total} dialogs, marked conversion ${stats.conversion}%. ` +
+          'This is a weak hint, not a reason to pressure the user.'
         : '';
       return {
         ok: true,

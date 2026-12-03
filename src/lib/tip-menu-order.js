@@ -6,11 +6,11 @@
   'use strict';
 
   const STAGES = Object.freeze([
-    Object.freeze({ id: 'warmup', number: '01', name: 'Разогрев', description: 'Общение и лёгкое внимание' }),
-    Object.freeze({ id: 'flirt', number: '02', name: 'Лёгкий флирт', description: 'Позы, образ и первые тизеры' }),
-    Object.freeze({ id: 'tease', number: '03', name: 'Тизер тела', description: 'Более смелые действия без полного раскрытия' }),
-    Object.freeze({ id: 'explicit', number: '04', name: 'Откровенно', description: 'Обнажение и интимные позы' }),
-    Object.freeze({ id: 'finale', number: '05', name: 'Игрушки и финал', description: 'Самые интенсивные действия' })
+    Object.freeze({ id: 'warmup', number: '01', name: 'Warm-up', description: 'Conversation and light attention' }),
+    Object.freeze({ id: 'flirt', number: '02', name: 'Light flirting', description: 'Poses, look and first teasers' }),
+    Object.freeze({ id: 'tease', number: '03', name: 'Body tease', description: 'Bolder actions without full reveal' }),
+    Object.freeze({ id: 'explicit', number: '04', name: 'Explicit', description: 'Nudity and intimate poses' }),
+    Object.freeze({ id: 'finale', number: '05', name: 'Toys and finale', description: 'The most intense actions' })
   ]);
 
   const STAGE_BY_ID = Object.freeze(Object.fromEntries(STAGES.map((stage) => [stage.id, stage])));

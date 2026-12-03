@@ -12,7 +12,7 @@
   const PASS_RATIO = 0.7;
   // Расписание — в lib/quiz-schedule.js (общее с сервером): обычно 10:00–23:00 МСК
   // плюс разовые окна, когда тесты открыты без перерыва.
-  const HOURS_TEXT = '10:00–23:00 МСК';
+  const HOURS_TEXT = '10:00–23:00 MSK';
   let active = null;
 
   // Запасной вариант, если файл расписания не загрузился: только обычные часы.
@@ -54,23 +54,23 @@
     const plan = schedule();
     const special = plan.specialWindowAt(now);
     if (special) {
-      return `Сейчас тесты открыты круглосуточно — до ${plan.formatTime(special.to)} МСК ${plan.formatDate(special.to)}.`;
+      return `Tests are open around the clock right now — until ${plan.formatTime(special.to)} MSK ${plan.formatDate(special.to)}.`;
     }
-    return 'Тесты доступны с 10:00 до 23:00 МСК.';
+    return 'Tests are available from 10:00 to 23:00 MSK.';
   }
 
   function nextOpenLabel(now) {
     const plan = schedule();
     const next = plan.nextOpenAt(now);
     const time = plan.formatTime(next);
-    return time ? `${time} МСК` : '10:00 МСК';
+    return time ? `${time} MSK` : '10:00 MSK';
   }
 
   function untilOpenText(now) {
     const minutes = Math.max(1, Math.ceil(msUntilOpen(now) / 60000));
     const hours = Math.floor(minutes / 60);
     const rest = minutes % 60;
-    return hours ? `${hours} ч ${rest} мин` : `${rest} мин`;
+    return hours ? `${hours} h ${rest} min` : `${rest} min`;
   }
 
   function element(tag, className, text) {
@@ -191,7 +191,7 @@
   function bestResultText(slug) {
     const best = readJson(RESULTS_KEY)[slug];
     if (!best || !best.total) return '';
-    return `Лучший результат: ${best.correct}/${best.total}`;
+    return `Best result: ${best.correct}/${best.total}`;
   }
 
   function answeredCount(answers) {
@@ -208,7 +208,7 @@
       const username = savedUsername();
       const progress = quiz && username ? getProgress(trigger.dataset.slug, quiz, username) : null;
       status.textContent = progress
-        ? `Не закончен: ${answeredCount(progress.answers)} из ${quiz.questions.length}` : '';
+        ? `Not finished: ${answeredCount(progress.answers)} of ${quiz.questions.length}` : '';
     }
     const hours = trigger.querySelector('.manual-quiz-hours');
     if (hours) {
@@ -217,8 +217,8 @@
       const plan = schedule();
       const special = plan.specialWindowAt(now);
       hours.textContent = special
-        ? `Открыт круглосуточно до ${plan.formatTime(special.to)} МСК ${plan.formatDate(special.to)}`
-        : open ? `Доступен ${HOURS_TEXT}` : `Закрыт · откроется в ${nextOpenLabel(now)}`;
+        ? `Open around the clock until ${plan.formatTime(special.to)} MSK ${plan.formatDate(special.to)}`
+        : open ? `Available ${HOURS_TEXT}` : `Closed · opens at ${nextOpenLabel(now)}`;
       hours.classList.toggle('is-closed', !open);
       hours.classList.toggle('is-special', Boolean(special));
     }
@@ -323,14 +323,14 @@
     const answered = answeredCount(active.answers);
     box.append(
       element('div', 'manual-quiz-closed-icon', '🕙'),
-      element('h3', '', interrupted ? 'Время для прохождения закончилось' : 'Тест сейчас недоступен'),
-      element('p', '', `Тесты можно проходить с 10:00 до 23:00 по московскому времени. Откроется в ${nextOpenLabel(Date.now())} — через ${untilOpenText(Date.now())}.`)
+      element('h3', '', interrupted ? 'Time to take the test is over' : 'The test is unavailable right now'),
+      element('p', '', `Tests can be taken from 10:00 to 23:00 Moscow time. Opens at ${nextOpenLabel(Date.now())} — in ${untilOpenText(Date.now())}.`)
     );
     if (interrupted && answered) {
       box.appendChild(element('p', 'manual-quiz-closed-note',
-        `Ваш прогресс сохранён: отвечено ${answered} из ${quiz.questions.length}. Продолжите после 10:00 МСК.`));
+        `Your progress is saved: answered ${answered} of ${quiz.questions.length}. Continue after 10:00 MSK.`));
     }
-    const done = element('button', 'btn primary', 'Понятно');
+    const done = element('button', 'btn primary', 'Got it');
     done.type = 'button';
     done.addEventListener('click', close);
     box.appendChild(done);
@@ -352,13 +352,13 @@
 
     const intro = element('div', 'manual-quiz-intro');
     intro.append(
-      element('h3', '', 'Перед началом теста'),
+      element('h3', '', 'Before the test'),
       element('p', 'manual-quiz-intro-text',
-        `${quiz.questions.length} вопросов. Для прохождения нужно не меньше ${Math.ceil(quiz.questions.length * PASS_RATIO)} верных ответов. ${scheduleText(Date.now())} Укажите ваш юзернейм в Telegram — он будет указан в результате.`)
+        `${quiz.questions.length} questions. To pass you need at least ${Math.ceil(quiz.questions.length * PASS_RATIO)} correct answers. ${scheduleText(Date.now())} Enter your Telegram username — it will be shown in the result.`)
     );
 
     const label = element('label', 'manual-quiz-field');
-    label.appendChild(element('span', 'manual-quiz-field-label', 'Юзернейм в Telegram'));
+    label.appendChild(element('span', 'manual-quiz-field-label', 'Telegram username'));
     const inputWrap = element('span', 'manual-quiz-input-wrap');
     inputWrap.appendChild(element('span', 'manual-quiz-input-prefix', '@'));
     const input = element('input', 'manual-quiz-input');
@@ -371,7 +371,7 @@
     inputWrap.appendChild(input);
     label.appendChild(inputWrap);
     const error = element('span', 'manual-quiz-field-error hidden',
-      'Введите юзернейм Telegram: 5–32 символа, латинские буквы, цифры и «_».');
+      'Enter a Telegram username: 5–32 characters, Latin letters, digits and “_”.');
     label.appendChild(error);
     intro.appendChild(label);
 
@@ -379,9 +379,9 @@
     intro.appendChild(resumeInfo);
 
     const actions = element('div', 'manual-quiz-actions intro');
-    const primary = element('button', 'btn primary', 'Начать тест');
+    const primary = element('button', 'btn primary', 'Start test');
     primary.type = 'button';
-    const restart = element('button', 'btn ghost hidden', 'Начать заново');
+    const restart = element('button', 'btn ghost hidden', 'Start over');
     restart.type = 'button';
     actions.append(restart, primary);
     intro.appendChild(actions);
@@ -392,10 +392,10 @@
       const progress = username ? getProgress(slug, quiz, username) : null;
       resumeInfo.classList.toggle('hidden', !progress);
       restart.classList.toggle('hidden', !progress);
-      primary.textContent = progress ? 'Продолжить тест' : 'Начать тест';
+      primary.textContent = progress ? 'Continue test' : 'Start test';
       if (progress) {
         resumeInfo.textContent =
-          `Есть незаконченная попытка: отвечено ${answeredCount(progress.answers)} из ${quiz.questions.length}.`;
+          `There is an unfinished attempt: answered ${answeredCount(progress.answers)} of ${quiz.questions.length}.`;
       }
       return { username, progress };
     };
@@ -449,8 +449,8 @@
 
     const progress = element('div', 'manual-quiz-progress');
     progress.append(
-      element('span', '', `Вопрос ${index + 1} из ${total}`),
-      element('span', '', `Верно: ${score(quiz.questions.slice(0, index), answers)}`)
+      element('span', '', `Question ${index + 1} of ${total}`),
+      element('span', '', `Correct: ${score(quiz.questions.slice(0, index), answers)}`)
     );
     const bar = element('div', 'manual-quiz-bar');
     const fill = element('span');
@@ -461,7 +461,7 @@
     const list = element('div', 'manual-quiz-answers');
     const explanation = element('div', 'manual-quiz-explanation hidden');
     const next = element('button', 'btn primary manual-quiz-next hidden',
-      index + 1 < total ? 'Следующий вопрос →' : 'Показать результат');
+      index + 1 < total ? 'Next question →' : 'Show result');
     next.type = 'button';
 
     const reveal = (answerIndex) => {
@@ -472,7 +472,7 @@
         else if (nodeIndex === answerIndex) node.classList.add('wrong');
       });
       explanation.replaceChildren(
-        element('strong', '', correct ? 'Верно!' : 'Неверно.'),
+        element('strong', '', correct ? 'Correct!' : 'Wrong.'),
         element('span', '', ' ' + (question.explanation || ''))
       );
       explanation.classList.toggle('is-wrong', !correct);
@@ -542,24 +542,24 @@
     const result = element('div', 'manual-quiz-result' + (passed ? ' passed' : ' failed'));
     result.append(
       element('div', 'manual-quiz-result-icon', passed ? '✓' : '✕'),
-      element('h3', '', passed ? 'Тест пройден' : 'Тест не пройден'),
+      element('h3', '', passed ? 'Test passed' : 'Test failed'),
       element('p', 'manual-quiz-result-user', '@' + username),
       element('p', 'manual-quiz-result-score',
-        `${correct} из ${total} · ${Math.round((correct / total) * 100)}%`),
+        `${correct} of ${total} · ${Math.round((correct / total) * 100)}%`),
       element('p', 'manual-quiz-result-hint',
-        passed ? 'Отличная работа!' : `Для прохождения нужно не меньше ${Math.ceil(total * PASS_RATIO)} верных ответов. Перечитайте мануал и попробуйте снова.`)
+        passed ? 'Great job!' : `To pass you need at least ${Math.ceil(total * PASS_RATIO)} correct answers. Reread the manual and try again.`)
     );
-    const sendStatus = element('p', 'manual-quiz-send-status', 'Отправляем результат администратору…');
+    const sendStatus = element('p', 'manual-quiz-send-status', 'Sending the result to the admin…');
     result.appendChild(sendStatus);
     body.appendChild(result);
     submitResult(payload).then((state) => {
       sendStatus.textContent = state === 'sent'
-        ? 'Результат отправлен администратору.'
+        ? 'The result was sent to the admin.'
         : state === 'closed'
-          ? `Приём результатов закрыт (${HOURS_TEXT}) — результат сохранён и отправится автоматически.`
+          ? `Results are not being accepted (${HOURS_TEXT}) — the result is saved and will be sent automatically.`
           : state === 'queued'
-          ? 'Нет связи с сервером — результат сохранён и будет отправлен автоматически.'
-          : 'Результат сохранён только на этом устройстве.';
+          ? 'No connection to the server — the result is saved and will be sent automatically.'
+          : 'The result is saved only on this device.';
       sendStatus.classList.add(state === 'sent' ? 'is-sent' : 'is-pending');
     });
 
@@ -568,19 +568,19 @@
       .filter((entry) => entry.answer !== entry.question.correctIndex);
     if (mistakes.length) {
       const list = element('div', 'manual-quiz-mistakes');
-      list.appendChild(element('h4', '', 'Ошибки'));
+      list.appendChild(element('h4', '', 'Mistakes'));
       mistakes.forEach(({ question, index, answer }) => {
         const item = element('div', 'manual-quiz-mistake');
         item.appendChild(element('strong', '', `${index + 1}. ${question.text}`));
-        item.appendChild(element('span', 'wrong', `Ваш ответ: ${answer != null ? question.answers[answer] : '—'}`));
-        item.appendChild(element('span', 'correct', `Правильно: ${question.answers[question.correctIndex]}`));
+        item.appendChild(element('span', 'wrong', `Your answer: ${answer != null ? question.answers[answer] : '—'}`));
+        item.appendChild(element('span', 'correct', `Correct: ${question.answers[question.correctIndex]}`));
         list.appendChild(item);
       });
       body.appendChild(list);
     }
 
     const actions = element('div', 'manual-quiz-actions');
-    const retry = element('button', 'btn ghost', 'Пройти заново');
+    const retry = element('button', 'btn ghost', 'Take again');
     retry.type = 'button';
     retry.addEventListener('click', () => {
       if (!ensureOpen()) return;
@@ -589,7 +589,7 @@
       saveProgress();
       renderQuestion();
     });
-    const done = element('button', 'btn primary', 'Закрыть');
+    const done = element('button', 'btn primary', 'Close');
     done.type = 'button';
     done.addEventListener('click', close);
     actions.append(retry, done);
@@ -614,8 +614,8 @@
     head.appendChild(titleWrap);
     const closeButton = element('button', 'manual-quiz-close', '✕');
     closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Закрыть тест (прогресс сохранится)');
-    closeButton.title = 'Закрыть — прогресс сохранится';
+    closeButton.setAttribute('aria-label', 'Close the test (progress will be saved)');
+    closeButton.title = 'Close — progress will be saved';
     closeButton.addEventListener('click', close);
     head.appendChild(closeButton);
     const body = element('div', 'manual-quiz-body');
@@ -653,8 +653,8 @@
     button.dataset.slug = slug;
     const copy = element('span', 'manual-quiz-button-copy');
     copy.append(
-      element('strong', '', 'Пройти тест'),
-      element('small', '', `${quiz.questions.length} вопросов по этой статье`)
+      element('strong', '', 'Take the test'),
+      element('small', '', `${quiz.questions.length} questions on this article`)
     );
     button.append(
       element('span', 'manual-quiz-button-icon', '✓'),

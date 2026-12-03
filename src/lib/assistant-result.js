@@ -50,7 +50,7 @@
     return normalizedHistory ? `${normalizedHistory}\n${turn}` : turn;
   }
 
-  const REPLY_BLOCKS = ['ОТВЕТ', 'АЛЬТЕРНАТИВА 1', 'АЛЬТЕРНАТИВА 2'];
+  const REPLY_BLOCKS = ['RESPONSE', 'ALTERNATIVE 1', 'ALTERNATIVE 2'];
   const MAX_REPLY_LENGTH = 420;
 
   function parseBlocks(text) {
@@ -62,20 +62,20 @@
 
   function toViewModel(text) {
     const blocks = parseBlocks(text);
-    const reply = blocks['ОТВЕТ'] || '';
+    const reply = blocks['RESPONSE'] || '';
     const alternatives = [
-      blocks['АЛЬТЕРНАТИВА 1'] || '',
-      blocks['АЛЬТЕРНАТИВА 2'] || ''
+      blocks['ALTERNATIVE 1'] || '',
+      blocks['ALTERNATIVE 2'] || ''
     ];
     const missingReplyBlocks = REPLY_BLOCKS.filter((name) => !blocks[name]);
 
     return {
       reply,
       alternatives,
-      analysis: blocks['АНАЛИЗ'] || '',
-      strategy: blocks['СТРАТЕГИЯ'] || '',
-      forecast: blocks['ПРОГНОЗ'] || '',
-      why: blocks['ПОЧЕМУ'] || '',
+      analysis: blocks['ANALYSIS'] || '',
+      strategy: blocks['STRATEGY'] || '',
+      forecast: blocks['FORECAST'] || '',
+      why: blocks['WHY'] || '',
       complete: missingReplyBlocks.length === 0,
       missingReplyBlocks,
       blocks
@@ -89,38 +89,38 @@
   function validateReplyVariants(value) {
     const issues = [];
     if (!value || typeof value !== 'object' || Array.isArray(value)) {
-      return { valid: false, issues: ['ожидался JSON-объект'], value: null };
+      return { valid: false, issues: ['a JSON object was expected'], value: null };
     }
 
     const reply = normalizeLine(value.reply);
     const sourceAlternatives = Array.isArray(value.alternatives) ? value.alternatives : [];
     const alternatives = sourceAlternatives.map(normalizeLine);
 
-    if (!reply) issues.push('поле reply обязательно');
-    if (typeof value.reply !== 'string') issues.push('поле reply должно быть строкой');
+    if (!reply) issues.push('the reply field is required');
+    if (typeof value.reply !== 'string') issues.push('the reply field must be a string');
     if (!Array.isArray(value.alternatives)) {
-      issues.push('поле alternatives должно быть массивом');
+      issues.push('the alternatives field must be an array');
     } else if (value.alternatives.length !== 2) {
-      issues.push('в alternatives должно быть ровно 2 варианта');
+      issues.push('alternatives must contain exactly 2 variants');
     }
 
     if (reply.length > MAX_REPLY_LENGTH) {
-      issues.push(`reply длиннее ${MAX_REPLY_LENGTH} символов`);
+      issues.push(`reply is longer than ${MAX_REPLY_LENGTH} characters`);
     }
     alternatives.forEach((item, index) => {
-      if (!item) issues.push(`alternatives[${index}] не должен быть пустым`);
+      if (!item) issues.push(`alternatives[${index}] must not be empty`);
       if (item.length > MAX_REPLY_LENGTH) {
-        issues.push(`alternatives[${index}] длиннее ${MAX_REPLY_LENGTH} символов`);
+        issues.push(`alternatives[${index}] is longer than ${MAX_REPLY_LENGTH} characters`);
       }
     });
 
     const all = [reply, ...alternatives];
     if (all.some((item) => /\[[^\[\]\r\n]{2,40}\]/.test(item))) {
-      issues.push('текст не должен содержать заголовки служебных блоков');
+      issues.push('the text must not contain internal block headers');
     }
     const nonEmpty = all.filter(Boolean).map((item) => item.toLocaleLowerCase());
     if (new Set(nonEmpty).size !== nonEmpty.length) {
-      issues.push('варианты ответа должны отличаться друг от друга');
+      issues.push('reply variants must differ from each other');
     }
 
     return {
@@ -150,10 +150,10 @@
     if (source && typeof source === 'object') {
       const validation = validateReplyVariants(source);
       if (validation.valid) return validation.value;
-      throw new Error('Некорректный ответ модели: ' + validation.issues.join('; '));
+      throw new Error('Invalid model response: ' + validation.issues.join('; '));
     }
 
-    let parseIssue = 'ответ модели не является валидным JSON';
+    let parseIssue = 'the model response is not valid JSON';
     for (const candidate of jsonCandidates(source)) {
       let parsed;
       try { parsed = JSON.parse(candidate); }
@@ -162,7 +162,7 @@
       if (validation.valid) return validation.value;
       parseIssue = validation.issues.join('; ');
     }
-    throw new Error('Некорректный ответ модели: ' + parseIssue);
+    throw new Error('Invalid model response: ' + parseIssue);
   }
 
   function replyBlockRanges(text) {
@@ -186,7 +186,7 @@
   function replaceReplyBlocks(text, variants) {
     const validation = validateReplyVariants(variants);
     if (!validation.valid) {
-      throw new TypeError('Некорректные варианты ответа: ' + validation.issues.join('; '));
+      throw new TypeError('Invalid reply variants: ' + validation.issues.join('; '));
     }
 
     const source = String(text || '');
@@ -194,7 +194,7 @@
     const targets = REPLY_BLOCKS.map((name) => {
       const matches = ranges.filter((range) => range.name === name);
       if (matches.length !== 1) {
-        throw new Error(`В исходном ответе блок [${name}] должен встречаться ровно один раз`);
+        throw new Error(`In the original response the [${name}] block must appear exactly once`);
       }
       return matches[0];
     });

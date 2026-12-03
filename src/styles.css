@@ -1231,7 +1231,7 @@ input[type="range"] { height: 20px; padding: 0; accent-color: var(--accent); }
 .manual-quiz-closed .manual-quiz-closed-note { color: #f7d98a; }
 .manual-quiz-closed .btn { margin-top: 8px; min-width: 140px; }
 
-/* ===================== Решение проблем ===================== */
+/* ===================== Troubleshooting ===================== */
 #tabs { flex: 1; }
 .tab-help { position: relative; margin-top: auto; }
 .tab-help::before { content: ''; position: absolute; left: 10px; right: 10px; top: -9px; height: 1px; background: var(--border); }
@@ -1323,3 +1323,6 @@ input[type="range"] { height: 20px; padding: 0; accent-color: var(--accent); }
   .tab-help .tab-label { display: none; }
   .tab-help .tab-label-short { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; }
 }
+
+/* English edition: the Russian translation lines are not used */
+.lib-ru, .tm-ru, .gg-ru { display: none !important; }

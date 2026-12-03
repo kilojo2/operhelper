@@ -4,32 +4,32 @@
 (function attachManualQuizzes(root) {
   root.ManualQuizzes = {
   "chaturbate-guide": {
-    "title": "Итоговый тест по Chaturbate",
+    "title": "Final test on Chaturbate",
     "questions": [
       {
-        "text": "Какой браузер используем для стримов на Chaturbate и почему?",
+        "text": "Which browser do we use for streaming on Chaturbate and why?",
         "answers": [
-          "ShineBrowser — обычные браузеры могут блокировать всплывающие окна и мешать загрузке панели",
-          "Mozilla Firefox — он лучше всего работает в связке с OBS",
-          "Любой браузер в режиме инкогнито, чтобы не сохранялись данные",
-          "Google Chrome — он быстрее всех загружает панель управления"
+          "ShineBrowser — regular browsers can block pop-ups and interfere with loading the panel",
+          "Mozilla Firefox — it works best together with OBS",
+          "Any browser in incognito mode so that no data is saved",
+          "Google Chrome — it loads the control panel the fastest"
         ],
         "correctIndex": 0,
-        "explanation": "Для стабильной работы используем только ShineBrowser: на его главной странице выбираем площадку Chaturbate."
+        "explanation": "For stable work we use only ShineBrowser: on its home page we choose the Chaturbate platform."
       },
       {
-        "text": "Где находится кнопка Broadcast, которая открывает панель управления трансляцией?",
+        "text": "Where is the Broadcast button that opens the broadcast control panel?",
         "answers": [
-          "Внизу панели управления, в блоке Settings & Privacy",
-          "В правом верхнем углу сайта",
-          "На главной странице ShineBrowser",
-          "В левом меню рядом со списком зрителей"
+          "At the bottom of the control panel, in the Settings & Privacy block",
+          "In the top right corner of the site",
+          "On the ShineBrowser home page",
+          "In the left menu next to the viewer list"
         ],
         "correctIndex": 1,
-        "explanation": "После перехода на Chaturbate ищем кнопку Broadcast в правом верхнем углу."
+        "explanation": "After going to Chaturbate, look for the Broadcast button in the top right corner."
       },
       {
-        "text": "Какой элемент панели выдаёт RTMP-адрес и ключ трансляции для OBS?",
+        "text": "Which panel element gives the RTMP address and stream key for OBS?",
         "answers": [
           "Share",
           "Content Stats",
@@ -37,10 +37,10 @@
           "Memberships"
         ],
         "correctIndex": 2,
-        "explanation": "Broadcast yourself — получение RTMP-адреса и ключа для OBS."
+        "explanation": "Broadcast yourself — getting the RTMP address and key for OBS."
       },
       {
-        "text": "Где в панели управления смотреть личные сообщения от зрителей?",
+        "text": "Where in the control panel do you see private messages from viewers?",
         "answers": [
           "Memberships",
           "Games",
@@ -48,43 +48,43 @@
           "PM"
         ],
         "correctIndex": 3,
-        "explanation": "PM — приватные сообщения от зрителей."
+        "explanation": "PM — private messages from viewers."
       },
       {
-        "text": "Стрим только что запустился. Когда лучше отправить рассылку подписчикам?",
+        "text": "The stream has just started. When is the best time to send a notification to followers?",
         "answers": [
-          "До запуска OBS, чтобы подписчики пришли заранее",
-          "Ближе к концу стрима, перед тикет-шоу",
-          "В первые 2–3 минуты после начала стрима",
-          "Через 15–20 минут, когда в комнате наберётся онлайн"
+          "Before starting OBS, so followers arrive in advance",
+          "Closer to the end of the stream, before the ticket show",
+          "In the first 2–3 minutes after the stream starts",
+          "After 15–20 minutes, when the room has gathered viewers"
         ],
         "correctIndex": 2,
-        "explanation": "Чем раньше подписчики получат уведомление, тем быстрее зайдут и начнут донатить."
+        "explanation": "The sooner followers get the notification, the faster they come in and start tipping."
       },
       {
-        "text": "Какое фото МОЖНО поставить в рассылку на Chaturbate?",
+        "text": "Which photo IS allowed in a Chaturbate announcement?",
         "answers": [
-          "Нюд-фото с размытым лицом модели",
-          "Полностью обнажённое фото, если оно качественное",
-          "Любое откровенное фото — рассылку видят только подписчики",
-          "Фото, где грудь прикрыта рукой"
+          "A nude photo with the model’s face blurred",
+          "A fully nude photo, if it is high quality",
+          "Any explicit photo — only followers see the announcement",
+          "A photo where the breasts are covered by a hand"
         ],
         "correctIndex": 3,
-        "explanation": "Можно только фото без обнажённых половых органов. Полностью обнажённое тело — нельзя."
+        "explanation": "Only photos without exposed genitals are allowed. A fully nude body is not."
       },
       {
-        "text": "Что грозит за нарушение правил по фото в рассылке?",
+        "text": "What happens if you break the photo rules in an announcement?",
         "answers": [
-          "Только предупреждение от модератора",
-          "Блокировка рассылки",
-          "Штраф в токенах с баланса модели",
-          "Ничего — фото просто не отправится"
+          "Only a warning from a moderator",
+          "The announcements get blocked",
+          "A fine in tokens from the model’s balance",
+          "Nothing — the photo just won’t be sent"
         ],
         "correctIndex": 1,
-        "explanation": "За фото с наготой рассылку блокируют."
+        "explanation": "Announcements get blocked for photos with nudity."
       },
       {
-        "text": "Какую кнопку нажать после загрузки фото, чтобы рассылка ушла подписчикам?",
+        "text": "Which button do you press after uploading a photo so the announcement goes out to followers?",
         "answers": [
           "Send notifications",
           "Share",
@@ -92,301 +92,301 @@
           "Save photo"
         ],
         "correctIndex": 0,
-        "explanation": "Порядок: Announce you're online → загрузить фото → Send notifications."
+        "explanation": "Order: Announce you’re online → upload a photo → Send notifications."
       },
       {
-        "text": "Как открыть Token Stats?",
+        "text": "How do you open Token Stats?",
         "answers": [
-          "Открыть Settings & Privacy и выбрать вкладку Tokens",
-          "Написать в чат команду *stats",
-          "Нажать на счётчик зрителей и выбрать Statistics",
-          "Нажать на иконку монетки с балансом в правом верхнем углу панели, затем Token Stats"
+          "Open Settings & Privacy and choose the Tokens tab",
+          "Type the *stats command in chat",
+          "Click the viewer counter and choose Statistics",
+          "Click the coin icon with the balance in the top right corner of the panel, then Token Stats"
         ],
         "correctIndex": 3,
-        "explanation": "Иконка монетки с цифрой — это баланс токенов, из неё открывается Token Stats."
+        "explanation": "The coin icon with a number is the token balance; Token Stats opens from it."
       },
       {
-        "text": "Какой блок Token Stats покажет, кто из зрителей потратил больше всего?",
+        "text": "Which Token Stats block shows which viewers spent the most?",
         "answers": [
-          "Общий баланс токенов",
-          "Последние донаты",
-          "Топ-донатеры",
-          "История донатов"
+          "Total token balance",
+          "Recent tips",
+          "Top tippers",
+          "Tip history"
         ],
         "correctIndex": 2,
-        "explanation": "Топ-донатеры — пользователи, которые потратили больше всего токенов."
+        "explanation": "Top tippers are the users who spent the most tokens."
       },
       {
-        "text": "Вы установили Dream Goals. Что делаем со стандартными целями?",
+        "text": "You installed Dream Goals. What do we do with the default goals?",
         "answers": [
-          "Только меняем цены, названия не трогаем",
-          "Удаляем все крестиком и добавляем свои, под конкретную модель",
-          "Оставляем — они уже настроены платформой",
-          "Скрываем от зрителей и добавляем свои ниже"
+          "Only change the prices, leave the names",
+          "Delete them all with the cross and add our own, tailored to the specific model",
+          "Keep them — the platform has already set them up",
+          "Hide them from viewers and add our own below"
         ],
         "correctIndex": 1,
-        "explanation": "Стандартные цели неэффективны — пишем персонализированные."
+        "explanation": "Default goals are ineffective — we write personalized ones."
       },
       {
-        "text": "Какие поля заполняются в приложении The Menu для каждого платного действия?",
+        "text": "Which fields are filled in the The Menu app for each paid action?",
         "answers": [
-          "Menu Item и Item Price",
-          "Action и Description",
-          "Spy-Price и Menu Item",
-          "Goal Name и Goal Tokens"
+          "Menu Item and Item Price",
+          "Action and Description",
+          "Spy-Price and Menu Item",
+          "Goal Name and Goal Tokens"
         ],
         "correctIndex": 0,
-        "explanation": "Menu Item — название действия, Item Price — цена в токенах."
+        "explanation": "Menu Item is the name of the action, Item Price is the price in tokens."
       },
       {
-        "text": "Какую цену подглядок ставим в Baboon's Hidden Show (поле Spy-Price)?",
+        "text": "What spy price do we set in Baboon’s Hidden Show (the Spy-Price field)?",
         "answers": [
-          "Ставим 0, чтобы привлечь зрителей",
-          "Ставим 30 токенов — как у премиум-привата",
-          "Меняем с 50 на 12 токенов в минуту",
-          "Оставляем 50 токенов по умолчанию"
+          "Set 0 to attract viewers",
+          "Set 30 tokens — like a premium private",
+          "Change it from 50 to 12 tokens per minute",
+          "Keep the default 50 tokens"
         ],
         "correctIndex": 2,
-        "explanation": "В Settings приложения меняем Spy-Price (Tokens/Min) с 50 на 12."
+        "explanation": "In the app’s Settings change Spy-Price (Tokens/Min) from 50 to 12."
       },
       {
-        "text": "Какими командами в чате запускаем и останавливаем подглядки?",
+        "text": "Which chat commands start and stop spying?",
         "answers": [
-          "*start и *stop",
-          "/start и /stop",
-          "*spy и *end",
-          "!spy и !end"
+          "*start and *stop",
+          "/start and /stop",
+          "*spy and *end",
+          "!spy and !end"
         ],
         "correctIndex": 0,
-        "explanation": "Команды Baboon's Hidden Show: *start — начать, *stop — остановить."
+        "explanation": "Baboon’s Hidden Show commands: *start — begin, *stop — stop."
       },
       {
-        "text": "Модель боится, что её узнают знакомые из её страны. Что настроить?",
+        "text": "The model is afraid that acquaintances from her country will recognize her. What do you set up?",
         "answers": [
-          "Отключить приватные шоу в Private Show Settings",
-          "Геоблокировку: Block Access to Users in These Countries/Regions",
-          "Отключить рассылку подписчикам",
-          "Поднять цену Fan Club"
+          "Disable private shows in Private Show Settings",
+          "Geo-blocking: Block Access to Users in These Countries/Regions",
+          "Turn off notifications to followers",
+          "Raise the Fan Club price"
         ],
         "correctIndex": 1,
-        "explanation": "Геоблокировка скрывает стрим от зрителей из выбранных стран."
+        "explanation": "Geo-blocking hides the stream from viewers in the selected countries."
       },
       {
-        "text": "Что такое Fan Club на Chaturbate?",
+        "text": "What is the Fan Club on Chaturbate?",
         "answers": [
-          "Бесплатный список друзей модели",
-          "Разовая оплата за доступ к привату",
-          "Чат только для зрителей с токенами",
-          "Платная ежемесячная подписка с доступом к эксклюзивному контенту"
+          "A free list of the model’s friends",
+          "A one-time payment for private access",
+          "A chat only for viewers with tokens",
+          "A paid monthly subscription with access to exclusive content"
         ],
         "correctIndex": 3,
-        "explanation": "Стоимость подписки в токенах задаётся в поле Fan Club Cost."
+        "explanation": "The subscription cost in tokens is set in the Fan Club Cost field."
       },
       {
-        "text": "Какие цены за минуту рекомендованы для привата?",
+        "text": "What per-minute prices are recommended for private?",
         "answers": [
-          "Обычный и премиум — по 50 токенов",
-          "Обычный — 6–8 токенов, премиум — 12–15 токенов",
-          "Обычный — 12–18 токенов, премиум — 24–30 токенов",
-          "Обычный — 24–30 токенов, премиум — 50–60 токенов"
+          "Regular and premium — 50 tokens each",
+          "Regular — 6–8 tokens, premium — 12–15 tokens",
+          "Regular — 12–18 tokens, premium — 24–30 tokens",
+          "Regular — 24–30 tokens, premium — 50–60 tokens"
         ],
         "correctIndex": 2,
-        "explanation": "Слишком высокая цена отпугнёт, слишком низкая — уменьшит доход."
+        "explanation": "A price that is too high scares people off, one that is too low cuts income."
       },
       {
-        "text": "Зачем включать Spy on Private Show?",
+        "text": "Why turn on Spy on Private Show?",
         "answers": [
-          "Чтобы зрители смотрели приват бесплатно и потом шли в свой",
-          "Чтобы модератор мог проверить приват",
-          "Чтобы приват записывался в Content Stats",
-          "Это дополнительный пассивный доход: другие смотрят приват за меньшую плату"
+          "So viewers can watch the private for free and then go to their own",
+          "So a moderator can check the private",
+          "So the private is recorded in Content Stats",
+          "It is extra passive income: others watch the private for a smaller fee"
         ],
         "correctIndex": 3,
-        "explanation": "Цену подглядок ставим ниже цены привата."
+        "explanation": "The spy price is set lower than the private price."
       }
     ]
   },
   "stripchat-guide": {
-    "title": "Итоговый тест по Stripchat",
+    "title": "Final test on Stripchat",
     "questions": [
       {
-        "text": "Когда включаем режим подглядок (Spy Mode)?",
+        "text": "When do we turn on Spy Mode?",
         "answers": [
-          "Когда в комнате меньше 10 зрителей",
-          "Когда запущен приват на одной из площадок",
-          "Только во время тикет-шоу",
-          "В самом начале каждого стрима"
+          "When there are fewer than 10 viewers in the room",
+          "When a private is running on one of the platforms",
+          "Only during a ticket show",
+          "At the very start of every stream"
         ],
         "correctIndex": 1,
-        "explanation": "Чтобы обычные юзеры не смотрели обнажённую модель бесплатно."
+        "explanation": "So that regular users don’t watch the nude model for free."
       },
       {
-        "text": "Как включить подглядки?",
+        "text": "How do you turn on spying?",
         "answers": [
-          "Под кнопкой «Вернуться к трансляции через браузер» → «Режим подглядывания» → цена → «Включить подглядки»",
-          "Раздел «Мои данные» → «Цена шоу» → «Spy»",
-          "Расширения → Wheel of Fortune → Spy",
-          "Написать в чат *start"
+          "Under the “Back to broadcasting via browser” button → “Spy mode” → price → “Enable spying”",
+          "The “My data” section → “Show price” → “Spy”",
+          "Extensions → Wheel of Fortune → Spy",
+          "Type *start in chat"
         ],
         "correctIndex": 0,
-        "explanation": "Команда *start — это Chaturbate, не Stripchat."
+        "explanation": "The *start command is for Chaturbate, not Stripchat."
       },
       {
-        "text": "Кому из зрителей пишем?",
+        "text": "Which viewers do we write to?",
         "answers": [
-          "Всем подряд, начиная с серых",
-          "Только тем, кто первым написал в чат",
-          "Только цветным пользователям, серым не пишем",
-          "Только серым — их больше всего"
+          "Everyone in a row, starting with the grey ones",
+          "Only those who wrote in chat first",
+          "Only colored users; we don’t write to grey ones",
+          "Only grey ones — there are the most of them"
         ],
         "correctIndex": 2,
-        "explanation": "Обычным серым пользователям не пишем — только красным, золотым, фиолетовым, серебряным и бронзовым."
+        "explanation": "We don’t write to regular grey users — only red, gold, purple, silver and bronze."
       },
       {
-        "text": "Какой порядок типов зрителей по платёжеспособности верный (от богатого к слабому)?",
+        "text": "Which order of viewer types by spending power is correct (from richest to weakest)?",
         "answers": [
-          "Фиолетовый → красный → золотой → бронзовый → серебряный",
-          "Бронзовый → серебряный → золотой → фиолетовый → красный",
-          "Золотой → красный → серебряный → фиолетовый → бронзовый",
-          "Красный → золотой → фиолетовый → серебряный → бронзовый"
+          "Purple → red → gold → bronze → silver",
+          "Bronze → silver → gold → purple → red",
+          "Gold → red → silver → purple → bronze",
+          "Red → gold → purple → silver → bronze"
         ],
         "correctIndex": 3,
-        "explanation": "Красный — самый богатый, бронзовый — самый слабый."
+        "explanation": "Red is the richest, bronze is the weakest."
       },
       {
-        "text": "Где смотреть список зрителей и информацию о них?",
+        "text": "Where do you see the viewer list and information about viewers?",
         "answers": [
-          "В разделе «Лента»",
-          "В окне рассылки",
-          "В правом нижнем углу, где уведомления о привате",
-          "Панель «Пользователи» в левой части сайта"
+          "In the “Feed” section",
+          "In the notification window",
+          "In the bottom right corner, where private notifications appear",
+          "The “Users” panel on the left side of the site"
         ],
         "correctIndex": 3,
-        "explanation": "При нажатии на пользователя видна подробная информация."
+        "explanation": "Clicking a user shows detailed information."
       },
       {
-        "text": "Качество стрима показывает «Неважное». Что это значит?",
+        "text": "Stream quality shows “Poor”. What does that mean?",
         "answers": [
-          "Стрим оффлайн",
-          "Звук тихий, картинка размытая",
-          "Нет звука совсем",
-          "Всё идеально"
+          "The stream is offline",
+          "The sound is quiet, the picture is blurry",
+          "No sound at all",
+          "Everything is perfect"
         ],
         "correctIndex": 1,
-        "explanation": "«Плохое» — нет звука или очень низкий битрейт."
+        "explanation": "“Bad” means no sound or a very low bitrate."
       },
       {
-        "text": "Как настраиваем тикет-шоу?",
+        "text": "How do we set up a ticket show?",
         "answers": [
-          "Время на покупку билета 15 минут, цена от 44 токенов",
-          "Без ограничения по времени, цена 16 токенов",
-          "Время 60 минут, цена от 5 токенов",
-          "Время 2 минуты, цена 12 токенов"
+          "15 minutes to buy a ticket, price from 44 tokens",
+          "No time limit, price 16 tokens",
+          "60 minutes, price from 5 tokens",
+          "2 minutes, price 12 tokens"
         ],
         "correctIndex": 0,
-        "explanation": "Тикет-шоу — способ дополнительно заработать в конце стрима."
+        "explanation": "A ticket show is a way to earn extra at the end of the stream."
       },
       {
-        "text": "Какое название тикет-шоу правильное по нашим правилам?",
+        "text": "Which ticket show title is correct by our rules?",
         "answers": [
-          "Нейтральное, например «Шоу №3»",
-          "Только на английском и без описания",
-          "Максимально интригующее и возбуждающее",
-          "Название не важно, главное цена"
+          "Neutral, for example “Show #3”",
+          "Only in English and without a description",
+          "As intriguing and arousing as possible",
+          "The title doesn’t matter, the price does"
         ],
         "correctIndex": 2,
-        "explanation": "Название продаёт шоу."
+        "explanation": "The title sells the show."
       },
       {
-        "text": "Что делаем сразу после старта стрима, чтобы поднять онлайн?",
+        "text": "What do we do right after the stream starts to raise the viewer count?",
         "answers": [
-          "Включаем подглядки",
-          "Рассылку подписчикам через иконку газеты",
-          "Публикуем пост в ленту",
-          "Запускаем тикет-шоу"
+          "Turn on spying",
+          "Send a notification to followers via the newspaper icon",
+          "Publish a post in the feed",
+          "Start a ticket show"
         ],
         "correctIndex": 1,
-        "explanation": "Пост в ленту — за 15–40 минут ДО стрима, рассылка — после старта."
+        "explanation": "A feed post goes out 15–40 minutes BEFORE the stream, the notification after the start."
       },
       {
-        "text": "Платная рассылка без готового альбома: цена за одно нюд-фото?",
+        "text": "Paid newsletter without a ready album: price per one nude photo?",
         "answers": [
-          "1 токен",
-          "24 токена",
-          "44 токена",
-          "12–15 токенов"
+          "1 token",
+          "24 tokens",
+          "44 tokens",
+          "12–15 tokens"
         ],
         "correctIndex": 3,
-        "explanation": "С альбомом — цена равна цене альбома."
+        "explanation": "With an album, the price equals the album price."
       },
       {
-        "text": "Обычный приват: кто его запускает?",
+        "text": "Regular private: who starts it?",
         "answers": [
-          "Он запускается автоматически при выполнении цели",
-          "Мы сами, кнопкой «Начать приват»",
-          "Юзер отправляет его нам, уведомление — в правом нижнем углу",
-          "Модератор Stripchat"
+          "It starts automatically when a goal is reached",
+          "We do, with the “Start private” button",
+          "The user sends it to us; the notification appears in the bottom right corner",
+          "A Stripchat moderator"
         ],
         "correctIndex": 2,
-        "explanation": "Самостоятельно включить обычный приват мы не можем."
+        "explanation": "We cannot start a regular private ourselves."
       },
       {
-        "text": "Минимальные цены приватов в «Моих данных»?",
+        "text": "Minimum private prices in “My data”?",
         "answers": [
-          "Обычный — 16/18 токенов от 2 мин, эксклюзив — 24 токена от 3 мин",
-          "Обычный — 24 токена, эксклюзив — 16 токенов",
-          "Оба — 18 токенов от 1 минуты",
-          "Обычный — 12 токенов, эксклюзив — 44 токена"
+          "Regular — 16/18 tokens from 2 min, exclusive — 24 tokens from 3 min",
+          "Regular — 24 tokens, exclusive — 16 tokens",
+          "Both — 18 tokens from 1 minute",
+          "Regular — 12 tokens, exclusive — 44 tokens"
         ],
         "correctIndex": 0,
-        "explanation": "Эксклюзив — самый дорогой, с C2C."
+        "explanation": "Exclusive is the most expensive, with C2C."
       },
       {
-        "text": "В какой пункт «Подробностей о шоу» вписываем мастурбацию?",
+        "text": "In which item of “Show details” do we write masturbation?",
         "answers": [
-          "В «В приватных шоу я также делаю»",
-          "Только в «Эксклюзивный приват»",
-          "В тему сегодняшнего шоу",
-          "В «В публичных шоу я делаю»"
+          "In “In private shows I also do”",
+          "Only in “Exclusive private”",
+          "In today’s show topic",
+          "In “In public shows I do”"
         ],
         "correctIndex": 1,
-        "explanation": "В обычном привате — нюд без мастурбации, в публичном — ноу-нюд."
+        "explanation": "In a regular private — nude without masturbation, in public — no nude."
       },
       {
-        "text": "Какую цель ставим в начале стрима на Stripchat?",
+        "text": "Which goal do we set at the start of a stream on Stripchat?",
         "answers": [
-          "Цель в 44 токена, как тикет-шоу",
-          "Цели ставим только в конце стрима",
-          "Самую дешёвую, 10–15 токенов, затем повышаем",
-          "Самую дорогую — 300+ токенов"
+          "A 44-token goal, like a ticket show",
+          "Goals are set only at the end of the stream",
+          "The cheapest one, 10–15 tokens, then raise it",
+          "The most expensive one — 300+ tokens"
         ],
         "correctIndex": 2,
-        "explanation": "Чем больше целей закрыто, тем выше стрипскор."
+        "explanation": "The more goals completed, the higher the Stripscore."
       },
       {
-        "text": "Почему меню чаевых нужно согласовать с моделью перед стримом?",
+        "text": "Why must the tip menu be agreed with the model before the stream?",
         "answers": [
-          "Иначе меню не отобразится в чате",
-          "Платформа требует подпись модели под меню",
-          "Чтобы модель выучила цены наизусть",
-          "Всё из меню модель обязана выполнить, иначе — предупреждение, возврат токенов и минус репутация"
+          "Otherwise the menu won’t show up in chat",
+          "The platform requires the model’s signature under the menu",
+          "So the model learns the prices by heart",
+          "The model must perform everything on the menu, otherwise — a warning, a token refund and a reputation penalty"
         ],
         "correctIndex": 3,
-        "explanation": "Отказ от действия из меню наказывается платформой."
+        "explanation": "Refusing an action from the menu is penalized by the platform."
       },
       {
-        "text": "Когда публикуем пост в ленту?",
+        "text": "When do we publish a post in the feed?",
         "answers": [
-          "За 15–40 минут до начала стрима",
-          "Через час после стрима",
-          "Во время привата",
-          "Только в выходные"
+          "15–40 minutes before the stream starts",
+          "An hour after the stream",
+          "During a private",
+          "Only on weekends"
         ],
         "correctIndex": 0,
-        "explanation": "Пост создаёт интригу и прогревает аудиторию."
+        "explanation": "A post creates intrigue and warms up the audience."
       },
       {
-        "text": "Что из этого — платное голосование зрителей за следующее действие модели?",
+        "text": "Which of these is a paid viewer vote on the model’s next action?",
         "answers": [
           "Battleship",
           "Ticket show",
@@ -394,886 +394,886 @@
           "Wheel of Fortune"
         ],
         "correctIndex": 2,
-        "explanation": "Polls отлично работают в связке с рулеткой."
+        "explanation": "Polls work great together with the wheel."
       },
       {
-        "text": "В каком расширении зрители стреляют по клеткам и открывают части тела модели?",
+        "text": "In which extension do viewers shoot at cells and uncover parts of the model’s body?",
         "answers": [
           "Polls",
-          "Battleship (Морской бой)",
+          "Battleship",
           "Spy Mode",
           "Wheel of Fortune"
         ],
         "correctIndex": 1,
-        "explanation": "Каждый выстрел стоит токенов — азарт и соревнование."
+        "explanation": "Each shot costs tokens — excitement and competition."
       }
     ]
   },
   "stripchat-basics": {
-    "title": "Основы — Stripchat",
+    "title": "Basics — Stripchat",
     "questions": [
       {
-        "text": "Когда включаем режим подглядок (Spy Mode)?",
+        "text": "When do we turn on Spy Mode?",
         "answers": [
-          "Когда запущен приват на одной из площадок",
-          "Только во время тикет-шоу",
-          "Когда в комнате меньше 10 зрителей",
-          "В самом начале каждого стрима"
+          "When a private is running on one of the platforms",
+          "Only during a ticket show",
+          "When there are fewer than 10 viewers in the room",
+          "At the very start of every stream"
         ],
         "correctIndex": 0,
-        "explanation": "Чтобы обычные юзеры не смотрели обнажённую модель бесплатно."
+        "explanation": "So that regular users don’t watch the nude model for free."
       },
       {
-        "text": "Как включить подглядки?",
+        "text": "How do you turn on spying?",
         "answers": [
-          "Расширения → Wheel of Fortune → Spy",
-          "Раздел «Мои данные» → «Цена шоу» → «Spy»",
-          "Под кнопкой «Вернуться к трансляции через браузер» → «Режим подглядывания» → цена → «Включить подглядки»",
-          "Написать в чат *start"
+          "Extensions → Wheel of Fortune → Spy",
+          "The “My data” section → “Show price” → “Spy”",
+          "Under the “Back to broadcasting via browser” button → “Spy mode” → price → “Enable spying”",
+          "Type *start in chat"
         ],
         "correctIndex": 2,
-        "explanation": "Команда *start — это Chaturbate, не Stripchat."
+        "explanation": "The *start command is for Chaturbate, not Stripchat."
       },
       {
-        "text": "Кому из зрителей пишем?",
+        "text": "Which viewers do we write to?",
         "answers": [
-          "Только тем, кто первым написал в чат",
-          "Только серым — их больше всего",
-          "Всем подряд, начиная с серых",
-          "Только цветным пользователям, серым не пишем"
+          "Only those who wrote in chat first",
+          "Only grey ones — there are the most of them",
+          "Everyone in a row, starting with the grey ones",
+          "Only colored users; we don’t write to grey ones"
         ],
         "correctIndex": 3,
-        "explanation": "Обычным серым пользователям не пишем — только красным, золотым, фиолетовым, серебряным и бронзовым."
+        "explanation": "We don’t write to regular grey users — only red, gold, purple, silver and bronze."
       },
       {
-        "text": "Какой порядок типов зрителей по платёжеспособности верный (от богатого к слабому)?",
+        "text": "Which order of viewer types by spending power is correct (from richest to weakest)?",
         "answers": [
-          "Золотой → красный → серебряный → фиолетовый → бронзовый",
-          "Красный → золотой → фиолетовый → серебряный → бронзовый",
-          "Бронзовый → серебряный → золотой → фиолетовый → красный",
-          "Фиолетовый → красный → золотой → бронзовый → серебряный"
+          "Gold → red → silver → purple → bronze",
+          "Red → gold → purple → silver → bronze",
+          "Bronze → silver → gold → purple → red",
+          "Purple → red → gold → bronze → silver"
         ],
         "correctIndex": 1,
-        "explanation": "Красный — самый богатый, бронзовый — самый слабый."
+        "explanation": "Red is the richest, bronze is the weakest."
       },
       {
-        "text": "Где смотреть список зрителей и информацию о них?",
+        "text": "Where do you see the viewer list and information about viewers?",
         "answers": [
-          "В разделе «Лента»",
-          "В окне рассылки",
-          "Панель «Пользователи» в левой части сайта",
-          "В правом нижнем углу, где уведомления о привате"
+          "In the “Feed” section",
+          "In the notification window",
+          "The “Users” panel on the left side of the site",
+          "In the bottom right corner, where private notifications appear"
         ],
         "correctIndex": 2,
-        "explanation": "При нажатии на пользователя видна подробная информация."
+        "explanation": "Clicking a user shows detailed information."
       },
       {
-        "text": "Качество стрима показывает «Неважное». Что это значит?",
+        "text": "Stream quality shows “Poor”. What does that mean?",
         "answers": [
-          "Всё идеально",
-          "Нет звука совсем",
-          "Стрим оффлайн",
-          "Звук тихий, картинка размытая"
+          "Everything is perfect",
+          "No sound at all",
+          "The stream is offline",
+          "The sound is quiet, the picture is blurry"
         ],
         "correctIndex": 3,
-        "explanation": "«Плохое» — нет звука или очень низкий битрейт."
+        "explanation": "“Bad” means no sound or a very low bitrate."
       },
       {
-        "text": "Как настраиваем тикет-шоу?",
+        "text": "How do we set up a ticket show?",
         "answers": [
-          "Время 2 минуты, цена 12 токенов",
-          "Время на покупку билета 15 минут, цена от 44 токенов",
-          "Время 60 минут, цена от 5 токенов",
-          "Без ограничения по времени, цена 16 токенов"
+          "2 minutes, price 12 tokens",
+          "15 minutes to buy a ticket, price from 44 tokens",
+          "60 minutes, price from 5 tokens",
+          "No time limit, price 16 tokens"
         ],
         "correctIndex": 1,
-        "explanation": "Тикет-шоу — способ дополнительно заработать в конце стрима."
+        "explanation": "A ticket show is a way to earn extra at the end of the stream."
       },
       {
-        "text": "Какое название тикет-шоу правильное по нашим правилам?",
+        "text": "Which ticket show title is correct by our rules?",
         "answers": [
-          "Максимально интригующее и возбуждающее",
-          "Название не важно, главное цена",
-          "Только на английском и без описания",
-          "Нейтральное, например «Шоу №3»"
+          "As intriguing and arousing as possible",
+          "The title doesn’t matter, the price does",
+          "Only in English and without a description",
+          "Neutral, for example “Show #3”"
         ],
         "correctIndex": 0,
-        "explanation": "Название продаёт шоу."
+        "explanation": "The title sells the show."
       }
     ]
   },
   "stripchat-newsletter": {
-    "title": "Рассылка — Stripchat",
+    "title": "Newsletter — Stripchat",
     "questions": [
       {
-        "text": "Зачем делать рассылку после начала стрима?",
+        "text": "Why send a newsletter after the stream starts?",
         "answers": [
-          "Без рассылки стрим не появится в общем списке",
-          "Платформа штрафует, если рассылки нет",
-          "Часть подписчиков получит уведомление и зайдёт — онлайн и донаты сразу растут",
-          "Рассылка нужна, чтобы включить режим подглядок"
+          "Without a newsletter the stream won’t appear in the general list",
+          "The platform fines you if there is no newsletter",
+          "Some followers get the notification and come in — viewers and tips grow right away",
+          "The newsletter is needed to turn on spy mode"
         ],
         "correctIndex": 2,
-        "explanation": "Например, у модели 2000 подписчиков — часть из них зайдёт по уведомлению."
+        "explanation": "For example, the model has 2000 followers — some of them will come in from the notification."
       },
       {
-        "text": "Где находится кнопка для создания рассылки?",
+        "text": "Where is the button for creating a newsletter?",
         "answers": [
-          "В правом верхнем углу — иконка в виде газеты",
-          "В разделе «Мои данные»",
-          "Под кнопкой «Режим подглядывания»",
-          "В левой панели «Пользователи»"
+          "In the top right corner — a newspaper icon",
+          "In the “My data” section",
+          "Under the “Spy mode” button",
+          "In the “Users” panel on the left"
         ],
         "correctIndex": 0,
-        "explanation": "Газета → окно «Сообщения» → зелёная кнопка с карандашом."
+        "explanation": "Newspaper → “Messages” window → green button with a pencil."
       },
       {
-        "text": "Открылось окно «Сообщения». Что нажимаем дальше?",
+        "text": "The “Messages” window opened. What do we click next?",
         "answers": [
-          "Иконку шестерёнки в углу окна",
-          "Кнопку «Платная рассылка»",
-          "Красную кнопку «Отправить всем»",
-          "Зелёную кнопку с карандашом справа от текста"
+          "The gear icon in the corner of the window",
+          "The “Paid newsletter” button",
+          "The red “Send to all” button",
+          "The green button with a pencil to the right of the text"
         ],
         "correctIndex": 3,
-        "explanation": "После неё по центру экрана появится окно «Рассылка»."
+        "explanation": "After it, the “Newsletter” window appears in the center of the screen."
       },
       {
-        "text": "Какие фото добавляем в БЕСПЛАТНУЮ рассылку?",
+        "text": "Which photos do we add to a FREE newsletter?",
         "answers": [
-          "Любые фото из альбома модели",
-          "Только ноу-нюд фото",
-          "Фото не добавляем вообще",
-          "Нюд фото, но не больше одного"
+          "Any photos from the model’s album",
+          "Only non-nude photos",
+          "We don’t add photos at all",
+          "Nude photos, but no more than one"
         ],
         "correctIndex": 1,
-        "explanation": "Нюд-фото — только в платную рассылку."
+        "explanation": "Nude photos go only into a paid newsletter."
       },
       {
-        "text": "Делаем платную рассылку, готового альбома нет. Сколько ставим за фото?",
+        "text": "We are sending a paid newsletter and there is no ready album. How much do we charge per photo?",
         "answers": [
-          "44 токена за фото",
-          "100 токенов за всю рассылку",
-          "1–2 токена за фото",
-          "12–15 токенов за 1 фото"
+          "44 tokens per photo",
+          "100 tokens for the whole newsletter",
+          "1–2 tokens per photo",
+          "12–15 tokens per 1 photo"
         ],
         "correctIndex": 3,
-        "explanation": "Если альбом есть — ставим цену, равную цене альбома."
+        "explanation": "If there is an album, set a price equal to the album price."
       },
       {
-        "text": "Делаем платную рассылку, у модели есть готовый нюд-альбом. Какую цену ставим?",
+        "text": "We are sending a paid newsletter and the model has a ready nude album. What price do we set?",
         "answers": [
-          "Всегда 12 токенов",
-          "Такую же, как цена альбома",
-          "Вдвое дешевле альбома",
-          "Любую, цена не важна"
+          "Always 12 tokens",
+          "The same as the album price",
+          "Half the album price",
+          "Any — the price doesn’t matter"
         ],
         "correctIndex": 1,
-        "explanation": "Цена платной рассылки = цене альбома."
+        "explanation": "Paid newsletter price = album price."
       },
       {
-        "text": "Кого выбираем в разделе «Выбери получателей рассылки»?",
+        "text": "Whom do we select in “Choose newsletter recipients”?",
         "answers": [
-          "Друзей и подписчиков фанклуба",
-          "Только топ-донатеров",
-          "Только серых пользователей",
-          "Всех, кто когда-либо заходил на стрим"
+          "Friends and fan club subscribers",
+          "Only top tippers",
+          "Only grey users",
+          "Everyone who has ever visited the stream"
         ],
         "correctIndex": 0,
-        "explanation": "Отмечаем друзей и подписчиков фанклуба."
+        "explanation": "We select friends and fan club subscribers."
       },
       {
-        "text": "Что пишем в поле «Добавить сообщение»?",
+        "text": "What do we write in the “Add a message” field?",
         "answers": [
-          "Полное меню чаевых с ценами",
-          "Ничего — поле можно оставить пустым",
-          "Короткий текст, что ждём юзера на стриме, например «Hi!! I'm coming!»",
-          "Ссылку на профиль модели в соцсетях"
+          "The full tip menu with prices",
+          "Nothing — the field can be left empty",
+          "A short text saying we are waiting for the user on the stream, for example “Hi!! I’m coming!”",
+          "A link to the model’s social media profile"
         ],
         "correctIndex": 2,
-        "explanation": "Текст писать обязательно — коротко зовём на стрим."
+        "explanation": "Text is required — briefly invite them to the stream."
       }
     ]
   },
   "stripchat-my-data": {
-    "title": "Мои данные — Stripchat",
+    "title": "My data — Stripchat",
     "questions": [
       {
-        "text": "Что вносим в пункт «В публичных шоу я делаю»?",
+        "text": "What do we enter in “In public shows I do”?",
         "answers": [
-          "Нюд-действия без мастурбации",
-          "Только цены приватов",
-          "Ноу-нюд действия: показать ножки, оценить член и т. п.",
-          "Все действия модели, включая мастурбацию"
+          "Nude actions without masturbation",
+          "Only private prices",
+          "Non-nude actions: show feet, rate a dick, etc.",
+          "All of the model’s actions, including masturbation"
         ],
         "correctIndex": 2,
-        "explanation": "Публичные шоу — только ноу-нюд."
+        "explanation": "Public shows are non-nude only."
       },
       {
-        "text": "Что вносим в «В приватных шоу я также делаю»?",
+        "text": "What do we enter in “In private shows I also do”?",
         "answers": [
-          "Абсолютно все действия, включая мастурбацию",
-          "Только ноу-нюд действия",
-          "Ничего — этот пункт заполняет сама платформа",
-          "Нюд-действия, но без мастурбации: до трусиков, футджоб, массаж груди"
+          "Absolutely all actions, including masturbation",
+          "Only non-nude actions",
+          "Nothing — the platform fills this item itself",
+          "Nude actions, but without masturbation: down to panties, footjob, breast massage"
         ],
         "correctIndex": 3,
-        "explanation": "Мастурбацию указываем только в эксклюзивном привате."
+        "explanation": "Masturbation is listed only in the exclusive private."
       },
       {
-        "text": "Что указываем в пункте «Эксклюзивный приват»?",
+        "text": "What do we list in the “Exclusive private” item?",
         "answers": [
-          "Все действия модели, включая мастурбацию и полное раздевание",
-          "Только ноу-нюд действия",
-          "То же самое, что и в обычном привате",
-          "Только действия из меню чаевых"
+          "All of the model’s actions, including masturbation and full undressing",
+          "Only non-nude actions",
+          "The same as in a regular private",
+          "Only actions from the tip menu"
         ],
         "correctIndex": 0,
-        "explanation": "Эксклюзив — самый широкий список действий."
+        "explanation": "Exclusive has the widest list of actions."
       },
       {
-        "text": "Сколько видов привата на Stripchat?",
+        "text": "How many kinds of private are there on Stripchat?",
         "answers": [
-          "Два: обычный и эксклюзивный",
-          "Три: подглядки, обычный и эксклюзивный приват",
-          "Четыре: подглядки, обычный, групповой и тикет-шоу",
-          "Один — обычный приват"
+          "Two: regular and exclusive",
+          "Three: spying, regular and exclusive private",
+          "Four: spying, regular, group and ticket show",
+          "One — regular private"
         ],
         "correctIndex": 1,
-        "explanation": "Подглядки, обычный и эксклюзивный."
+        "explanation": "Spying, regular and exclusive."
       },
       {
-        "text": "Можем ли мы сами включить обычный приват?",
+        "text": "Can we start a regular private ourselves?",
         "answers": [
-          "Да, кнопкой в разделе «Мои данные»",
-          "Нет — его отправляет юзер, уведомление появляется в правом нижнем углу",
-          "Да, через настройки OBS",
-          "Да, командой в чате"
+          "Yes, with a button in the “My data” section",
+          "No — the user sends it; the notification appears in the bottom right corner",
+          "Yes, through OBS settings",
+          "Yes, with a chat command"
         ],
         "correctIndex": 1,
-        "explanation": "Обычный приват нам отправляют, сами мы его не запускаем."
+        "explanation": "A regular private is sent to us; we don’t start it ourselves."
       },
       {
-        "text": "Чем эксклюзивный приват отличается от обычного?",
+        "text": "How is an exclusive private different from a regular one?",
         "answers": [
-          "Его могут подсматривать другие зрители",
-          "Он бесплатный для подписчиков фанклуба",
-          "Он длится не больше 2 минут",
-          "Он самый дорогой, поддерживает C2C, модель делает намного больше"
+          "Other viewers can spy on it",
+          "It is free for fan club subscribers",
+          "It lasts no longer than 2 minutes",
+          "It is the most expensive, supports C2C, and the model does much more"
         ],
         "correctIndex": 3,
-        "explanation": "Эксклюзив — самый дорогой вид привата, с поддержкой C2C."
+        "explanation": "Exclusive is the most expensive kind of private, with C2C support."
       },
       {
-        "text": "Какие минимальные цена и время у обычного приватного шоу?",
+        "text": "What are the minimum price and time for a regular private show?",
         "answers": [
-          "44 токена, от 15 минут",
-          "24 токена, от 3 минут",
-          "16 или 18 токенов, от 2 минут",
-          "12 токенов, от 1 минуты"
+          "44 tokens, from 15 minutes",
+          "24 tokens, from 3 minutes",
+          "16 or 18 tokens, from 2 minutes",
+          "12 tokens, from 1 minute"
         ],
         "correctIndex": 2,
-        "explanation": "24 токена от 3 минут — это эксклюзив."
+        "explanation": "24 tokens from 3 minutes is the exclusive."
       },
       {
-        "text": "Какие минимальные цена и время у эксклюзивного шоу?",
+        "text": "What are the minimum price and time for an exclusive show?",
         "answers": [
-          "24 токена, от 3 минут",
-          "50 токенов, от 10 минут",
-          "18 токенов, от 5 минут",
-          "16 токенов, от 2 минут"
+          "24 tokens, from 3 minutes",
+          "50 tokens, from 10 minutes",
+          "18 tokens, from 5 minutes",
+          "16 tokens, from 2 minutes"
         ],
         "correctIndex": 0,
-        "explanation": "Обычный — 16/18 токенов от 2 минут, эксклюзив — 24 токена от 3 минут."
+        "explanation": "Regular — 16/18 tokens from 2 minutes, exclusive — 24 tokens from 3 minutes."
       },
       {
-        "text": "Что такое оффлайн-статус и как мы его делаем?",
+        "text": "What is the offline status and how do we make it?",
         "answers": [
-          "Текст, который видит юзер, пока модель не в эфире; создаём с помощью ИИ",
-          "Сообщение, которое приходит подписчикам после стрима",
-          "Таймер до следующего стрима, выставляется автоматически",
-          "Фото модели, которое загружаем в ленту"
+          "Text the user sees while the model is not live; we create it with AI",
+          "A message followers get after the stream",
+          "A timer until the next stream, set automatically",
+          "A photo of the model that we upload to the feed"
         ],
         "correctIndex": 0,
-        "explanation": "Оффлайн-статус пишем с помощью ИИ."
+        "explanation": "We write the offline status with AI."
       }
     ]
   },
   "stripchat-show-settings": {
-    "title": "Настройки шоу — Stripchat",
+    "title": "Show settings — Stripchat",
     "questions": [
       {
-        "text": "На что влияет правильная настройка шоу?",
+        "text": "What does setting up the show correctly affect?",
         "answers": [
-          "Ни на что — это формальность",
-          "Только на то, кто может писать в чат",
-          "На вовлечённость, количество донатов и стрипскор модели",
-          "Только на качество видео"
+          "Nothing — it’s a formality",
+          "Only who can write in chat",
+          "Engagement, the number of tips and the model’s Stripscore",
+          "Only video quality"
         ],
         "correctIndex": 2,
-        "explanation": "Стрипскор — рейтинг модели на Stripchat."
+        "explanation": "Stripscore is the model’s rating on Stripchat."
       },
       {
-        "text": "Какие три основных раздела в настройках шоу?",
+        "text": "What are the three main sections in show settings?",
         "answers": [
-          "Цель, рулетка, морской бой",
-          "Фото, видео, альбомы",
-          "Тикет-шоу, подглядки, приват",
-          "Цель, тема сегодняшнего шоу, меню чаевых"
+          "Goal, wheel, battleship",
+          "Photos, videos, albums",
+          "Ticket show, spying, private",
+          "Goal, today’s show theme, tip menu"
         ],
         "correctIndex": 3,
-        "explanation": "Goal, Show Theme и Tip Menu."
+        "explanation": "Goal, Show Theme and Tip Menu."
       },
       {
-        "text": "В каком порядке расставляем цели?",
+        "text": "In what order do we arrange goals?",
         "answers": [
-          "От самой дешёвой к самой дорогой",
-          "Все цели одной цены",
-          "От самой дорогой к самой дешёвой",
-          "В случайном порядке, чтобы было интересно"
+          "From the cheapest to the most expensive",
+          "All goals at the same price",
+          "From the most expensive to the cheapest",
+          "In random order to keep it interesting"
         ],
         "correctIndex": 0,
-        "explanation": "Начинаем с дешёвой и после выполнения меняем на более дорогую."
+        "explanation": "Start with a cheap one and, once it’s completed, replace it with a more expensive one."
       },
       {
-        "text": "Какую цель ставим в самом начале стрима?",
+        "text": "Which goal do we set at the very start of the stream?",
         "answers": [
-          "Самую дорогую, чтобы задать планку",
-          "Самую низкую — 10–15 токенов",
-          "Около 300 токенов",
-          "Цель в начале стрима не ставим"
+          "The most expensive one, to set the bar",
+          "The lowest one — 10–15 tokens",
+          "About 300 tokens",
+          "We don’t set a goal at the start of the stream"
         ],
         "correctIndex": 1,
-        "explanation": "Например: Lick my lips, Show feet, Blow a kiss."
+        "explanation": "For example: Lick my lips, Show feet, Blow a kiss."
       },
       {
-        "text": "Цель выполнена. Что делаем?",
+        "text": "A goal is completed. What do we do?",
         "answers": [
-          "Убираем цели до конца стрима",
-          "Сразу меняем её на следующую, более дорогую",
-          "Ставим цель дешевле, чтобы её снова быстро закрыли",
-          "Ждём 10 минут и ставим ту же цель"
+          "Remove goals until the end of the stream",
+          "Immediately replace it with the next, more expensive one",
+          "Set a cheaper goal so it gets completed quickly again",
+          "Wait 10 minutes and set the same goal"
         ],
         "correctIndex": 1,
-        "explanation": "Чем больше целей выполнено за стрим — тем выше стрипскор."
+        "explanation": "The more goals completed during a stream, the higher the Stripscore."
       },
       {
-        "text": "Сколько целей советуют заготовить заранее?",
+        "text": "How many goals are recommended to prepare in advance?",
         "answers": [
-          "5–7 штук по возрастанию цены",
-          "Заранее не готовим, придумываем по ходу",
+          "5–7, in ascending order of price",
+          "We don’t prepare in advance, we make them up as we go",
           "15–20",
           "1–2"
         ],
         "correctIndex": 0,
-        "explanation": "Так цели можно быстро менять, не заставляя зрителей ждать."
+        "explanation": "That way goals can be changed quickly without making viewers wait."
       },
       {
-        "text": "Как часто обновлять тему шоу (Show Theme)?",
+        "text": "How often should the Show Theme be updated?",
         "answers": [
-          "Раз в месяц",
-          "Только при смене модели",
-          "Никогда — тема должна быть постоянной",
-          "Хотя бы раз в несколько дней"
+          "Once a month",
+          "Only when the model changes",
+          "Never — the theme should stay the same",
+          "At least once every few days"
         ],
         "correctIndex": 3,
-        "explanation": "Если стрим несколько дней в одном стиле — меняем формулировку."
+        "explanation": "If the stream has been in the same style for several days, change the wording."
       },
       {
-        "text": "Модель отказалась выполнить действие из меню чаевых. Чем это грозит?",
+        "text": "The model refused to perform an action from the tip menu. What are the consequences?",
         "answers": [
-          "Ничем — меню носит рекомендательный характер",
-          "Только тем, что юзер уйдёт со стрима",
-          "Предупреждением, возвратом токенов юзеру и снижением репутации",
-          "Автоматическим запуском тикет-шоу"
+          "None — the menu is just a recommendation",
+          "Only that the user leaves the stream",
+          "A warning, a token refund to the user and a lower reputation",
+          "An automatic start of a ticket show"
         ],
         "correctIndex": 2,
-        "explanation": "Поэтому меню обязательно согласуем с моделью перед стримом."
+        "explanation": "That’s why we always agree the menu with the model before the stream."
       },
       {
-        "text": "Какая структура меню чаевых правильная?",
+        "text": "Which tip menu structure is correct?",
         "answers": [
-          "Простые 100–200, дорогие 1000+",
-          "Простые 10–30, средние 50–150, дорогие 300+ токенов",
-          "Все действия по 100 токенов",
-          "Только дорогие действия от 300 токенов"
+          "Simple 100–200, expensive 1000+",
+          "Simple 10–30, medium 50–150, expensive 300+ tokens",
+          "All actions at 100 tokens",
+          "Only expensive actions from 300 tokens"
         ],
         "correctIndex": 1,
-        "explanation": "Начинаем с простых и недорогих действий, завершаем дорогими шоу."
+        "explanation": "Start with simple, inexpensive actions and finish with expensive shows."
       }
     ]
   },
   "stripchat-feed": {
-    "title": "Лента — Stripchat",
+    "title": "Feed — Stripchat",
     "questions": [
       {
-        "text": "Почему лента называется «лицом» аккаунта?",
+        "text": "Why is the feed called the “face” of the account?",
         "answers": [
-          "Потому что лента видна только модели",
-          "По ней юзеры понимают, жива ли модель и хочет ли она общаться",
-          "Потому что лента — это аватарка профиля",
-          "Потому что в ленте нельзя публиковать фото без лица"
+          "Because only the model can see the feed",
+          "Users use it to tell whether the model is active and wants to chat",
+          "Because the feed is the profile avatar",
+          "Because you can’t post photos without a face in the feed"
         ],
         "correctIndex": 1,
-        "explanation": "Регулярные посты повышают посещаемость и прогревают аудиторию."
+        "explanation": "Regular posts increase traffic and warm up the audience."
       },
       {
-        "text": "Когда лучше всего публиковать пост перед стримом?",
+        "text": "When is the best time to publish a post before the stream?",
         "answers": [
-          "За 2–3 минуты до начала",
-          "Сразу после окончания стрима",
-          "За сутки до стрима",
-          "За 15–40 минут до начала"
+          "2–3 minutes before the start",
+          "Right after the stream ends",
+          "A day before the stream",
+          "15–40 minutes before the start"
         ],
         "correctIndex": 3,
-        "explanation": "Это лучшее время для прогрева."
+        "explanation": "This is the best time for warming up."
       },
       {
-        "text": "Какую кнопку нажимаем, чтобы создать пост?",
+        "text": "Which button do we press to create a post?",
         "answers": [
-          "«Расширения»",
-          "«Режим подглядывания»",
-          "«Загрузить»",
-          "«Рассылка»"
+          "“Extensions”",
+          "“Spy mode”",
+          "“Upload”",
+          "“Newsletter”"
         ],
         "correctIndex": 2,
-        "explanation": "Она на главной странице профиля или в разделе ленты."
+        "explanation": "It is on the profile’s main page or in the feed section."
       },
       {
-        "text": "Какое фото лучше всего подходит для поста?",
+        "text": "Which photo is best for a post?",
         "answers": [
-          "Яркое селфи с лицом — юзеры хотят видеть эмоции и глаза",
-          "Фото без модели, только интерьер комнаты",
-          "Тёмное размытое фото для загадочности",
-          "Скриншот из OBS"
+          "A bright selfie with the face — users want to see emotions and eyes",
+          "A photo without the model, just the room interior",
+          "A dark blurry photo for mystery",
+          "A screenshot from OBS"
         ],
         "correctIndex": 0,
-        "explanation": "Избегаем размытых и слишком тёмных кадров."
+        "explanation": "We avoid blurry and overly dark shots."
       },
       {
-        "text": "От чьего лица пишем текст поста?",
+        "text": "In whose voice do we write the post text?",
         "answers": [
-          "От лица модели — живо, эмоционально, естественно",
-          "От третьего лица: «Модель сегодня в эфире»",
-          "Текст не нужен, достаточно фото",
-          "От лица студии, официально"
+          "In the model’s voice — lively, emotional, natural",
+          "In the third person: “The model is live today”",
+          "No text needed, a photo is enough",
+          "In the studio’s voice, formally"
         ],
         "correctIndex": 0,
-        "explanation": "Текст — ключевой элемент поста."
+        "explanation": "The text is the key element of the post."
       },
       {
-        "text": "Что обязательно должно быть в тексте поста?",
+        "text": "What must the post text include?",
         "answers": [
-          "Расписание стримов на неделю",
-          "Настроение, лёгкий флирт и призыв к действию",
-          "Только хэштеги",
-          "Только меню чаевых с ценами"
+          "The stream schedule for the week",
+          "A mood, light flirting and a call to action",
+          "Only hashtags",
+          "Only the tip menu with prices"
         ],
         "correctIndex": 1,
-        "explanation": "Например: «Присоединяйся ко мне на стриме через 30 минут!»"
+        "explanation": "For example: “Join me on stream in 30 minutes!”"
       },
       {
-        "text": "Как чередовать контент в ленте?",
+        "text": "How do we alternate content in the feed?",
         "answers": [
-          "Только юмор, чтобы не отпугнуть",
-          "Публиковать одно и то же фото каждый день",
-          "Только ню, чтобы продавать больше",
-          "Сегодня милое селфи, завтра дерзкий ню, послезавтра юмор"
+          "Only humor, so as not to scare people off",
+          "Post the same photo every day",
+          "Only nudes, to sell more",
+          "A cute selfie today, a daring nude tomorrow, humor the day after"
         ],
         "correctIndex": 3,
-        "explanation": "Разнообразие удерживает интерес аудитории."
+        "explanation": "Variety keeps the audience interested."
       },
       {
-        "text": "Как понять, какие посты делать дальше?",
+        "text": "How do you know which posts to make next?",
         "answers": [
-          "Спросить у модератора Stripchat",
-          "Повторять посты других моделей",
-          "Смотреть, какие посты собирают больше просмотров и чаевых",
-          "Публиковать случайно — статистика не важна"
+          "Ask a Stripchat moderator",
+          "Repeat other models’ posts",
+          "See which posts get the most views and tips",
+          "Post randomly — statistics don’t matter"
         ],
         "correctIndex": 2,
-        "explanation": "Делаем новые посты в стиле самых успешных."
+        "explanation": "We make new posts in the style of the most successful ones."
       }
     ]
   },
   "stripchat-extensions": {
-    "title": "Расширения — Stripchat",
+    "title": "Extensions — Stripchat",
     "questions": [
       {
-        "text": "Как работает Wheel of Fortune (рулетка)?",
+        "text": "How does the Wheel of Fortune work?",
         "answers": [
-          "Зрители платят токены за прокрут и получают призы от модели",
-          "Колесо крутится бесплатно каждые 10 минут",
-          "Модель крутит колесо, чтобы выбрать, кому написать",
-          "Колесо выбирает случайного зрителя для привата"
+          "Viewers pay tokens for a spin and get prizes from the model",
+          "The wheel spins for free every 10 minutes",
+          "The model spins the wheel to choose whom to write to",
+          "The wheel picks a random viewer for a private"
         ],
         "correctIndex": 0,
-        "explanation": "Самое любимое расширение у моделей и зрителей."
+        "explanation": "The favorite extension of both models and viewers."
       },
       {
-        "text": "Какое правило для призов в рулетке?",
+        "text": "What is the rule for wheel prizes?",
         "answers": [
-          "Призы должны быть только шуточными",
-          "Чем выше цена — тем проще приз",
-          "Чем выше цена прокрута — тем горячее приз",
-          "Все призы должны стоить одинаково"
+          "Prizes should only be jokes",
+          "The higher the price, the simpler the prize",
+          "The higher the spin price, the hotter the prize",
+          "All prizes should cost the same"
         ],
         "correctIndex": 2,
-        "explanation": "Рулетка — один из лучших способов быстро собрать токены в начале стрима."
+        "explanation": "The wheel is one of the best ways to collect tokens quickly at the start of a stream."
       },
       {
-        "text": "Что такое Polls?",
+        "text": "What are Polls?",
         "answers": [
-          "Опрос модератора о поведении модели",
-          "Платные голосования: зрители платят за голос, что модель сделает дальше",
-          "Голосование за лучшего зрителя",
-          "Бесплатные опросы о качестве стрима"
+          "A moderator survey about the model’s behavior",
+          "Paid votes: viewers pay to vote on what the model does next",
+          "A vote for the best viewer",
+          "Free surveys about stream quality"
         ],
         "correctIndex": 1,
-        "explanation": "Зрители чувствуют, что влияют на шоу."
+        "explanation": "Viewers feel that they influence the show."
       },
       {
-        "text": "С каким расширением Polls особенно хорошо работают в связке?",
+        "text": "Which extension do Polls work especially well with?",
         "answers": [
           "Battleship",
-          "Режим подглядывания",
-          "Тикет-шоу",
+          "Spy mode",
+          "Ticket show",
           "Wheel of Fortune"
         ],
         "correctIndex": 3,
-        "explanation": "Так указано в плюсах Polls."
+        "explanation": "That’s what the Polls advantages say."
       },
       {
-        "text": "Как устроен Battleship (Морской бой)?",
+        "text": "How does Battleship work?",
         "answers": [
-          "Зрители стреляют по клеткам за токены, попадание открывает горячий кадр",
-          "Зрители угадывают слово по буквам",
-          "Победитель получает токены модели",
-          "Модель играет против одного зрителя бесплатно"
+          "Viewers shoot at cells for tokens; a hit reveals a hot shot",
+          "Viewers guess a word letter by letter",
+          "The winner gets the model’s tokens",
+          "The model plays against one viewer for free"
         ],
         "correctIndex": 0,
-        "explanation": "Каждая клетка стоит токенов — это создаёт азарт и соревнование."
+        "explanation": "Each cell costs tokens — this creates excitement and competition."
       },
       {
-        "text": "Что настраиваем перед запуском Морского боя?",
+        "text": "What do we set up before starting Battleship?",
         "answers": [
-          "Список зрителей, которым можно играть",
-          "Только время игры",
-          "Ничего — настройки фиксированные",
-          "Что будет при победе участников и цену каждого выстрела"
+          "The list of viewers who are allowed to play",
+          "Only the game time",
+          "Nothing — the settings are fixed",
+          "What happens when the players win, and the price of each shot"
         ],
         "correctIndex": 3,
-        "explanation": "Например, при победе модель что-то снимает."
+        "explanation": "For example, when they win, the model takes something off."
       },
       {
-        "text": "Какая общая рекомендация по расширениям?",
+        "text": "What is the general recommendation for extensions?",
         "answers": [
-          "Включать расширения только в последние 5 минут",
-          "Комбинировать все три в одном стриме и объяснять правила в начале",
-          "Не объяснять правила — зрители разберутся сами",
-          "Использовать только одно расширение за стрим"
+          "Turn on extensions only in the last 5 minutes",
+          "Combine all three in one stream and explain the rules at the start",
+          "Don’t explain the rules — viewers will figure it out",
+          "Use only one extension per stream"
         ],
         "correctIndex": 1,
-        "explanation": "Объясняем весело и понятно: «Кто готов крутить рулетку первым?!»"
+        "explanation": "Explain it in a fun and clear way: “Who’s ready to spin the wheel first?!”"
       },
       {
-        "text": "Как часто обновлять призы и условия в расширениях?",
+        "text": "How often should prizes and conditions in extensions be updated?",
         "answers": [
-          "Никогда — зрители привыкают к одним призам",
-          "Раз в полгода",
-          "Регулярно, чтобы не было скучно",
-          "Только когда меняется модель"
+          "Never — viewers get used to the same prizes",
+          "Once every six months",
+          "Regularly, so it doesn’t get boring",
+          "Only when the model changes"
         ],
         "correctIndex": 2,
-        "explanation": "Также следим за статистикой, что лучше работает на аудиторию."
+        "explanation": "We also watch the statistics to see what works best with the audience."
       }
     ]
   },
   "model-communication": {
-    "title": "Общение с моделью во время стримов",
+    "title": "Talking to the model during streams",
     "questions": [
       {
-        "text": "Чьи никнеймы мы проговариваем модели голосом?",
+        "text": "Whose nicknames do we say out loud to the model?",
         "answers": [
-          "Только тех, кто пишет в чат больше всех",
-          "Цветных мемберов — тех, кто подписан или тратит токены",
-          "Никнеймы не проговариваем, модель читает чат сама",
-          "Всех без исключения, включая серых"
+          "Only those who write in chat the most",
+          "Colored members — those who are subscribed or spend tokens",
+          "We don’t say nicknames, the model reads the chat herself",
+          "Everyone without exception, including grey ones"
         ],
         "correctIndex": 1,
-        "explanation": "Это создаёт ощущение живого общения и персонального внимания."
+        "explanation": "This creates a feeling of live conversation and personal attention."
       },
       {
-        "text": "Как проговаривать ник мембера, чтобы модель поняла?",
+        "text": "How do you say a member’s nickname so the model understands?",
         "answers": [
-          "Один раз быстро, чтобы не тормозить стрим",
-          "Проговорить по буквам на английском",
-          "Написать модели в личные сообщения",
-          "Повторить 2–3 раза медленно"
+          "Once, quickly, so as not to slow down the stream",
+          "Spell it out letter by letter in English",
+          "Send it to the model in private messages",
+          "Repeat it 2–3 times slowly"
         ],
         "correctIndex": 3,
-        "explanation": "Модель должна правильно поздороваться с мембером по имени."
+        "explanation": "The model must greet the member by name correctly."
       },
       {
-        "text": "Мембер отправил токены. Что делаем?",
+        "text": "A member sent tokens. What do we do?",
         "answers": [
-          "Обязательно реагируем: «[имя] только что типнул нам! Отправь ему воздушный поцелуй!»",
-          "Ничего — реагируем только на большие суммы",
-          "Просим модель сразу предложить ему приват",
-          "Ждём конца стрима и благодарим всех сразу"
+          "Always react: “[name] just tipped us! Send him an air kiss!”",
+          "Nothing — we only react to large amounts",
+          "Ask the model to offer him a private right away",
+          "Wait until the end of the stream and thank everyone at once"
         ],
         "correctIndex": 0,
-        "explanation": "Каждый тип должен получить реакцию модели."
+        "explanation": "Every tip must get a reaction from the model."
       },
       {
-        "text": "Как правильно давать модели подсказки к действиям?",
+        "text": "How do you correctly give the model prompts for actions?",
         "answers": [
-          "Коротко и строго, как команды",
-          "Только когда модель сама спросит",
-          "Не просто командовать, а озвучивать подсказку с нужной эмоцией",
-          "Только текстом, без голоса"
+          "Short and strict, like commands",
+          "Only when the model asks",
+          "Not just giving orders, but voicing the prompt with the right emotion",
+          "Only in text, without voice"
         ],
         "correctIndex": 2,
-        "explanation": "Управляем настроением модели через голос: радостно, нежно, игриво."
+        "explanation": "We guide the model’s mood with our voice: joyfully, tenderly, playfully."
       },
       {
-        "text": "Модель растерялась и неуверенна. Что говорим?",
+        "text": "The model is confused and unsure. What do we say?",
         "answers": [
-          "«Соберись, зрители уходят»",
-          "Предлагаем закончить стрим",
-          "Подбадриваем: «Всё отлично, ты супер, просто улыбайся в камеру — ты уже их покорила!»",
-          "Молчим, чтобы не сбивать её"
+          "“Pull yourself together, viewers are leaving”",
+          "Suggest ending the stream",
+          "Encourage her: “Everything’s great, you’re amazing, just smile at the camera — you’ve already won them over!”",
+          "Stay silent so as not to distract her"
         ],
         "correctIndex": 2,
-        "explanation": "Поддержка важнее любых команд."
+        "explanation": "Support matters more than any commands."
       },
       {
-        "text": "Главная цель при заполнении пауз на трансляции?",
+        "text": "What is the main goal when filling pauses on a stream?",
         "answers": [
-          "Не допускать тишины и поддерживать поток общения",
-          "Сделать перерыв в стриме",
-          "Дать модели отдохнуть в тишине",
-          "Включить музыку погромче"
+          "Avoid silence and keep the conversation flowing",
+          "Take a break from the stream",
+          "Let the model rest in silence",
+          "Turn the music up louder"
         ],
         "correctIndex": 0,
-        "explanation": "Проговариваем сообщения мемберов, озвучиваем наши действия и что будет дальше."
+        "explanation": "We read out members’ messages, voice our actions and what will happen next."
       },
       {
-        "text": "Что делаем, если на стриме сейчас ничего не происходит?",
+        "text": "What do we do if nothing is happening on the stream right now?",
         "answers": [
-          "Просим модель раздеться, чтобы привлечь зрителей",
-          "Перестаём говорить, пока кто-то не напишет",
-          "Говорим модели, что стрим неудачный",
-          "Подбадриваем модель: «Сейчас чуть-чуть тише, но вот-вот что-то начнётся!»"
+          "Ask the model to undress to attract viewers",
+          "Stop talking until someone writes",
+          "Tell the model the stream is going badly",
+          "Encourage the model: “It’s a little quiet right now, but something is about to start!”"
         ],
         "correctIndex": 3,
-        "explanation": "Держим модель в тонусе даже при низкой активности."
+        "explanation": "We keep the model energized even when activity is low."
       },
       {
-        "text": "Когда особенно полезны разговоры на пространные темы?",
+        "text": "When are conversations on broad topics especially useful?",
         "answers": [
-          "Когда мембер отправил крупный тип",
-          "В спокойное время, когда активность низкая",
-          "Во время привата",
-          "Во время тикет-шоу"
+          "When a member sent a big tip",
+          "During calm periods, when activity is low",
+          "During a private",
+          "During a ticket show"
         ],
         "correctIndex": 1,
-        "explanation": "Главное — не оставлять модель наедине с молчанием."
+        "explanation": "The main thing is not to leave the model alone with silence."
       },
       {
-        "text": "Какой вопрос подходит для лёгкого разговора, чтобы занять модель?",
+        "text": "Which question is good for light conversation to keep the model busy?",
         "answers": [
-          "«Если бы могла поехать куда угодно — куда бы поехала?»",
-          "«Сколько ты вчера заработала?»",
-          "«Ты точно хочешь работать дальше?»",
-          "«Почему сегодня так мало токенов?»"
+          "“If you could go anywhere, where would you go?”",
+          "“How much did you make yesterday?”",
+          "“Are you sure you want to keep working?”",
+          "“Why are there so few tokens today?”"
         ],
         "correctIndex": 0,
-        "explanation": "Спрашиваем про вкусы, мечты, любимые вещи — как подружка."
+        "explanation": "Ask about tastes, dreams, favorite things — like a girlfriend would."
       },
       {
-        "text": "С какого слова начинаем предложения к действию?",
+        "text": "Which word do we start suggestions for actions with?",
         "answers": [
-          "«Быстрее»",
-          "«Сделай»",
-          "«Давай»",
-          "«Надо»"
+          "“Faster”",
+          "“Do it”",
+          "“Let’s”",
+          "“You have to”"
         ],
         "correctIndex": 2,
-        "explanation": "Чтобы не приказывать, а приглашать к совместному действию."
+        "explanation": "So as not to give orders, but to invite her to do something together."
       },
       {
-        "text": "Какое слово НЕ используем в общении с моделью?",
+        "text": "Which word do we NOT use when talking to the model?",
         "answers": [
-          "«Давай»",
-          "«Умничка»",
-          "«Если тебе удобно»",
-          "«Шире»"
+          "“Let’s”",
+          "“Good girl”",
+          "“If you’re comfortable”",
+          "“Wider”"
         ],
         "correctIndex": 3,
-        "explanation": "Также не используем: «жопа», «сиськи», «разденься», «давай эротичней», «давай грязно»."
+        "explanation": "We also don’t use: “ass”, “tits”, “get undressed”, “be more erotic”, “talk dirty”."
       },
       {
-        "text": "Как мягко заменить «Разденься»?",
+        "text": "How do you softly replace “Get undressed”?",
         "answers": [
-          "«Давай грязно»",
-          "«Давай покажем чуть больше / если удобно — можем снять это понемногу»",
-          "«Снимай всё, быстрее»",
-          "«Зрители хотят, чтобы ты разделась»"
+          "“Let’s talk dirty”",
+          "“Let’s show a little more / if you’re comfortable, we can take this off bit by bit”",
+          "“Take everything off, faster”",
+          "“The viewers want you to undress”"
         ],
         "correctIndex": 1,
-        "explanation": "Вместо грубых слов — нежные и уважительные."
+        "explanation": "Instead of rude words — gentle and respectful ones."
       },
       {
-        "text": "Чем заменяем «Давай эротичней»?",
+        "text": "What do we replace “Be more erotic” with?",
         "answers": [
-          "«Давай добавим немного игры и нежности»",
-          "«Сделай как в прошлый раз»",
-          "«Давай смелее, они платят»",
-          "«Давай пожёстче»"
+          "“Let’s add a bit of play and tenderness”",
+          "“Do it like last time”",
+          "“Be bolder, they’re paying”",
+          "“Let’s go harder”"
         ],
         "correctIndex": 0,
-        "explanation": "А «давай грязно» → «давай сделаем атмосферу более смелой, если ты готова»."
+        "explanation": "And “let’s talk dirty” → “let’s make the atmosphere a bit bolder, if you’re ready”."
       },
       {
-        "text": "Какая фраза — пример общения через партнёрство и заботу?",
+        "text": "Which phrase is an example of communicating through partnership and care?",
         "answers": [
-          "«Другие модели не устают»",
-          "«Ты как, не устала? Давай сделаем паузу, если нужно»",
-          "«Не отвлекайся, работаем»",
-          "«Отдыхать будем после стрима»"
+          "“Other models don’t get tired”",
+          "“How are you, not tired? Let’s take a break if you need one”",
+          "“Don’t get distracted, we’re working”",
+          "“We’ll rest after the stream”"
         ],
         "correctIndex": 1,
-        "explanation": "Мы команда: если что-то неудобно — подстраиваемся под модель."
+        "explanation": "We’re a team: if something is uncomfortable, we adapt to the model."
       },
       {
-        "text": "Модель расстроена или устала. Как говорим?",
+        "text": "The model is upset or tired. How do we talk?",
         "answers": [
-          "Делаем вид, что ничего не замечаем",
-          "Повышаем голос, чтобы взбодрить",
-          "Спокойно и уверенно: «Всё хорошо, я рядом. Ты умничка, у нас всё получится — шаг за шагом»",
-          "Сравниваем с более успешными моделями"
+          "Pretend we don’t notice anything",
+          "Raise our voice to cheer her up",
+          "Calmly and confidently: “Everything’s fine, I’m here. You’re doing great, we’ll make it — step by step”",
+          "Compare her with more successful models"
         ],
         "correctIndex": 2,
-        "explanation": "Напоминаем, что мы — команда."
+        "explanation": "We remind her that we’re a team."
       }
     ]
   },
   "dictionary": {
-    "title": "Словарь терминов",
+    "title": "Glossary",
     "questions": [
       {
-        "text": "Что означает member?",
+        "text": "What does member mean?",
         "answers": [
-          "Подписчик фанклуба",
-          "Модератор сайта",
-          "Посетитель сайта",
-          "Оператор студии"
+          "A fan club subscriber",
+          "A site moderator",
+          "A site visitor",
+          "A studio operator"
         ],
         "correctIndex": 2,
-        "explanation": "Мембер — любой посетитель вебкам-сайта."
+        "explanation": "A member is any visitor to a webcam site."
       },
       {
-        "text": "Что такое Private?",
+        "text": "What is Private?",
         "answers": [
-          "Закрытый профиль модели",
-          "Бесплатный чат один на один",
-          "Личное сообщение",
-          "Приватный чат с поминутной оплатой"
+          "A closed model profile",
+          "A free one-on-one chat",
+          "A personal message",
+          "A private chat paid by the minute"
         ],
         "correctIndex": 3,
-        "explanation": "Личное сообщение — это PM."
+        "explanation": "A personal message is a PM."
       },
       {
-        "text": "Что означает PM?",
+        "text": "What does PM mean?",
         "answers": [
-          "Вечерний стрим",
-          "Личное сообщение",
-          "Премиум-мембер",
-          "Приватное шоу"
+          "An evening stream",
+          "A personal message",
+          "A premium member",
+          "A private show"
         ],
         "correctIndex": 1,
         "explanation": "PM — private message."
       },
       {
-        "text": "Что значит C2C (cam to cam)?",
+        "text": "What does C2C (cam to cam) mean?",
         "answers": [
-          "Камера включена у обоих",
-          "Две модели в одном стриме",
-          "Стрим с двух площадок сразу",
-          "Модель переключает две камеры"
+          "Both have their cameras on",
+          "Two models in one stream",
+          "A stream on two platforms at once",
+          "The model switches between two cameras"
         ],
         "correctIndex": 0,
-        "explanation": "Мембер тоже включает камеру."
+        "explanation": "The member also turns on their camera."
       },
       {
-        "text": "Кто такой freeloader?",
+        "text": "Who is a freeloader?",
         "answers": [
-          "Новый пользователь",
-          "Самый щедрый донатер",
-          "Модератор чата",
-          "Пользователь-«халявщик»"
+          "A new user",
+          "The most generous tipper",
+          "A chat moderator",
+          "A user who wants everything for free"
         ],
         "correctIndex": 3,
-        "explanation": "Смотрит, но не платит."
+        "explanation": "Watches but doesn’t pay."
       },
       {
-        "text": "Что такое tip?",
+        "text": "What is a tip?",
         "answers": [
-          "Чаевые",
-          "Цель стрима",
-          "Подсказка",
-          "Приват"
+          "A tip (payment)",
+          "A stream goal",
+          "A hint",
+          "A private"
         ],
         "correctIndex": 0,
-        "explanation": "tip menu — «меню» платных действий."
+        "explanation": "tip menu — the “menu” of paid actions."
       },
       {
-        "text": "Мембер пишет «flash». Чего он хочет?",
+        "text": "A member writes “flash”. What does he want?",
         "answers": [
-          "Включить вспышку",
-          "Сделать фото",
-          "Быстро показать",
-          "Ускорить шоу"
+          "Turn on the flash",
+          "Take a photo",
+          "A quick show",
+          "Speed up the show"
         ],
         "correctIndex": 2,
-        "explanation": "flash — быстро показать."
+        "explanation": "flash — to show quickly."
       },
       {
-        "text": "Что значит horny?",
+        "text": "What does horny mean?",
         "answers": [
-          "Скучающий",
-          "Возбуждённый",
-          "Злой",
-          "Уставший"
+          "Bored",
+          "Aroused",
+          "Angry",
+          "Tired"
         ],
         "correctIndex": 1,
-        "explanation": "horny, hard — возбуждённый, испытывать возбуждение."
+        "explanation": "horny, hard — aroused, feeling arousal."
       },
       {
-        "text": "Какая удобная опция есть у переводчика QTranslate?",
+        "text": "What handy option does the QTranslate translator have?",
         "answers": [
-          "Перевод видео в реальном времени",
-          "«Активный перевод» — выделил фрагмент и сразу получил перевод",
-          "Озвучка голосом модели",
-          "Автоответ мемберам"
+          "Real-time video translation",
+          "“Active translation” — select a fragment and get a translation instantly",
+          "Voice-over in the model’s voice",
+          "Auto-reply to members"
         ],
         "correctIndex": 1,
-        "explanation": "Самый популярный переводчик среди веб-моделей."
+        "explanation": "The most popular translator among webcam models."
       },
       {
-        "text": "Где подсмотреть значение сленгового словечка?",
+        "text": "Where can you look up the meaning of a slang word?",
         "answers": [
-          "Только в учебнике английского",
+          "Only in an English textbook",
           "Wikipedia",
-          "В настройках сайта",
+          "In the site settings",
           "Urban Dictionary"
         ],
         "correctIndex": 3,
-        "explanation": "Разговорный английский сильно отличается от учебного."
+        "explanation": "Spoken English is very different from textbook English."
       },
       {
-        "text": "Какое приветствие подходит для фричата, ко всем сразу?",
+        "text": "Which greeting fits free chat, addressing everyone at once?",
         "answers": [
           "Hey there everyone",
           "I'll miss you",
@@ -1281,21 +1281,21 @@
           "Join me!"
         ],
         "correctIndex": 0,
-        "explanation": "Хорошее начало для фричата."
+        "explanation": "A good start for free chat."
       },
       {
-        "text": "Почему не стоит злоупотреблять фразой «Where have you been hiding?»?",
+        "text": "Why shouldn’t you overuse the phrase “Where have you been hiding?”?",
         "answers": [
-          "Её блокирует модерация",
-          "Это фраза для прощания",
-          "Если мембер не выходил на связь, у него была на то причина",
-          "Она звучит слишком официально"
+          "Moderation blocks it",
+          "It’s a goodbye phrase",
+          "If a member hasn’t been in touch, they had a reason for it",
+          "It sounds too formal"
         ],
         "correctIndex": 2,
-        "explanation": "Лишний раз не давим на мембера."
+        "explanation": "We don’t put extra pressure on the member."
       },
       {
-        "text": "Какая фраза — деликатное приглашение в приват?",
+        "text": "Which phrase is a delicate invitation to private?",
         "answers": [
           "Take care",
           "Hope to hear from you soon",
@@ -1303,54 +1303,54 @@
           "That should be for your eyes only"
         ],
         "correctIndex": 3,
-        "explanation": "«Это должен увидеть только ты!»"
+        "explanation": "“Only you should see this!”"
       },
       {
-        "text": "Что значит «I feel shy when the crowd is looking at me»?",
+        "text": "What does “I feel shy when the crowd is looking at me” mean?",
         "answers": [
-          "Я устала от толпы",
-          "Я стесняюсь, когда на меня смотрит толпа",
-          "Толпа меня возбуждает",
-          "Приглашаю всех в фричат"
+          "I’m tired of the crowd",
+          "I feel shy when a crowd is watching me",
+          "The crowd turns me on",
+          "I invite everyone to free chat"
         ],
         "correctIndex": 1,
-        "explanation": "Ещё один мягкий намёк на приват."
+        "explanation": "Another soft hint at a private."
       },
       {
-        "text": "Мембер просит «tease». Что это?",
+        "text": "A member asks for a “tease”. What is it?",
         "answers": [
-          "Стонать",
-          "Танцевать",
-          "Дразнить",
-          "Раздеваться"
+          "To moan",
+          "To dance",
+          "To tease",
+          "To undress"
         ],
         "correctIndex": 2,
-        "explanation": "dance — танцевать, undress — раздеваться, moan — стонать."
+        "explanation": "dance — to dance, undress — to undress, moan — to moan."
       },
       {
-        "text": "Что означает take off?",
+        "text": "What does take off mean?",
         "answers": [
-          "Снимать",
-          "Показать ноги",
-          "Надевать",
-          "Взлетать — уйти со стрима"
+          "To remove (clothes)",
+          "To show legs",
+          "To put on",
+          "To fly away — leave the stream"
         ],
         "correctIndex": 0,
-        "explanation": "put on — надевать."
+        "explanation": "put on — to put on (clothes)."
       },
       {
-        "text": "Кто такая mistress?",
+        "text": "Who is a mistress?",
         "answers": [
-          "Подруга",
-          "Госпожа",
-          "Мамочка 30+",
-          "Раб"
+          "A girlfriend",
+          "A dominant woman",
+          "A 30+ mommy",
+          "A slave"
         ],
         "correctIndex": 1,
-        "explanation": "dom, dominatrix, mistress — госпожа; slave — раб."
+        "explanation": "dom, dominatrix, mistress — a dominant woman; slave — a slave."
       },
       {
-        "text": "Какая фраза подходит для прощания?",
+        "text": "Which phrase fits a goodbye?",
         "answers": [
           "Hope to hear from you soon",
           "Join me!",
@@ -1358,29 +1358,29 @@
           "Where have you been hiding?"
         ],
         "correctIndex": 0,
-        "explanation": "«Надеюсь, что скоро выйдешь на связь»."
+        "explanation": "“I hope you’ll get in touch soon.”"
       },
       {
-        "text": "Что значит BRB?",
+        "text": "What does BRB mean?",
         "answers": [
-          "До",
-          "Кстати",
-          "Спасибо",
-          "Скоро вернусь"
+          "Before",
+          "By the way",
+          "Thanks",
+          "Be right back"
         ],
         "correctIndex": 3,
-        "explanation": "Be right back. BTW — кстати, THX — спасибо, B4 — до."
+        "explanation": "Be right back. BTW — by the way, THX — thanks, B4 — before."
       },
       {
-        "text": "Что означает hru?",
+        "text": "What does hru mean?",
         "answers": [
-          "Для тебя",
-          "Отлично",
-          "Как дела",
-          "Смеюсь"
+          "For you",
+          "Great",
+          "How are you",
+          "Laughing"
         ],
         "correctIndex": 2,
-        "explanation": "how are you. 4u — для тебя, gr8 — отлично, LOL — смеюсь."
+        "explanation": "how are you. 4u — for you, gr8 — great, LOL — laughing out loud."
       }
     ]
   }

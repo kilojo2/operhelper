@@ -20,11 +20,11 @@
   ]);
 
   const SYSTEM_PROMPT = [
-    'Ты — генератор tip-menu goals для совершеннолетней вебкам-модели.',
-    'Верни только валидный JSON-объект без markdown и пояснений.',
-    'Точная схема: {"goals":[{"en":"English goal with 1-2 emoji","ru":"Точный перевод с 1-2 эмодзи"}]}.',
-    'Каждая цель — короткая фраза-действие от лица модели и строго соответствует запрошенной категории.',
-    'В JSON должно быть ровно 10 разных элементов; оба поля в каждом элементе обязательны.'
+    'You are a tip-menu goals generator for an adult webcam model.',
+    'Return only a valid JSON object without markdown or explanations.',
+    'Exact schema: {"goals":[{"en":"English goal with 1-2 emoji","ru":"the same English goal repeated exactly"}]}.',
+    'Each goal is a short action phrase from the model’s point of view and strictly matches the requested category.',
+    'The JSON must contain exactly 10 different items; both fields are required in each item.'
   ].join('\n');
 
   function normalizeTag(value) {
@@ -34,14 +34,14 @@
 
   function buildMessages(tag, avoid, retry) {
     const normalizedTag = normalizeTag(tag);
-    if (!normalizedTag) throw new Error('Выберите допустимую категорию цели.');
+    if (!normalizedTag) throw new Error('Choose a valid goal category.');
     const exclusions = Array.isArray(avoid)
       ? avoid.map((item) => String(item || '').trim()).filter(Boolean).slice(-30)
       : [];
     const instruction = [
-      `Категория: #${normalizedTag}. Сгенерируй 10 новых целей.`,
-      exclusions.length ? `Не повторяй эти цели: ${JSON.stringify(exclusions)}.` : '',
-      retry ? 'Предыдущий ответ не прошёл проверку. Верни JSON заново и точно по схеме.' : ''
+      `Category: #${normalizedTag}. Generate 10 new goals.`,
+      exclusions.length ? `Do not repeat these goals: ${JSON.stringify(exclusions)}.` : '',
+      retry ? 'The previous response failed the check. Return the JSON again, exactly according to the schema.' : ''
     ].filter(Boolean).join('\n');
     return [
       { role: 'system', content: SYSTEM_PROMPT },
@@ -53,10 +53,10 @@
     const parser = aiJson && typeof aiJson.parseGoalItems === 'function'
       ? aiJson : (typeof globalThis !== 'undefined' ? globalThis.AiJson : null);
     if (!parser || typeof parser.parseGoalItems !== 'function') {
-      throw new Error('Модуль проверки JSON не загрузился.');
+      throw new Error('The JSON check module did not load.');
     }
     const items = parser.parseGoalItems(content, limit || 10);
-    if (!items.length) throw new Error('ИИ не вернул цели в правильном формате.');
+    if (!items.length) throw new Error('The AI did not return goals in the right format.');
     return items;
   }
 
