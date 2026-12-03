@@ -16,12 +16,5 @@
     "run_worker_first": [
       "/api/*"
     ]
-  },
-  "d1_databases": [
-    {
-      "binding": "QUIZ_DB",
-      "database_name": "operhelper-en-quiz-results",
-      "database_id": "7795faa2-9abf-4dc3-bcd3-787ba36035dd"
-    }
-  ]
+  }
 }

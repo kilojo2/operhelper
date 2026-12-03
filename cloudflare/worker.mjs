@@ -2,7 +2,6 @@ import tipMenu from '../data/tipmenu.json';
 import goals from '../data/goals.json';
 import goalBank from '../data/goal-bank.json';
 import invitesRaw from '../data/private-invites.txt';
-import { handleQuizResults } from './quiz-results.mjs';
 
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
 const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST', 'OPTIONS']);
@@ -184,9 +183,6 @@ async function handleApi(request, env, pathname) {
     }
   }
 
-  if (pathname === '/api/quiz/results') {
-    return handleQuizResults(request, env, readJson, json);
-  }
 
   // Без KV/D1 база опыта недолговечна. Генерация продолжает работать без неё.
   if (request.method === 'POST' && pathname === '/api/exp/examples') {
