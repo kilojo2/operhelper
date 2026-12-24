@@ -39,6 +39,23 @@ button, input, select { font: inherit; color: inherit; }
 .sr-btn:hover { border-color: var(--accent); }
 .sr-btn:disabled { opacity: .5; cursor: wait; }
 
+.sr-btn.primary { border-color: transparent; background: linear-gradient(120deg, #6678f4, #9165e8); color: #fff; font-weight: 700; }
+
+.sr-login {
+  width: min(380px, 100%); margin: 8vh auto 0; padding: 26px; display: flex; flex-direction: column; gap: 10px;
+  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+}
+.sr-login h1 { font-size: 20px; }
+.sr-login p, .sr-login label { color: var(--muted); font-size: 13px; }
+.sr-login input {
+  height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); outline: none;
+}
+.sr-login input:focus { border-color: var(--accent); }
+.sr-login .sr-login-error { color: var(--bad); }
+.sr-login-error:empty { display: none; }
+.sr-login .sr-btn { min-height: 44px; }
+
 .sr-main { width: min(1240px, 100%); margin: 0 auto; padding: 22px clamp(16px, 4vw, 40px) 60px; }
 .sr-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .sr-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }

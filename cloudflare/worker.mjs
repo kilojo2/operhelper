@@ -3,6 +3,7 @@ import goals from '../data/goals.json';
 import goalBank from '../data/goal-bank.json';
 import invitesRaw from '../data/Зазывы в приват.txt';
 import { handleQuizResults } from './quiz-results.mjs';
+import { readTextLimited } from './guard.mjs';
 
 const DEEPSEEK_URL = 'https://api.deepseek.com/chat/completions';
 const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST', 'OPTIONS']);
@@ -38,15 +39,17 @@ function withCors(response, request) {
 async function readJson(request) {
   const type = String(request.headers.get('content-type') || '').split(';')[0].trim();
   if (type !== 'application/json') throw new Error('Ожидается Content-Type: application/json');
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) throw new Error('Слишком большое тело запроса');
+  const raw = await readTextLimited(request, MAX_BODY);
   if (!raw) return {};
-  try { return JSON.parse(raw); }
+  let body;
+  try { body = JSON.parse(raw); }
   catch { throw new Error('Некорректный JSON в теле запроса'); }
+  if (!body || typeof body !== 'object') throw new Error('Ожидается JSON-объект');
+  return body;
 }
 
 async function callDeepSeek(env, options) {
-  const key = String(options.apiKey || env.DEEPSEEK_API_KEY || '').trim();
+  const key = String(env.DEEPSEEK_API_KEY || '').trim();
   if (!key) {
     throw new Error('В Cloudflare Runtime Variables & Secrets не настроен DEEPSEEK_API_KEY.');
   }
@@ -134,10 +137,16 @@ async function handleApi(request, env, pathname) {
   }
   if (request.method === 'POST' && pathname === '/api/test-key') {
     const body = await readJson(request);
+    // Чужие ключи не проверяем: иначе сайт работает как анонимная проверялка ключей.
+    if (String(body.apiKey || '').trim()) {
+      return json(400, {
+        ok: false,
+        error: 'На сайте проверяется только ключ сервера. Очистите поле ключа и повторите.'
+      });
+    }
     const started = Date.now();
     try {
       await callDeepSeek(env, {
-        apiKey: body.apiKey,
         model: body.model,
         maxTokens: 10,
         messages: [{ role: 'user', content: 'Reply with exactly: OK' }]

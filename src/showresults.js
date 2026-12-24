@@ -2,6 +2,7 @@
   'use strict';
 
   const API = '/api/quiz/results';
+  const PASSWORD_KEY = 'oh_results_password'; // sessionStorage: до закрытия вкладки
   const state = { results: [], quizzes: [], view: 'attempts', expanded: new Set() };
   const $ = (id) => document.getElementById(id);
 
@@ -383,13 +384,51 @@
     setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
   }
 
+  let password = '';
+  try { password = sessionStorage.getItem(PASSWORD_KEY) || ''; } catch { /* storage отключён */ }
+
+  function setPassword(value) {
+    password = value;
+    try {
+      if (value) sessionStorage.setItem(PASSWORD_KEY, value);
+      else sessionStorage.removeItem(PASSWORD_KEY);
+    } catch { /* пароль проживёт до перезагрузки страницы */ }
+  }
+
+  function showLogin(message) {
+    setPassword('');
+    state.results = [];
+    ['srSummary', 'srView'].forEach((id) => $(id).replaceChildren());
+    $('srContent').classList.add('hidden');
+    $('srActions').classList.add('hidden');
+    $('srLogin').classList.remove('hidden');
+    $('srLoginError').textContent = message || '';
+    $('srPassword').value = '';
+    $('srPassword').focus();
+  }
+
+  function showContent() {
+    $('srLogin').classList.add('hidden');
+    $('srContent').classList.remove('hidden');
+    $('srActions').classList.remove('hidden');
+  }
+
   async function load() {
+    if (!password) return showLogin();
+    const sent = password;
     const status = $('srState');
     const button = $('srRefresh');
     button.disabled = true;
     try {
-      const response = await fetch(API, { cache: 'no-store' });
+      const response = await fetch(API, {
+        cache: 'no-store',
+        headers: { Authorization: 'Bearer ' + encodeURIComponent(sent) }
+      });
       const data = await response.json();
+      if (password !== sent) return; // за время запроса вышли или сменили пароль
+      if (response.status === 401) return showLogin('Неверный пароль.');
+      if (data.code === 'password_not_set') return showLogin(data.error);
+      showContent();
       if (!response.ok || !data.ok) throw new Error(data.error || 'HTTP ' + response.status);
       state.results = data.results || [];
       state.quizzes = (data.quizzes && data.quizzes.length) ? data.quizzes :
@@ -407,6 +446,7 @@
       $('srUpdated').textContent = 'Обновлено ' + formatDate(new Date().toISOString()).split(' ')[1];
       render();
     } catch (error) {
+      showContent();
       status.textContent = 'Не удалось загрузить результаты: ' + (error.message || error);
       status.classList.remove('hidden');
     } finally {
@@ -420,8 +460,19 @@
     render();
   }));
   ['srUser', 'srQuiz', 'srPassed', 'srPeriod'].forEach((id) => $(id).addEventListener('input', render));
+  $('srLogin').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const value = $('srPassword').value.trim();
+    if (!value) return;
+    $('srLoginBtn').disabled = true;
+    $('srLoginError').textContent = '';
+    setPassword(value);
+    await load();
+    $('srLoginBtn').disabled = false;
+  });
+  $('srLogout').addEventListener('click', () => showLogin());
   $('srRefresh').addEventListener('click', load);
   $('srExport').addEventListener('click', exportCsv);
-  setInterval(() => { if (!document.hidden) load(); }, 60000);
+  setInterval(() => { if (!document.hidden && password) load(); }, 60000);
   load();
 })();

@@ -19,14 +19,25 @@
         <span>Operator Helper · мануалы</span>
       </div>
     </div>
-    <div class="sr-header-actions">
+    <div id="srActions" class="sr-header-actions hidden">
       <span id="srUpdated" class="sr-updated"></span>
       <button id="srRefresh" class="sr-btn" type="button">Обновить</button>
       <button id="srExport" class="sr-btn" type="button">Скачать CSV</button>
+      <button id="srLogout" class="sr-btn" type="button">Выйти</button>
     </div>
   </header>
 
   <main class="sr-main">
+    <form id="srLogin" class="sr-login hidden">
+      <h1>Вход для администратора</h1>
+      <p>Результаты тестов видны только по паролю.</p>
+      <label for="srPassword">Пароль</label>
+      <input id="srPassword" type="password" autocomplete="current-password" required>
+      <p id="srLoginError" class="sr-login-error" role="alert"></p>
+      <button id="srLoginBtn" class="sr-btn primary" type="submit">Войти</button>
+    </form>
+
+    <div id="srContent" class="hidden">
     <section id="srSummary" class="sr-summary" aria-label="Сводка"></section>
 
     <nav class="sr-tabs" aria-label="Вид">
@@ -65,6 +76,7 @@
 
     <section id="srState" class="sr-state">Загрузка…</section>
     <section id="srView" class="sr-view"></section>
+    </div>
   </main>
 
   <script src="lib/manual-quizzes.js"></script>

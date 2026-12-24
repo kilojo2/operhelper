@@ -23,5 +23,17 @@
       "database_name": "operhelper-quiz-results",
       "database_id": "30641cf2-e4c2-486d-a84d-ef08b4e38346"
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "QUIZ_LIMITER",
+      "namespace_id": "410271",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "ADMIN_LIMITER",
+      "namespace_id": "410272",
+      "simple": { "limit": 20, "period": 60 }
+    }
   ]
 }

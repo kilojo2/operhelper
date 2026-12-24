@@ -12,7 +12,9 @@
  *  - F-04: конфиг хранится ВНЕ папки проекта (%APPDATA%/operator-helper);
  *  - F-06: nosniff / no-store / X-Frame-Options на всех ответах;
  *  - F-10: журнал запросов /api/* и ошибок в консоли;
- *  - F-11: методы ограничены allowlist'ом GET/HEAD/POST.
+ *  - F-11: методы ограничены allowlist'ом GET/HEAD/POST;
+ *  - F-12: на публичном сервере общий конфиг и серверная база опыта (/api/exp/*)
+ *          доступны только с паролем ADMIN_PASSWORD. Остальной сайт открыт.
  *
  * Запуск:   npm run web   (или: node web/server.js)
  * Адрес:    http://localhost:3000
@@ -22,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const net = require('net');
+const crypto = require('crypto');
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 /* Облако (Railway и т.п.) выставляет PORT и требует слушать 0.0.0.0.
@@ -172,7 +175,10 @@ function sendFile(res, filePath) {
 }
 function safePath(base, urlPath) {
   const baseAbs = path.resolve(base);
-  const p = path.normalize(path.join(baseAbs, decodeURIComponent(urlPath)));
+  let decoded;
+  try { decoded = decodeURIComponent(urlPath); } catch { return null; }
+  if (decoded.includes('\0')) return null;
+  const p = path.normalize(path.join(baseAbs, decoded));
   return (p === baseAbs || p.startsWith(baseAbs + path.sep)) ? p : null;
 }
 
@@ -208,8 +214,11 @@ async function readJson(req) {
   if (ct !== 'application/json') throw new ApiError(415, 'Ожидается Content-Type: application/json');
   const raw = (await readBody(req)).replace(/^\uFEFF/, ''); // tolerate UTF-8 BOM
   if (!raw) return {};
-  try { return JSON.parse(raw); }
+  let body;
+  try { body = JSON.parse(raw); }
   catch { throw new ApiError(400, 'Некорректный JSON в теле запроса'); }
+  if (!body || typeof body !== 'object') throw new ApiError(400, 'Ожидается JSON-объект');
+  return body;
 }
 
 /* ---------------- Rate-limit: token bucket на IP (F-03) ---------------- */
@@ -223,25 +232,31 @@ const RATE_GLOBAL_CHAT = {
 };
 const TRUST_PROXY = String(process.env.TRUST_PROXY || '') === '1';
 const MAX_RATE_BUCKETS = 10000;
-const buckets = new Map();
+const buckets = new Map(); // порядок ключей = давность обращения (LRU)
+const globalChatBucket = { tokens: RATE_GLOBAL_CHAT.capacity, ts: Date.now() };
 function clientIp(req) {
   /* Доверяем X-Forwarded-For только за явно настроенным sanitizing-прокси. */
   const xff = TRUST_PROXY ? String(req.headers['x-forwarded-for'] || '') : '';
   if (xff) return xff.split(',')[0].trim().slice(0, 64);
   return String(req.socket.remoteAddress || 'unknown').replace(/^::ffff:/, '');
 }
-function consumeBucket(key, rule, now) {
-  let b = buckets.get(key);
-  if (!b) {
-    if (buckets.size >= MAX_RATE_BUCKETS) return 60;
-    b = { tokens: rule.capacity, ts: now };
-    buckets.set(key, b);
-  }
+function takeToken(b, rule, now) {
   b.tokens = Math.min(rule.capacity, b.tokens + ((now - b.ts) / 60000) * rule.perMinute);
   b.ts = now;
   if (b.tokens < 1) return Math.max(1, Math.ceil(((1 - b.tokens) / rule.perMinute) * 60));
   b.tokens -= 1;
   return 0;
+}
+function consumeBucket(key, rule, now) {
+  let b = buckets.get(key);
+  if (b) buckets.delete(key); // ниже вставим обратно в конец очереди
+  else {
+    // Таблица полна: вытесняем самого давнего клиента, а не отказываем новым.
+    if (buckets.size >= MAX_RATE_BUCKETS) buckets.delete(buckets.keys().next().value);
+    b = { tokens: rule.capacity, ts: now };
+  }
+  buckets.set(key, b);
+  return takeToken(b, rule, now);
 }
 /** Возвращает 0 если запрос разрешён, иначе сколько секунд подождать (Retry-After). */
 function rateLimit(req, pathname) {
@@ -249,9 +264,9 @@ function rateLimit(req, pathname) {
   const key = `${clientIp(req)}|${rule === RATE_DEFAULT ? '*' : rule.re.source}`;
   const now = Date.now();
   const ipRetry = consumeBucket(key, rule, now);
-  const globalRetry = pathname === '/api/chat'
-    ? consumeBucket('global|chat', RATE_GLOBAL_CHAT, now) : 0;
-  return Math.max(ipRetry, globalRetry);
+  // Отклонённые по IP запросы не должны расходовать общий лимит остальных.
+  if (ipRetry || pathname !== '/api/chat') return ipRetry;
+  return takeToken(globalChatBucket, RATE_GLOBAL_CHAT, now);
 }
 setInterval(() => { // периодическая уборка «мёртвых» бакетов
   const cutoff = Date.now() - 15 * 60 * 1000;
@@ -304,6 +319,22 @@ function originAllowed(req) {
     return port === PORT;
   } catch { return false; }
 }
+/* ---------------- Пароль администратора (F-12) ---------------- */
+/** Сервер доступен извне: слушает сеть или стоит за прокси с внешним доменом. */
+function isPublicServer() { return !isLoopbackBind() || EXTRA_HOSTS.size > 0; }
+/** Пароль: Authorization: Bearer <encodeURIComponent(пароль)>. */
+function hasAdminPassword(req) {
+  const expected = String(process.env.ADMIN_PASSWORD || '').trim();
+  const match = /^Bearer\s+(\S+)$/i.exec(String(req.headers.authorization || '').trim());
+  if (!expected || !match) return false;
+  let provided;
+  try { provided = decodeURIComponent(match[1]).trim(); } catch { return false; }
+  const hash = (v) => crypto.createHash('sha256').update(v).digest();
+  return crypto.timingSafeEqual(hash(provided), hash(expected));
+}
+/** Локально всё доступно, как раньше; на публичном сервере нужен пароль. */
+function isTrusted(req) { return !isPublicServer() || hasAdminPassword(req); }
+
 /* ---------------- DeepSeek ---------------- */
 /* Введённый для проверки ключ имеет приоритет; рабочий env-ключ нельзя затереть web-конфигом. */
 function resolveApiKey(provided) {
@@ -391,17 +422,48 @@ function sanitizeConfigInput(body) {
   }
   return out;
 }
+/* ---------------- Заготовки из data/ ---------------- */
+const DATA_TTL_MS = 10000; // правки файлов подхватываются без перезапуска
+let dataCache = { until: 0, value: null };
+async function readData(name, parse, fallback) {
+  try { return parse(await fs.promises.readFile(path.join(DATA_DIR, name), 'utf-8')); }
+  catch { return fallback; }
+}
+async function loadData() {
+  if (dataCache.value && Date.now() < dataCache.until) return dataCache.value;
+  const [tipMenu, invitesRaw, goalsCat, goalBank] = await Promise.all([
+    readData('tipmenu.json', JSON.parse, []),
+    readData('Зазывы в приват.txt', String, ''),
+    readData('goals.json', JSON.parse, null),
+    readData('goal-bank.json', JSON.parse, {})
+  ]);
+  const cats = (Array.isArray(tipMenu) ? tipMenu : []).filter((c) => c && c.id !== 'goals');
+  if (goalsCat && Array.isArray(goalsCat.items)) cats.push(goalsCat);
+  dataCache = { until: Date.now() + DATA_TTL_MS, value: { invitesRaw, tipMenu: cats, goalBank } };
+  return dataCache.value;
+}
+
 /* ---------------- API-маршруты ---------------- */
 async function handleApi(req, res, pathname) {
+  // F-12: серверная база опыта. Веб-интерфейс хранит опыт в браузере и сюда не ходит.
+  if (pathname.startsWith('/api/exp/') && !isTrusted(req))
+    throw new ApiError(401, 'Серверная база опыта доступна только с паролем администратора');
   // F-01: ключ никогда не покидает сервер
   if (req.method === 'GET' && pathname === '/api/config') {
     return json(res, 200, publicConfig());
   }
   if (req.method === 'POST' && pathname === '/api/config') {
     const body = await readJson(req); // F-02: только application/json
-    const cur = loadConfig();
-    const next = Object.assign({}, cur, sanitizeConfigInput(body));
+    const input = sanitizeConfigInput(body);
     const newKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
+    if (!isTrusted(req)) {
+      // F-12: общий конфиг посетители не меняют; их профиль хранится в их браузере.
+      if (newKey) throw new ApiError(403,
+        'Ключ нельзя сменить с сайта. Задайте DEEPSEEK_API_KEY в настройках сервера.');
+      return json(res, 200, { ok: true, hasKey: !!resolveApiKey() });
+    }
+    const cur = loadConfig();
+    const next = Object.assign({}, cur, input);
     next.apiKey = newKey || cur.apiKey || ''; // пустое/отсутствует = «не менять» (F-01)
     saveConfig(next);
     log(`конфиг обновлён (${newKey ? 'ключ заменён' : 'ключ сохранён прежний'})`);
@@ -412,6 +474,8 @@ async function handleApi(req, res, pathname) {
     const started = Date.now();
     // можно проверить как сохранённый/env-ключ, так и только что введённый (до сохранения)
     const typed = body.apiKey && String(body.apiKey).trim();
+    if (typed && !isTrusted(req)) throw new ApiError(400,
+      'На сайте проверяется только ключ сервера. Очистите поле ключа и повторите.');
     const key = typed || resolveApiKey();
     try {
       await callDeepSeek({ apiKey: key, model: body.model,
@@ -452,17 +516,7 @@ async function handleApi(req, res, pathname) {
     }
   }
   if (req.method === 'GET' && pathname === '/api/data') {
-    let tipMenu = [];
-    try { tipMenu = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'tipmenu.json'), 'utf-8')); } catch { /* пусто */ }
-    let invitesRaw = '';
-    try { invitesRaw = fs.readFileSync(path.join(DATA_DIR, 'Зазывы в приват.txt'), 'utf-8'); } catch { /* пусто */ }
-    let goalsCat = null;
-    try { goalsCat = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'goals.json'), 'utf-8')); } catch { /* пусто */ }
-    let goalBank = {};
-    try { goalBank = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'goal-bank.json'), 'utf-8')); } catch { /* пусто */ }
-    const cats = (Array.isArray(tipMenu) ? tipMenu : []).filter((c) => c && c.id !== 'goals');
-    if (goalsCat && Array.isArray(goalsCat.items)) cats.push(goalsCat);
-    return json(res, 200, { invitesRaw, tipMenu: cats, goalBank });
+    return json(res, 200, await loadData());
   }
   if (req.method === 'POST' && pathname === '/api/exp/save') {
     const body = await readJson(req);
@@ -613,7 +667,11 @@ server.listen(PORT, HOST, () => {
   console.log(`   Конфиг:           ${CONFIG_PATH}`);
   console.log('   Rate-limit:       /api/chat — 20 зап./мин, прочие API — 60 зап./мин');
   console.log('   Остановить сервер: Ctrl+C');
-  if (!isLoopbackBind()) console.log('   Доступ:          открыт, без пароля');
+  if (isPublicServer()) {
+    console.log('   Доступ:          открыт, без пароля');
+    console.log(`   Служебные API:    ${process.env.ADMIN_PASSWORD
+      ? 'по паролю ADMIN_PASSWORD' : 'закрыты (ADMIN_PASSWORD не задан)'}`);
+  }
   if (EXTRA_HOSTS.size) {
     console.log(`   Разрешённые внешние домены: ${[...EXTRA_HOSTS].join(', ')}`);
   }

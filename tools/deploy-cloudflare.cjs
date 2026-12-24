@@ -6,6 +6,22 @@ const { spawnSync } = require('node:child_process');
 const requiredSecrets = [
   'DEEPSEEK_API_KEY',
 ];
+// Передаётся, только если задан; иначе остаётся значение, сохранённое в Cloudflare.
+const optionalSecrets = [
+  'ADMIN_PASSWORD',
+];
+
+// Cloudflare Builds запускает сборку и для посторонних веток. Боевой Worker
+// обновляется только из своей ветки, остальные пропускаем.
+const productionBranches = { operhelper: 'main', 'operhelper-en': 'english' };
+const workerName = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'wrangler.jsonc'), 'utf8'),
+).name;
+const buildBranch = process.env.WORKERS_CI_BRANCH;
+if (buildBranch && buildBranch !== productionBranches[workerName]) {
+  console.log(`Deploy skipped: branch "${buildBranch}" is not the production branch of ${workerName}.`);
+  process.exit(0);
+}
 
 const missingSecrets = requiredSecrets.filter((name) => {
   const value = process.env[name];
@@ -26,7 +42,9 @@ const secretsFile = path.join(temporaryDirectory, 'runtime-secrets.json');
 
 try {
   const secrets = Object.fromEntries(
-    requiredSecrets.map((name) => [name, process.env[name]]),
+    [...requiredSecrets, ...optionalSecrets]
+      .filter((name) => String(process.env[name] || '').trim())
+      .map((name) => [name, process.env[name]]),
   );
 
   fs.writeFileSync(secretsFile, JSON.stringify(secrets), {

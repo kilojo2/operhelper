@@ -64,15 +64,18 @@ async function waitServer(port, tries) {
     });
   });
 
-  const child = spawn(process.execPath, ['web/server.js'], {
-    cwd: path.join(__dirname, '..'),
-    env: Object.assign({}, process.env, {
-      PORT: String(port), HOST: '127.0.0.1', CONFIG_PATH: cfgPath,
-      RENDER_EXTERNAL_HOSTNAME: 'operator-helper-test.onrender.com'
-    }),
-    stdio: ['ignore', 'ignore', 'pipe']
-  });
-  child.stderr.on('data', (d) => process.stderr.write('[srv] ' + d));
+  const start = (extraEnv) => {
+    const proc = spawn(process.execPath, ['web/server.js'], {
+      cwd: path.join(__dirname, '..'),
+      env: Object.assign({}, process.env, {
+        PORT: String(port), HOST: '127.0.0.1', CONFIG_PATH: cfgPath
+      }, extraEnv),
+      stdio: ['ignore', 'ignore', 'pipe']
+    });
+    proc.stderr.on('data', (d) => process.stderr.write('[srv] ' + d));
+    return proc;
+  };
+  let child = start();
 
   try {
     await waitServer(port);
@@ -97,26 +100,6 @@ async function waitServer(port, tries) {
 
     r = await rawReq(port, 'GET', '/api/config', { Host: `localhost:${port}` });
     ok(r.status === 200, 'F-02: localhost в Host по-прежнему разрешён');
-
-    r = await rawReq(port, 'GET', '/api/config', { Host: 'operator-helper-test.onrender.com' });
-    ok(r.status === 200, 'Render: RENDER_EXTERNAL_HOSTNAME автоматически добавлен в allowlist');
-
-    r = await rawReq(port, 'OPTIONS', '/api/chat', {
-      Host: 'operator-helper-test.onrender.com',
-      Origin: 'https://operhelper.killasnazz.workers.dev',
-      'Access-Control-Request-Method': 'POST',
-      'Access-Control-Request-Headers': 'content-type'
-    });
-    ok(r.status === 204, 'Cloudflare: CORS preflight -> 204');
-    ok(r.headers['access-control-allow-origin'] === 'https://operhelper.killasnazz.workers.dev',
-      'Cloudflare: разрешён только настроенный frontend origin');
-
-    r = await rawReq(port, 'OPTIONS', '/api/chat', {
-      Host: 'operator-helper-test.onrender.com',
-      Origin: 'https://evil.example.com',
-      'Access-Control-Request-Method': 'POST'
-    });
-    ok(r.status === 403, 'Cloudflare: чужой CORS origin отклонён');
 
     /* ---- F-11: методы вне allowlist ---- */
     r = await rawReq(port, 'PUT', '/api/config');
@@ -215,6 +198,33 @@ async function waitServer(port, tries) {
       if (rr.status === 429) { got429 = true; break; }
     }
     ok(got429, 'F-03: превышение частоты запросов -> 429');
+
+    /* ---- Внешний домен: отдельный запуск, такой сервер считается публичным ---- */
+    const closed = new Promise((resolve) => child.once('close', resolve));
+    child.kill();
+    await closed;
+    child = start({ RENDER_EXTERNAL_HOSTNAME: 'operator-helper-test.onrender.com' });
+    await waitServer(port);
+
+    r = await rawReq(port, 'GET', '/api/config', { Host: 'operator-helper-test.onrender.com' });
+    ok(r.status === 200, 'Render: RENDER_EXTERNAL_HOSTNAME автоматически добавлен в allowlist');
+
+    r = await rawReq(port, 'OPTIONS', '/api/chat', {
+      Host: 'operator-helper-test.onrender.com',
+      Origin: 'https://operhelper.killasnazz.workers.dev',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'content-type'
+    });
+    ok(r.status === 204, 'Cloudflare: CORS preflight -> 204');
+    ok(r.headers['access-control-allow-origin'] === 'https://operhelper.killasnazz.workers.dev',
+      'Cloudflare: разрешён только настроенный frontend origin');
+
+    r = await rawReq(port, 'OPTIONS', '/api/chat', {
+      Host: 'operator-helper-test.onrender.com',
+      Origin: 'https://evil.example.com',
+      'Access-Control-Request-Method': 'POST'
+    });
+    ok(r.status === 403, 'Cloudflare: чужой CORS origin отклонён');
   } finally {
     child.kill();
     setTimeout(() => {
